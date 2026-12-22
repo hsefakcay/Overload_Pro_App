@@ -55,6 +55,7 @@ class _AddWorkoutPageState extends State<AddWorkoutPage>
         reps: int.parse(_repsController.text.trim()),
         setType: _selectedSetType,
         exercise: _selectedExercise!,
+        completedAt: DateTime.now(),
       );
 
       context.read<WorkoutBloc>().add(AddWorkout(workoutSet));

@@ -345,4 +345,22 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get yesterday => 'Yesterday';
+
+  @override
+  String get lastSet => 'Last set';
+
+  @override
+  String get setDeleted => 'Set deleted';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get historyHint => 'Tap a set to edit it, swipe left to delete it.';
 }

@@ -338,4 +338,23 @@ class AppLocalizationsTr extends AppLocalizations {
   String setCount(int count) {
     return '$count set';
   }
+
+  @override
+  String get today => 'Bugün';
+
+  @override
+  String get yesterday => 'Dün';
+
+  @override
+  String get lastSet => 'Son set';
+
+  @override
+  String get setDeleted => 'Set silindi';
+
+  @override
+  String get undo => 'Geri al';
+
+  @override
+  String get historyHint =>
+      'Düzenlemek için sete dokun, silmek için sola kaydır.';
 }

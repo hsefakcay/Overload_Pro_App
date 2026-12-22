@@ -374,5 +374,11 @@
                 "type": "int"
             }
         }
-    }
+    },
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "lastSet": "Last set",
+    "setDeleted": "Set deleted",
+    "undo": "Undo",
+    "historyHint": "Tap a set to edit it, swipe left to delete it."
 }
