@@ -163,7 +163,8 @@ class _ExerciseCardState extends State<ExerciseCard> with LocalizationMixin {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
-                          '${bestWorkout.weight} ${l10n.kg} × ${bestWorkout.reps}',
+                          '${bestWorkout.weight} ${l10n.kg} '
+                          '× ${bestWorkout.reps}',
                           style: context.bodySmall.copyWith(
                             color: Theme.of(context).colorScheme.primary,
                             fontWeight: FontWeight.w500,

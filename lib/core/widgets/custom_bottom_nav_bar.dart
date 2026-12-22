@@ -9,7 +9,7 @@ class CustomBottomNavBar extends StatefulWidget {
     super.key,
   });
   final int currentIndex;
-  final Function(int) onTap;
+  final ValueChanged<int> onTap;
 
   @override
   State<CustomBottomNavBar> createState() => _CustomBottomNavBarState();

@@ -44,7 +44,6 @@ class WorkoutDayModel extends Equatable {
     List<WorkoutExerciseModel>? exercises,
     DateTime? date,
     String? notes,
-    e,
   }) {
     return WorkoutDayModel(
       id: id ?? this.id,

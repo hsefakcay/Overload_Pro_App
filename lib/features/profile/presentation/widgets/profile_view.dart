@@ -1,5 +1,6 @@
 // ProfilePage'dan dışarı taşınan widgetlar:
-// - ProfileView, _ProfileContent, _ProfileActions, _ProfileActionCard, _ThemeToggleCard, _ErrorView, _LoadingView, WeightHistoryPage
+// - ProfileView, _ProfileContent, _ProfileActions, _ProfileActionCard,
+//   _ThemeToggleCard, _ErrorView, _LoadingView, WeightHistoryPage
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -133,7 +134,7 @@ class _ProfileActions extends StatelessWidget {
                 ),
               ),
             );
-            if (result == true) {
+            if (result == true && context.mounted) {
               context.read<ProfileBloc>().add(LoadProfile());
             }
           },

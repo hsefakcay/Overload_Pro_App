@@ -15,7 +15,7 @@ class WeightSummaryCard extends StatelessWidget {
   final UserProfileModel profile;
   final List<WeightRecordModel> weightRecords;
 
-  final Function(double) onBMITap;
+  final ValueChanged<double> onBMITap;
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +44,7 @@ class WeightSummaryCard extends StatelessWidget {
                   child: _buildWeightStat(
                     context,
                     l10n.currentWeight,
-                    '${weightRecords.isNotEmpty ? weightRecords.first.weight : 0.0} ${l10n.kg}',
+                    '$latestWeight ${l10n.kg}',
                     Icons.monitor_weight,
                     weightChange,
                     l10n,

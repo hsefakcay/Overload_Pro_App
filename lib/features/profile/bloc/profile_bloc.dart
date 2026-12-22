@@ -80,7 +80,8 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
         photoUrl: event.photoUrl,
       );
 
-      // Eğer kilo değiştiyse ve yeni kilo sıfırdan büyükse, her seferinde yeni kayıt ekle
+      // Eğer kilo değiştiyse ve yeni kilo sıfırdan büyükse, her seferinde
+      // yeni kayıt ekle.
       final now = DateTime.now();
       if (event.weight > 0 && event.weight != oldWeight) {
         final newRecord = WeightRecordModel(

@@ -15,7 +15,7 @@ class WeightHistoryCard extends StatelessWidget {
 
   final List<WeightRecordModel> records;
   final UserProfileModel profile;
-  final Function(String) onDeleteRecord;
+  final ValueChanged<String> onDeleteRecord;
 
   @override
   Widget build(BuildContext context) {
@@ -116,7 +116,8 @@ class WeightHistoryCard extends StatelessWidget {
                       ),
                       const SizedBox(width: 8),
                       Text(
-                        '${l10n.targetWeight}: ${profile.targetWeight.toStringAsFixed(1)} ${l10n.kg}',
+                        '${l10n.targetWeight}: '
+                        '${profile.targetWeight.toStringAsFixed(1)} ${l10n.kg}',
                         style: const TextStyle(
                           color: Colors.green,
                           fontWeight: FontWeight.bold,
@@ -212,7 +213,7 @@ class WeightHistoryCard extends StatelessWidget {
                             ),
                           if (isMin)
                             Tooltip(
-                              message: l10n.minWeight ?? 'Min',
+                              message: l10n.minWeight,
                               child: const Icon(
                                 Icons.star,
                                 color: Colors.blue,
@@ -221,7 +222,7 @@ class WeightHistoryCard extends StatelessWidget {
                             ),
                           if (isMaxLoss)
                             Tooltip(
-                              message: l10n.biggestLoss ?? 'Biggest Loss',
+                              message: l10n.biggestLoss,
                               child: const Icon(
                                 Icons.trending_down,
                                 color: Colors.green,
@@ -230,7 +231,7 @@ class WeightHistoryCard extends StatelessWidget {
                             ),
                           if (isMaxGain)
                             Tooltip(
-                              message: l10n.biggestGain ?? 'Biggest Gain',
+                              message: l10n.biggestGain,
                               child: const Icon(
                                 Icons.trending_up,
                                 color: Colors.red,
@@ -253,7 +254,8 @@ class WeightHistoryCard extends StatelessWidget {
                           ),
                           if (percentChange != null)
                             Text(
-                              '${percentChange > 0 ? '+' : ''}${percentChange.toStringAsFixed(1)}%',
+                              '${percentChange > 0 ? '+' : ''}'
+                              '${percentChange.toStringAsFixed(1)}%',
                               style: context.bodySmall.copyWith(
                                 color: percentChange > 0
                                     ? Colors.red
@@ -293,7 +295,8 @@ class WeightHistoryCard extends StatelessWidget {
                                   ),
                                   const SizedBox(width: 4),
                                   Text(
-                                    '${weightChange.abs().toStringAsFixed(1)} ${l10n.kg}',
+                                    '${weightChange.abs().toStringAsFixed(1)} '
+                                    '${l10n.kg}',
                                     style: context.bodySmall.copyWith(
                                       color: isPositive
                                           ? Colors.red
@@ -327,7 +330,6 @@ class WeightHistoryCard extends StatelessWidget {
     final target = profile.targetWeight;
     final diff = (latestWeight - target).abs();
     final reached = latestWeight == target;
-    final lost = latestWeight > target;
     final left = latestWeight < target;
     if (reached) {
       return Text(

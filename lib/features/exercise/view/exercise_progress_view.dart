@@ -137,7 +137,8 @@ class _ExerciseProgressViewState extends State<ExerciseProgressView>
                                           _buildDetailRow(
                                             context,
                                             l10n.weight,
-                                            '${exerciseWorkouts.last.weight} ${l10n.kg}',
+                                            '${exerciseWorkouts.last.weight} '
+                                            '${l10n.kg}',
                                             Icons.monitor_weight_outlined,
                                           ),
                                           _buildDetailRow(

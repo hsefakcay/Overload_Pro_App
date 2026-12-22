@@ -9,14 +9,13 @@ final locator = GetIt.instance;
 
 Future<void> setupLocator() async {
   final prefs = await SharedPreferences.getInstance();
-  locator.registerSingleton(prefs);
-
-  // Database
-  locator.registerLazySingleton(DatabaseHelper.new);
-
-  // Repositories
-  locator.registerLazySingleton(() => ProfileRepository(prefs));
-  locator.registerLazySingleton<WorkoutRepository>(
-    () => WorkoutRepositoryImpl(locator<DatabaseHelper>()),
-  );
+  locator
+    ..registerSingleton(prefs)
+    // Database
+    ..registerLazySingleton(DatabaseHelper.new)
+    // Repositories
+    ..registerLazySingleton(() => ProfileRepository(prefs))
+    ..registerLazySingleton<WorkoutRepository>(
+      () => WorkoutRepositoryImpl(locator<DatabaseHelper>()),
+    );
 }

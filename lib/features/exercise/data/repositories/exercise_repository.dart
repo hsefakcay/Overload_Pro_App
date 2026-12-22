@@ -314,7 +314,8 @@ class ExerciseRepository {
     String muscleGroup, [
     BuildContext? context,
   ]) {
-    // If context is provided, try to get the identifier from the translated name
+    // If context is provided, try to get the identifier from the
+    // translated name.
     String? identifier;
     if (context != null) {
       identifier = getMuscleGroupIdentifier(context, muscleGroup);

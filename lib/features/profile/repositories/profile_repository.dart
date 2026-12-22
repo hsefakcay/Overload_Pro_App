@@ -53,9 +53,9 @@ class ProfileRepository {
 
   /// Adds a new weight record and saves it to local storage.
   Future<void> addWeightRecord(WeightRecordModel record) async {
-    final records = await getWeightRecords();
-    records.add(record);
-    records.sort((a, b) => b.date.compareTo(a.date));
+    final records = (await getWeightRecords())
+      ..add(record)
+      ..sort((a, b) => b.date.compareTo(a.date));
     await saveWeightRecords(records);
   }
 

@@ -45,29 +45,6 @@ class ProfileDialogs {
     );
   }
 
-  static Widget _buildCircularButton(
-    BuildContext context,
-    IconData icon,
-    VoidCallback onPressed,
-  ) {
-    return Material(
-      color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
-      borderRadius: BorderRadius.circular(context.lowValue * 2),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(context.lowValue * 2),
-        onTap: onPressed,
-        child: Container(
-          padding: EdgeInsets.all(context.lowValue),
-          child: Icon(
-            icon,
-            color: Theme.of(context).primaryColor,
-            size: context.mediumValue,
-          ),
-        ),
-      ),
-    );
-  }
-
   static Widget _buildBMIRangeInfo(
     BuildContext context,
     String range,
