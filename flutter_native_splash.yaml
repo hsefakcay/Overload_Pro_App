@@ -1,5 +1,5 @@
 # Native launch screen, generated with:
-#   dart run flutter_native_splash:create
+#   tool/update_brand.sh   (runs flutter_native_splash:create plus fixes)
 # Shown by the OS until Flutter draws its first frame; there is no
 # Flutter-side splash screen. The app opens in dark mode by default, so the
 # launch screen is always graphite to avoid a light flash.

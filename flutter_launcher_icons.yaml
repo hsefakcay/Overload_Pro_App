@@ -1,5 +1,5 @@
 # App icons, generated with:
-#   dart run flutter_launcher_icons
+#   tool/update_brand.sh   (runs flutter_launcher_icons plus fixes)
 # Sources are built from design/brand/ by `swift tool/brand_assets.swift`.
 flutter_launcher_icons:
   image_path: "assets/brand/icon.png"

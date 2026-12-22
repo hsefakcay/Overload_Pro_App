@@ -21,6 +21,8 @@ flutter analyze                                            # her değişiklikten
 flutter test
 flutter run
 flutter build appbundle --release
+tool/build_exercise_images.sh                              # design/exercise_images → assets/exercises/*.webp
+tool/update_brand.sh                                       # design/brand → uygulama ikonları + native splash
 ```
 
 ## Mimari
