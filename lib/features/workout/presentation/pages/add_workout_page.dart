@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:overload_pro_app/core/constants/app_icons.dart';
 import 'package:overload_pro_app/core/enums/set_type.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
@@ -106,7 +107,7 @@ class _AddWorkoutPageState extends State<AddWorkoutPage>
                       : const SizedBox(
                           width: 40,
                           height: 40,
-                          child: Icon(Icons.fitness_center),
+                          child: Icon(AppIcons.exercise),
                         ),
                   title: Text(
                     _selectedExercise?.name ?? l10n.selectExercise,
@@ -120,7 +121,7 @@ class _AddWorkoutPageState extends State<AddWorkoutPage>
                           ),
                         )
                       : null,
-                  trailing: const Icon(Icons.chevron_right),
+                  trailing: const Icon(AppIcons.chevronRight),
                   onTap: _selectExercise,
                 ),
               ),

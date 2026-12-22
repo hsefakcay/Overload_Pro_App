@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:overload_pro_app/core/constants/app_icons.dart';
 import 'package:overload_pro_app/features/profile/bloc/profile_bloc.dart';
 import 'package:overload_pro_app/features/profile/bloc/profile_event.dart';
 
@@ -102,7 +103,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                             : null) as ImageProvider?,
                     child:
                         _pickedImage == null && widget.initialPhotoUrl == null
-                            ? const Icon(Icons.person, size: 48)
+                            ? const Icon(AppIcons.profile, size: 48)
                             : null,
                   ),
                 ),

@@ -1,5 +1,6 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:overload_pro_app/core/constants/app_icons.dart';
 import 'package:overload_pro_app/core/enums/set_type.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
@@ -94,7 +95,7 @@ class _ExerciseCardState extends State<ExerciseCard> with LocalizationMixin {
             Row(
               children: [
                 Icon(
-                  Icons.update,
+                  AppIcons.lastSession,
                   size: 14,
                   color: Theme.of(context)
                       .textTheme
@@ -137,7 +138,7 @@ class _ExerciseCardState extends State<ExerciseCard> with LocalizationMixin {
                   Row(
                     children: [
                       Icon(
-                        Icons.emoji_events_outlined,
+                        AppIcons.record,
                         size: 16,
                         color: Theme.of(context).colorScheme.secondary,
                       ),

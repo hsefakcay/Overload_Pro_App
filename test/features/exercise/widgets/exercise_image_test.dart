@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:overload_pro_app/core/constants/app_icons.dart';
 import 'package:overload_pro_app/features/exercise/widgets/exercise_image.dart';
 
 Widget _wrap(Widget child) => MaterialApp(home: Scaffold(body: child));
@@ -10,7 +11,7 @@ void main() {
   ) async {
     await tester.pumpWidget(_wrap(const ExerciseImage(imagePath: null)));
 
-    expect(find.byIcon(Icons.fitness_center_rounded), findsOneWidget);
+    expect(find.byIcon(AppIcons.exercise), findsOneWidget);
     expect(find.byType(Image), findsNothing);
   });
 
@@ -22,6 +23,6 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.byIcon(Icons.fitness_center_rounded), findsOneWidget);
+    expect(find.byIcon(AppIcons.exercise), findsOneWidget);
   });
 }

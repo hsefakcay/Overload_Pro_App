@@ -1,5 +1,6 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:overload_pro_app/core/constants/app_icons.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/generated/l10n/app_localizations.dart';
 import 'package:overload_pro_app/product/models/user_profile_model.dart';
@@ -72,7 +73,7 @@ class WeightHistoryCard extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
             child: Row(
               children: [
-                const Icon(Icons.show_chart, color: Colors.white, size: 28),
+                const Icon(AppIcons.chart, color: Colors.white, size: 28),
                 const SizedBox(width: 12),
                 Text(
                   l10n.weightHistory,
@@ -110,7 +111,7 @@ class WeightHistoryCard extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const Icon(
-                        Icons.track_changes,
+                        AppIcons.targetWeight,
                         color: Colors.green,
                         size: 16,
                       ),
@@ -198,7 +199,7 @@ class WeightHistoryCard extends StatelessWidget {
                                 .primaryColor
                                 .withValues(alpha: 0.1),
                             child: Icon(
-                              Icons.monitor_weight,
+                              AppIcons.weight,
                               color: Theme.of(context).primaryColor,
                             ),
                           ),
@@ -206,7 +207,7 @@ class WeightHistoryCard extends StatelessWidget {
                             Tooltip(
                               message: l10n.maxWeight,
                               child: const Icon(
-                                Icons.emoji_events,
+                                AppIcons.record,
                                 color: Colors.amber,
                                 size: 18,
                               ),
@@ -215,7 +216,7 @@ class WeightHistoryCard extends StatelessWidget {
                             Tooltip(
                               message: l10n.minWeight,
                               child: const Icon(
-                                Icons.star,
+                                AppIcons.star,
                                 color: Colors.blue,
                                 size: 18,
                               ),
@@ -224,7 +225,7 @@ class WeightHistoryCard extends StatelessWidget {
                             Tooltip(
                               message: l10n.biggestLoss,
                               child: const Icon(
-                                Icons.trending_down,
+                                AppIcons.trendDown,
                                 color: Colors.green,
                                 size: 18,
                               ),
@@ -233,7 +234,7 @@ class WeightHistoryCard extends StatelessWidget {
                             Tooltip(
                               message: l10n.biggestGain,
                               child: const Icon(
-                                Icons.trending_up,
+                                AppIcons.trendUp,
                                 color: Colors.red,
                                 size: 18,
                               ),
@@ -287,8 +288,8 @@ class WeightHistoryCard extends StatelessWidget {
                                 children: [
                                   Icon(
                                     isPositive
-                                        ? Icons.arrow_upward
-                                        : Icons.arrow_downward,
+                                        ? AppIcons.increase
+                                        : AppIcons.decrease,
                                     size: 16,
                                     color:
                                         isPositive ? Colors.red : Colors.green,
@@ -308,7 +309,7 @@ class WeightHistoryCard extends StatelessWidget {
                               ),
                             ),
                           IconButton(
-                            icon: const Icon(Icons.delete_outline),
+                            icon: const Icon(AppIcons.delete),
                             onPressed: () => onDeleteRecord(record.id),
                             color: Colors.red,
                           ),

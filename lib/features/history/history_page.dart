@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:overload_pro_app/core/constants/app_icons.dart';
 import 'package:overload_pro_app/core/enums/set_type.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
@@ -88,7 +89,7 @@ class _HistoryPageState extends State<HistoryPage> with LocalizationMixin {
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Icon(
-                          Icons.fitness_center,
+                          AppIcons.exercise,
                           color: Theme.of(context).colorScheme.primary,
                           size: 20,
                         ),
@@ -125,7 +126,7 @@ class _HistoryPageState extends State<HistoryPage> with LocalizationMixin {
                       subtitle: Row(
                         children: [
                           Icon(
-                            Icons.calendar_today_outlined,
+                            AppIcons.calendar,
                             size: 14,
                             color: Theme.of(context)
                                 .textTheme
@@ -171,7 +172,7 @@ class _HistoryPageState extends State<HistoryPage> with LocalizationMixin {
                       ),
                       trailing: IconButton(
                         icon: Icon(
-                          Icons.delete_rounded,
+                          AppIcons.delete,
                           color: Theme.of(context).colorScheme.error,
                           size: context.highValue,
                         ),

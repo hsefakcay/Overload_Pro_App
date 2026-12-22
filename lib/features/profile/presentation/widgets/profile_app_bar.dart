@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:overload_pro_app/core/constants/app_icons.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/product/models/user_profile_model.dart';
 
@@ -41,7 +42,7 @@ class ProfileAppBar extends StatelessWidget {
                 CircleAvatar(
                   radius: 40,
                   backgroundColor: Colors.white24,
-                  child: Icon(Icons.person, size: 40, color: Colors.white),
+                  child: Icon(AppIcons.profile, size: 40, color: Colors.white),
                 ),
                 SizedBox(height: 8),
               ],

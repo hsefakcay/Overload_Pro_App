@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:overload_pro_app/core/constants/app_icons.dart';
 import 'package:overload_pro_app/core/enums/muscle_group.dart';
 import 'package:overload_pro_app/core/generated/l10n/app_localizations.dart';
 import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
@@ -173,7 +174,7 @@ class _ExerciseTile extends StatelessWidget {
                 ),
               ),
               Icon(
-                Icons.chevron_right_rounded,
+                AppIcons.chevronRight,
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ],
@@ -197,7 +198,7 @@ class _EmptyResult extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
-            Icons.search_off_rounded,
+            AppIcons.search,
             size: 48,
             color: theme.colorScheme.onSurfaceVariant,
           ),

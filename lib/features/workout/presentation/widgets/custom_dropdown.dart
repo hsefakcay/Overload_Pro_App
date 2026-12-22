@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:overload_pro_app/core/constants/app_icons.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/features/workout/presentation/widgets/custom_dropdown_menu.dart';
 
@@ -64,7 +65,7 @@ class CustomDropdown<T> extends StatelessWidget {
         ),
         menuMaxHeight: menuMaxHeight,
         icon: Icon(
-          Icons.arrow_drop_down,
+          AppIcons.dropdown,
           color: theme.brightness == Brightness.light
               ? Colors.black54
               : Colors.white70,

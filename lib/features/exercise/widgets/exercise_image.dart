@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:overload_pro_app/core/constants/app_icons.dart';
 
 /// Square exercise thumbnail.
 ///
@@ -48,7 +49,7 @@ class _Placeholder extends StatelessWidget {
     return ColoredBox(
       color: colors.surfaceContainerHigh,
       child: Icon(
-        Icons.fitness_center_rounded,
+        AppIcons.exercise,
         color: colors.onSurfaceVariant.withValues(alpha: 0.6),
       ),
     );

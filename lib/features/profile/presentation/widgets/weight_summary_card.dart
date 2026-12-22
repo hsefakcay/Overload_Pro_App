@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:overload_pro_app/core/constants/app_icons.dart';
 import 'package:overload_pro_app/core/enums/bmi_status_enum.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/generated/l10n/app_localizations.dart';
@@ -45,7 +46,7 @@ class WeightSummaryCard extends StatelessWidget {
                     context,
                     l10n.currentWeight,
                     '$latestWeight ${l10n.kg}',
-                    Icons.monitor_weight,
+                    AppIcons.weight,
                     weightChange,
                     l10n,
                   ),
@@ -55,7 +56,7 @@ class WeightSummaryCard extends StatelessWidget {
                     context,
                     l10n.targetWeight,
                     '${profile.targetWeight} ${l10n.kg}',
-                    Icons.track_changes,
+                    AppIcons.targetWeight,
                     null,
                     l10n,
                   ),
@@ -65,7 +66,7 @@ class WeightSummaryCard extends StatelessWidget {
                     context,
                     l10n.height,
                     '${profile.height} cm',
-                    Icons.height,
+                    AppIcons.height,
                     null,
                     l10n,
                   ),
@@ -86,7 +87,7 @@ class WeightSummaryCard extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(
-                      Icons.health_and_safety,
+                      AppIcons.bmi,
                       color: bmiStatus.getColor(),
                       size: 20,
                     ),
@@ -157,7 +158,7 @@ class WeightSummaryCard extends StatelessWidget {
   ) {
     final isPositive = change > 0;
     final color = isPositive ? Colors.red : Colors.green;
-    final icon = isPositive ? Icons.arrow_upward : Icons.arrow_downward;
+    final icon = isPositive ? AppIcons.increase : AppIcons.decrease;
 
     return Row(
       mainAxisSize: MainAxisSize.min,

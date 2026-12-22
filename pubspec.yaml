@@ -48,6 +48,16 @@ flutter:
   assets:
     - assets/exercises/
   fonts:
+    # Phosphor icon font (MIT licence: assets/fonts/Phosphor/LICENSE)
+    - family: PhosphorRegular
+      fonts:
+        - asset: assets/fonts/Phosphor/Phosphor-Regular.ttf
+    - family: PhosphorFill
+      fonts:
+        - asset: assets/fonts/Phosphor/Phosphor-Fill.ttf
+    - family: PhosphorBold
+      fonts:
+        - asset: assets/fonts/Phosphor/Phosphor-Bold.ttf
     # Plus Jakarta Sans (OFL licence: assets/fonts/PlusJakartaSans/OFL.txt)
     - family: PlusJakartaSans
       fonts:
