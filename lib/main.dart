@@ -55,9 +55,9 @@ class MyApp extends StatelessWidget {
             debugShowCheckedModeBanner: false,
             theme: AppTheme.light,
             darkTheme: AppTheme.dark,
-            themeMode: state is ThemeLoaded && state.isDarkMode
-                ? ThemeMode.dark
-                : ThemeMode.light,
+            themeMode: state is ThemeLoaded && !state.isDarkMode
+                ? ThemeMode.light
+                : ThemeMode.dark,
             initialRoute: AppRoutes.main,
             routes: AppRoutes.routes,
             localizationsDelegates: const [
