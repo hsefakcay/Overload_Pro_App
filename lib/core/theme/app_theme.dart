@@ -13,6 +13,9 @@ class AppTheme {
   static const Color primaryColor = Color(0xFF5B5BD6);
   static const Color splashBackgroundColor = Color(0xFF15324e);
 
+  /// Bundled variable font; supports the full Turkish alphabet.
+  static const String fontFamily = 'PlusJakartaSans';
+
   static const double _radius = AppConstants.radiusL;
 
   static final ThemeData light = _build(Brightness.light);
@@ -44,7 +47,7 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: brightness,
-      fontFamily: 'Inter',
+      fontFamily: fontFamily,
       colorScheme: colors,
       scaffoldBackgroundColor: colors.surface,
       splashFactory: InkSparkle.splashFactory,
@@ -55,7 +58,7 @@ class AppTheme {
         backgroundColor: colors.surface,
         foregroundColor: colors.onSurface,
         titleTextStyle: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: fontFamily,
           color: colors.onSurface,
           fontSize: 22,
           fontWeight: FontWeight.w700,
@@ -97,12 +100,12 @@ class AppTheme {
         checkmarkColor: colors.onPrimary,
         showCheckmark: false,
         labelStyle: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: fontFamily,
           fontWeight: FontWeight.w600,
           color: colors.onSurface,
         ),
         secondaryLabelStyle: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: fontFamily,
           fontWeight: FontWeight.w600,
           color: colors.onPrimary,
         ),
