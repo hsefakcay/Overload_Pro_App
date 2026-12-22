@@ -16,10 +16,10 @@ void main() {
       ]);
 
       expect(result.keys, [MuscleGroup.chest, MuscleGroup.back]);
-      expect(
-        result[MuscleGroup.chest]!.map((e) => e.name),
-        ['Bench Press', 'Pec Deck'],
-      );
+      expect(result[MuscleGroup.chest]!.map((e) => e.name), [
+        'Bench Press',
+        'Pec Deck',
+      ]);
     });
 
     test('puts unknown groups last under null', () {

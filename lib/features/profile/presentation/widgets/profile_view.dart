@@ -61,20 +61,12 @@ class _ErrorView extends StatelessWidget {
   final String message;
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Text(
-        message,
-        style: context.bodyMedium,
-      ),
-    );
+    return Center(child: Text(message, style: context.bodyMedium));
   }
 }
 
 class _ProfileContent extends StatelessWidget {
-  const _ProfileContent({
-    required this.profile,
-    required this.weightRecords,
-  });
+  const _ProfileContent({required this.profile, required this.weightRecords});
   final UserProfileModel profile;
   final List<WeightRecordModel> weightRecords;
   @override
@@ -196,11 +188,7 @@ class _ProfileActionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      child: ListTile(
-        leading: Icon(icon),
-        title: Text(title),
-        onTap: onTap,
-      ),
+      child: ListTile(leading: Icon(icon), title: Text(title), onTap: onTap),
     );
   }
 }

@@ -21,8 +21,9 @@ class WeightSummaryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final latestWeight =
-        weightRecords.isNotEmpty ? weightRecords.first.weight : 0.0;
+    final latestWeight = weightRecords.isNotEmpty
+        ? weightRecords.first.weight
+        : 0.0;
     final bmi = profile.height > 0
         ? (latestWeight / ((profile.height / 100) * (profile.height / 100)))
         : 0.0;
@@ -77,8 +78,10 @@ class WeightSummaryCard extends StatelessWidget {
             GestureDetector(
               onTap: () => onBMITap(bmi),
               child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
                 decoration: BoxDecoration(
                   color: bmiStatus.getColor().withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(12),
@@ -86,11 +89,7 @@ class WeightSummaryCard extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
-                      AppIcons.bmi,
-                      color: bmiStatus.getColor(),
-                      size: 20,
-                    ),
+                    Icon(AppIcons.bmi, color: bmiStatus.getColor(), size: 20),
                     const SizedBox(width: 8),
                     Text(
                       '${l10n.bmi}: ${bmi.toStringAsFixed(1)}',
@@ -126,22 +125,13 @@ class WeightSummaryCard extends StatelessWidget {
   ) {
     return Column(
       children: [
-        Icon(
-          icon,
-          color: Theme.of(context).colorScheme.primary,
-          size: 24,
-        ),
+        Icon(icon, color: Theme.of(context).colorScheme.primary, size: 24),
         const SizedBox(height: 8),
-        Text(
-          label,
-          style: context.bodySmall,
-        ),
+        Text(label, style: context.bodySmall),
         const SizedBox(height: 4),
         Text(
           value,
-          style: context.titleMedium.copyWith(
-            fontWeight: FontWeight.bold,
-          ),
+          style: context.titleMedium.copyWith(fontWeight: FontWeight.bold),
         ),
         if (change != null) ...[
           const SizedBox(height: 4),

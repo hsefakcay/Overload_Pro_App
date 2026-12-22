@@ -81,14 +81,14 @@ class _EditProfilePageState extends State<EditProfilePage> {
   void _saveProfile() {
     if (_formKey.currentState?.validate() ?? false) {
       context.read<ProfileBloc>().add(
-            UpdateProfile(
-              name: _nameController.text.trim(),
-              height: parseDecimal(_heightController.text)!,
-              targetWeight: parseDecimal(_targetWeightController.text)!,
-              weight: parseDecimal(_weightController.text)!,
-              photoUrl: _pickedImage?.path ?? widget.initialPhotoUrl,
-            ),
-          );
+        UpdateProfile(
+          name: _nameController.text.trim(),
+          height: parseDecimal(_heightController.text)!,
+          targetWeight: parseDecimal(_targetWeightController.text)!,
+          weight: parseDecimal(_weightController.text)!,
+          photoUrl: _pickedImage?.path ?? widget.initialPhotoUrl,
+        ),
+      );
       Navigator.pop(context);
     }
   }
@@ -120,12 +120,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
                     backgroundImage: _pickedImage != null
                         ? FileImage(File(_pickedImage!.path))
                         : (widget.initialPhotoUrl != null
-                            ? NetworkImage(widget.initialPhotoUrl!)
-                            : null) as ImageProvider?,
+                                  ? NetworkImage(widget.initialPhotoUrl!)
+                                  : null)
+                              as ImageProvider?,
                     child:
                         _pickedImage == null && widget.initialPhotoUrl == null
-                            ? const Icon(AppIcons.profile, size: 48)
-                            : null,
+                        ? const Icon(AppIcons.profile, size: 48)
+                        : null,
                   ),
                 ),
               ),
@@ -139,32 +140,33 @@ class _EditProfilePageState extends State<EditProfilePage> {
               TextFormField(
                 controller: _weightController,
                 decoration: InputDecoration(labelText: l10n.weightKgLabel),
-                keyboardType:
-                    const TextInputType.numberWithOptions(decimal: true),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
                 validator: decimalValidator,
               ),
               const SizedBox(height: 8),
               TextFormField(
                 controller: _targetWeightController,
-                decoration:
-                    InputDecoration(labelText: l10n.targetWeightKgLabel),
-                keyboardType:
-                    const TextInputType.numberWithOptions(decimal: true),
+                decoration: InputDecoration(
+                  labelText: l10n.targetWeightKgLabel,
+                ),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
                 validator: decimalValidator,
               ),
               const SizedBox(height: 8),
               TextFormField(
                 controller: _heightController,
                 decoration: InputDecoration(labelText: l10n.heightCmLabel),
-                keyboardType:
-                    const TextInputType.numberWithOptions(decimal: true),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
                 validator: decimalValidator,
               ),
               const SizedBox(height: 16),
-              ElevatedButton(
-                onPressed: _saveProfile,
-                child: Text(l10n.save),
-              ),
+              ElevatedButton(onPressed: _saveProfile, child: Text(l10n.save)),
             ],
           ),
         ),

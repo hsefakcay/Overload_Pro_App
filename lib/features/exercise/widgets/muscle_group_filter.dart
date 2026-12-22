@@ -44,8 +44,9 @@ class MuscleGroupFilter extends StatelessWidget {
               ],
             ),
             selected: isSelected,
-            labelStyle:
-                isSelected ? ChipTheme.of(context).secondaryLabelStyle : null,
+            labelStyle: isSelected
+                ? ChipTheme.of(context).secondaryLabelStyle
+                : null,
             onSelected: (_) => onChanged(group),
           );
         },

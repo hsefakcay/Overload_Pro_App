@@ -17,22 +17,28 @@ abstract final class AppIcons {
   static const IconData workout = IconData(0xe0b6, fontFamily: _regularFont);
 
   /// Phosphor `barbell` (fill).
-  static const IconData workoutSelected =
-      IconData(0xe0b6, fontFamily: _fillFont);
+  static const IconData workoutSelected = IconData(
+    0xe0b6,
+    fontFamily: _fillFont,
+  );
 
   /// Phosphor `clockCounterClockwise` (regular).
   static const IconData history = IconData(0xe1a0, fontFamily: _regularFont);
 
   /// Phosphor `clockCounterClockwise` (fill).
-  static const IconData historySelected =
-      IconData(0xe1a0, fontFamily: _fillFont);
+  static const IconData historySelected = IconData(
+    0xe1a0,
+    fontFamily: _fillFont,
+  );
 
   /// Phosphor `user` (regular).
   static const IconData profile = IconData(0xe4c2, fontFamily: _regularFont);
 
   /// Phosphor `user` (fill).
-  static const IconData profileSelected =
-      IconData(0xe4c2, fontFamily: _fillFont);
+  static const IconData profileSelected = IconData(
+    0xe4c2,
+    fontFamily: _fillFont,
+  );
 
   // Actions
   /// Phosphor `plus` (bold).
@@ -51,8 +57,10 @@ abstract final class AppIcons {
   static const IconData clear = IconData(0xe4f6, fontFamily: _regularFont);
 
   /// Phosphor `caretRight` (regular).
-  static const IconData chevronRight =
-      IconData(0xe13a, fontFamily: _regularFont);
+  static const IconData chevronRight = IconData(
+    0xe13a,
+    fontFamily: _regularFont,
+  );
 
   /// Phosphor `caretDown` (regular).
   static const IconData dropdown = IconData(0xe136, fontFamily: _regularFont);
@@ -65,12 +73,16 @@ abstract final class AppIcons {
   static const IconData record = IconData(0xe67e, fontFamily: _regularFont);
 
   /// Phosphor `trophy` (fill).
-  static const IconData recordSelected =
-      IconData(0xe67e, fontFamily: _fillFont);
+  static const IconData recordSelected = IconData(
+    0xe67e,
+    fontFamily: _fillFont,
+  );
 
   /// Phosphor `arrowsClockwise` (regular).
-  static const IconData lastSession =
-      IconData(0xe094, fontFamily: _regularFont);
+  static const IconData lastSession = IconData(
+    0xe094,
+    fontFamily: _regularFont,
+  );
 
   /// Phosphor `repeat` (regular).
   static const IconData reps = IconData(0xe3f6, fontFamily: _regularFont);
@@ -85,8 +97,10 @@ abstract final class AppIcons {
   static const IconData weight = IconData(0xe750, fontFamily: _regularFont);
 
   /// Phosphor `target` (regular).
-  static const IconData targetWeight =
-      IconData(0xe47c, fontFamily: _regularFont);
+  static const IconData targetWeight = IconData(
+    0xe47c,
+    fontFamily: _regularFont,
+  );
 
   /// Phosphor `ruler` (regular).
   static const IconData height = IconData(0xe6b8, fontFamily: _regularFont);

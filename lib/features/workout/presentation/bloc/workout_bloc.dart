@@ -70,8 +70,9 @@ class WorkoutBloc extends Bloc<WorkoutEvent, WorkoutState> {
       if (state is WorkoutLoaded) {
         final currentWorkouts = (state as WorkoutLoaded).workoutSets;
         await _repository.deleteWorkout(event.id);
-        final updatedWorkouts =
-            currentWorkouts.where((workout) => workout.id != event.id).toList();
+        final updatedWorkouts = currentWorkouts
+            .where((workout) => workout.id != event.id)
+            .toList();
         emit(WorkoutLoaded(updatedWorkouts));
       }
     } catch (e) {

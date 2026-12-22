@@ -32,10 +32,7 @@ class WeightHistoryCard extends StatelessWidget {
         child: Padding(
           padding: context.paddingMedium,
           child: Center(
-            child: Text(
-              l10n.noWeightRecords,
-              style: context.bodyMedium,
-            ),
+            child: Text(l10n.noWeightRecords, style: context.bodyMedium),
           ),
         ),
       );
@@ -95,8 +92,10 @@ class WeightHistoryCard extends StatelessWidget {
                 if (records.isNotEmpty) _buildMotivationMessage(context, l10n),
                 const SizedBox(height: 8),
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
                     color: isDark
                         ? Colors.green.withValues(alpha: 0.18)
@@ -131,9 +130,7 @@ class WeightHistoryCard extends StatelessWidget {
                 const SizedBox(height: 16),
                 SizedBox(
                   height: 200,
-                  child: LineChart(
-                    _createLineChartData(context, isDark),
-                  ),
+                  child: LineChart(_createLineChartData(context, isDark)),
                 ),
                 const SizedBox(height: 16),
                 const Divider(),
@@ -188,7 +185,7 @@ class WeightHistoryCard extends StatelessWidget {
                     if (previousWeight != null && previousWeight != 0) {
                       percentChange =
                           ((record.weight - previousWeight) / previousWeight) *
-                              100;
+                          100;
                     }
 
                     return ListTile(
@@ -196,8 +193,7 @@ class WeightHistoryCard extends StatelessWidget {
                         alignment: Alignment.topRight,
                         children: [
                           CircleAvatar(
-                            backgroundColor: Theme.of(context)
-                                .primaryColor
+                            backgroundColor: Theme.of(context).primaryColor
                                 .withValues(alpha: 0.1),
                             child: Icon(
                               AppIcons.weight,
@@ -244,8 +240,9 @@ class WeightHistoryCard extends StatelessWidget {
                       ),
                       title: Text(
                         '${record.weight.toStringAsFixed(1)} ${l10n.kg}',
-                        style: context.titleSmall
-                            .copyWith(fontWeight: FontWeight.bold),
+                        style: context.titleSmall.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                       subtitle: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -280,8 +277,8 @@ class WeightHistoryCard extends StatelessWidget {
                                 color: isPositive
                                     ? Colors.red.withValues(alpha: 0.1)
                                     : isNegative
-                                        ? Colors.green.withValues(alpha: 0.1)
-                                        : Colors.grey.withValues(alpha: 0.1),
+                                    ? Colors.green.withValues(alpha: 0.1)
+                                    : Colors.grey.withValues(alpha: 0.1),
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Row(
@@ -292,8 +289,9 @@ class WeightHistoryCard extends StatelessWidget {
                                         ? AppIcons.increase
                                         : AppIcons.decrease,
                                     size: 16,
-                                    color:
-                                        isPositive ? Colors.red : Colors.green,
+                                    color: isPositive
+                                        ? Colors.red
+                                        : Colors.green,
                                   ),
                                   const SizedBox(width: 4),
                                   Text(
@@ -402,8 +400,9 @@ class WeightHistoryCard extends StatelessWidget {
                 padding: const EdgeInsets.only(top: 8),
                 child: Text(
                   DateFormat.Md(context.l10n.localeName).format(date),
-                  style: context.bodySmall
-                      .copyWith(color: isDark ? Colors.white70 : null),
+                  style: context.bodySmall.copyWith(
+                    color: isDark ? Colors.white70 : null,
+                  ),
                 ),
               );
             },
@@ -416,8 +415,9 @@ class WeightHistoryCard extends StatelessWidget {
             getTitlesWidget: (value, meta) {
               return Text(
                 value.toInt().toString(),
-                style: context.bodySmall
-                    .copyWith(color: isDark ? Colors.white70 : null),
+                style: context.bodySmall.copyWith(
+                  color: isDark ? Colors.white70 : null,
+                ),
               );
             },
             reservedSize: 42,
@@ -479,8 +479,9 @@ class WeightHistoryCard extends StatelessWidget {
               return LineTooltipItem(
                 '${spot.y.toStringAsFixed(1)} ${l10n.kg}',
                 TextStyle(
-                  color:
-                      isTarget ? Colors.lightGreenAccent : Colors.orangeAccent,
+                  color: isTarget
+                      ? Colors.lightGreenAccent
+                      : Colors.orangeAccent,
                   fontWeight: FontWeight.bold,
                 ),
               );

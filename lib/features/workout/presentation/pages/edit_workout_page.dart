@@ -10,10 +10,7 @@ import 'package:overload_pro_app/features/workout/presentation/widgets/custom_te
 import 'package:overload_pro_app/product/models/set_model.dart';
 
 class EditWorkoutPage extends StatefulWidget {
-  const EditWorkoutPage({
-    required this.workout,
-    super.key,
-  });
+  const EditWorkoutPage({required this.workout, super.key});
   final SetModel workout;
 
   @override
@@ -33,8 +30,9 @@ class _EditWorkoutPageState extends State<EditWorkoutPage>
   void initState() {
     super.initState();
     _weightController = TextEditingController();
-    _repsController =
-        TextEditingController(text: widget.workout.reps.toString());
+    _repsController = TextEditingController(
+      text: widget.workout.reps.toString(),
+    );
     _notesController = TextEditingController(text: widget.workout.notes ?? '');
     _selectedSetType = widget.workout.setType;
   }
@@ -43,8 +41,10 @@ class _EditWorkoutPageState extends State<EditWorkoutPage>
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_weightController.text.isEmpty) {
-      _weightController.text =
-          formatDecimal(widget.workout.weight, context.l10n.localeName);
+      _weightController.text = formatDecimal(
+        widget.workout.weight,
+        context.l10n.localeName,
+      );
     }
   }
 
@@ -84,9 +84,7 @@ class _EditWorkoutPageState extends State<EditWorkoutPage>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.edit),
-      ),
+      appBar: AppBar(title: Text(l10n.edit)),
       body: SingleChildScrollView(
         padding: context.paddingMedium,
         child: Form(
@@ -107,8 +105,9 @@ class _EditWorkoutPageState extends State<EditWorkoutPage>
                 controller: _weightController,
                 labelText: l10n.weight,
                 hintText: l10n.weightHint,
-                keyboardType:
-                    const TextInputType.numberWithOptions(decimal: true),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
                     return l10n.requiredField;
@@ -171,9 +170,7 @@ class _EditWorkoutPageState extends State<EditWorkoutPage>
               SizedBox(height: context.highValue),
               ElevatedButton(
                 onPressed: _isLoading ? null : _submitForm,
-                style: ElevatedButton.styleFrom(
-                  padding: context.paddingMedium,
-                ),
+                style: ElevatedButton.styleFrom(padding: context.paddingMedium),
                 child: _isLoading
                     ? const CircularProgressIndicator()
                     : Text(l10n.save),

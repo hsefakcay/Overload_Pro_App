@@ -46,8 +46,9 @@ class ProfileRepository {
 
   /// Saves the list of weight records to local storage.
   Future<void> saveWeightRecords(List<WeightRecordModel> records) async {
-    final recordsJson =
-        records.map((record) => json.encode(record.toJson())).toList();
+    final recordsJson = records
+        .map((record) => json.encode(record.toJson()))
+        .toList();
     await _prefs.setStringList(_weightRecordsKey, recordsJson);
   }
 

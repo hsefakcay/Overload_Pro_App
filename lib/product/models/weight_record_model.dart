@@ -10,11 +10,7 @@ class WeightRecordModel extends Equatable {
 
   factory WeightRecordModel.fromJson(Map<String, dynamic>? json) {
     if (json == null) {
-      return WeightRecordModel(
-        id: '',
-        weight: 0,
-        date: DateTime.now(),
-      );
+      return WeightRecordModel(id: '', weight: 0, date: DateTime.now());
     }
     return WeightRecordModel(
       id: json['id']?.toString() ?? '',

@@ -57,12 +57,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       _weightRecords = await _repository.getWeightRecords();
 
       // Profil yüklendi durumunu bildir
-      emit(
-        ProfileLoaded(
-          profile: _profile!,
-          weightRecords: _weightRecords,
-        ),
-      );
+      emit(ProfileLoaded(profile: _profile!, weightRecords: _weightRecords));
     } catch (e) {
       emit(ProfileError(e.toString()));
     }
@@ -103,12 +98,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       if (_profile != null) {
         // Güncellenmiş profili kaydet
         await _repository.saveProfile(_profile!);
-        emit(
-          ProfileLoaded(
-            profile: _profile!,
-            weightRecords: _weightRecords,
-          ),
-        );
+        emit(ProfileLoaded(profile: _profile!, weightRecords: _weightRecords));
       }
     } catch (e) {
       emit(ProfileError(e.toString()));
@@ -137,12 +127,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       _weightRecords = await _repository.getWeightRecords();
 
       if (_profile != null) {
-        emit(
-          ProfileLoaded(
-            profile: _profile!,
-            weightRecords: _weightRecords,
-          ),
-        );
+        emit(ProfileLoaded(profile: _profile!, weightRecords: _weightRecords));
       }
     } catch (e) {
       emit(ProfileError(e.toString()));
@@ -163,12 +148,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       _weightRecords = await _repository.getWeightRecords();
 
       if (_profile != null) {
-        emit(
-          ProfileLoaded(
-            profile: _profile!,
-            weightRecords: _weightRecords,
-          ),
-        );
+        emit(ProfileLoaded(profile: _profile!, weightRecords: _weightRecords));
       }
     } catch (e) {
       emit(ProfileError(e.toString()));

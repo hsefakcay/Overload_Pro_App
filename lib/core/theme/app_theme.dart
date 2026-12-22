@@ -28,10 +28,7 @@ class AppTheme {
     final isDark = brightness == Brightness.dark;
     // Volt palette: lime accent on graphite. In light mode lime is too pale
     // for text, so primary controls are ink with lime content instead.
-    final base = ColorScheme.fromSeed(
-      seedColor: volt,
-      brightness: brightness,
-    );
+    final base = ColorScheme.fromSeed(seedColor: volt, brightness: brightness);
     final colors = base.copyWith(
       primary: isDark ? volt : ink,
       onPrimary: isDark ? ink : volt,
@@ -39,13 +36,16 @@ class AppTheme {
       onSecondary: ink,
       surface: isDark ? const Color(0xFF0E0F11) : const Color(0xFFF5F6F3),
       onSurface: isDark ? const Color(0xFFF2F3F5) : ink,
-      onSurfaceVariant:
-          isDark ? const Color(0xFF9A9DA6) : const Color(0xFF5F636B),
+      onSurfaceVariant: isDark
+          ? const Color(0xFF9A9DA6)
+          : const Color(0xFF5F636B),
       surfaceContainerLowest: isDark ? const Color(0xFF18191C) : Colors.white,
-      surfaceContainerHigh:
-          isDark ? const Color(0xFF222428) : const Color(0xFFEBEDE8),
-      outlineVariant:
-          isDark ? const Color(0xFF2A2C30) : const Color(0xFFE2E4DF),
+      surfaceContainerHigh: isDark
+          ? const Color(0xFF222428)
+          : const Color(0xFFEBEDE8),
+      outlineVariant: isDark
+          ? const Color(0xFF2A2C30)
+          : const Color(0xFFE2E4DF),
     );
     final roundedShape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(_radius),

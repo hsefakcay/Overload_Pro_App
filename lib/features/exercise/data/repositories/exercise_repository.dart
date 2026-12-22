@@ -152,11 +152,7 @@ class ExerciseRepository {
       name: 'Crunch',
       muscleGroup: 'muscleGroupAbs',
     ),
-    const ExerciseModel(
-      id: '27',
-      name: 'Plank',
-      muscleGroup: 'muscleGroupAbs',
-    ),
+    const ExerciseModel(id: '27', name: 'Plank', muscleGroup: 'muscleGroupAbs'),
     const ExerciseModel(
       id: '28',
       name: 'Russian Twist',

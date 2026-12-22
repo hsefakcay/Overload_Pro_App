@@ -53,10 +53,7 @@ class CustomDropdown<T> extends StatelessWidget {
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(context.lowValue),
-            borderSide: BorderSide(
-              color: theme.colorScheme.primary,
-              width: 2,
-            ),
+            borderSide: BorderSide(color: theme.colorScheme.primary, width: 2),
           ),
           contentPadding: EdgeInsets.symmetric(
             horizontal: context.lowValue,

@@ -22,10 +22,7 @@ class ExerciseListItem extends StatelessWidget {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
         side: isSelected
-            ? BorderSide(
-                color: Theme.of(context).colorScheme.primary,
-                width: 3,
-              )
+            ? BorderSide(color: Theme.of(context).colorScheme.primary, width: 3)
             : BorderSide(
                 color: Theme.of(context).colorScheme.secondary,
                 width: 0.5,
@@ -40,9 +37,7 @@ class ExerciseListItem extends StatelessWidget {
               padding: context.paddingLow,
               child: _buildExerciseImage(context),
             ),
-            Expanded(
-              child: _buildExerciseDetails(context),
-            ),
+            Expanded(child: _buildExerciseDetails(context)),
           ],
         ),
       ),
@@ -56,9 +51,7 @@ class ExerciseListItem extends StatelessWidget {
         imagePath: exercise.imageUrl,
         width: context.dynamicWidth(0.25),
         height: context.dynamicWidth(0.2),
-        borderRadius: const BorderRadius.horizontal(
-          left: Radius.circular(12),
-        ),
+        borderRadius: const BorderRadius.horizontal(left: Radius.circular(12)),
       ),
     );
   }
@@ -71,16 +64,11 @@ class ExerciseListItem extends StatelessWidget {
         children: [
           Text(
             exercise.name,
-            style: context.titleMedium.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
+            style: context.titleMedium.copyWith(fontWeight: FontWeight.bold),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
-          Text(
-            exercise.muscleGroup ?? '',
-            style: context.bodyMedium,
-          ),
+          Text(exercise.muscleGroup ?? '', style: context.bodyMedium),
         ],
       ),
     );

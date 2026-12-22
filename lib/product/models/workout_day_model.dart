@@ -30,13 +30,7 @@ class WorkoutDayModel extends Equatable {
   final String? notes;
 
   @override
-  List<Object?> get props => [
-        id,
-        name,
-        exercises,
-        date,
-        notes,
-      ];
+  List<Object?> get props => [id, name, exercises, date, notes];
 
   WorkoutDayModel copyWith({
     String? id,

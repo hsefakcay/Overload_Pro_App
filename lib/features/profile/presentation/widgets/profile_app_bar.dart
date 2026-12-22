@@ -4,10 +4,7 @@ import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/product/models/user_profile_model.dart';
 
 class ProfileAppBar extends StatelessWidget {
-  const ProfileAppBar({
-    required this.profile,
-    super.key,
-  });
+  const ProfileAppBar({required this.profile, super.key});
   final UserProfileModel profile;
 
   @override

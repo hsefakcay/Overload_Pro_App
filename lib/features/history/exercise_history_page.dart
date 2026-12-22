@@ -328,11 +328,7 @@ class _SetTile extends StatelessWidget {
                 ),
                 SetTypeChip(setType: set.setType),
                 const SizedBox(width: 4),
-                Icon(
-                  AppIcons.edit,
-                  size: 18,
-                  color: colors.onSurfaceVariant,
-                ),
+                Icon(AppIcons.edit, size: 18, color: colors.onSurfaceVariant),
               ],
             ),
           ),

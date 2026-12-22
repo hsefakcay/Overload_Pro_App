@@ -14,10 +14,7 @@ class ProfileInitial extends ProfileState {}
 class ProfileLoading extends ProfileState {}
 
 class ProfileLoaded extends ProfileState {
-  const ProfileLoaded({
-    required this.profile,
-    required this.weightRecords,
-  });
+  const ProfileLoaded({required this.profile, required this.weightRecords});
   final UserProfileModel profile;
   final List<WeightRecordModel> weightRecords;
 

@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -34,11 +35,8 @@ class MyApp extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider<WorkoutBloc>(
-          create: (context) => WorkoutBloc(
-            WorkoutRepositoryImpl(
-              DatabaseHelper(),
-            ),
-          ),
+          create: (context) =>
+              WorkoutBloc(WorkoutRepositoryImpl(DatabaseHelper())),
         ),
         BlocProvider<ThemeBloc>(
           create: (context) =>
