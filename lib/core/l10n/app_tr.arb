@@ -17,7 +17,7 @@
     "exerciseName": "Hareket Adı",
     "exerciseHint": "Örn: Squat, Bench Press",
     "weight": "Ağırlık",
-    "weightHint": "Örn: 60.5",
+    "weightHint": "Örn: 60,5",
     "sets": "Set Sayısı",
     "setsHint": "Örn: 3",
     "reps": "Tekrar Sayısı",

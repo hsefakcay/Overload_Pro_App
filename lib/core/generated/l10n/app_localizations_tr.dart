@@ -90,7 +90,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get weight => 'Ağırlık';
 
   @override
-  String get weightHint => 'Örn: 60.5';
+  String get weightHint => 'Örn: 60,5';
 
   @override
   String get sets => 'Set Sayısı';
