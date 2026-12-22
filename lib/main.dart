@@ -53,8 +53,8 @@ class MyApp extends StatelessWidget {
           return MaterialApp(
             title: AppConstants.appName,
             debugShowCheckedModeBanner: false,
-            theme: AppTheme.getLightTheme(context),
-            darkTheme: AppTheme.getDarkTheme(context),
+            theme: AppTheme.light,
+            darkTheme: AppTheme.dark,
             themeMode: state is ThemeLoaded && state.isDarkMode
                 ? ThemeMode.dark
                 : ThemeMode.light,
