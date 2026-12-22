@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:overload_pro_app/core/generated/l10n/app_localizations.dart';
 
 /// Represents the different BMI (Body Mass Index) status categories.

@@ -4,6 +4,9 @@ analyzer:
   exclude:
     - lib/core/generated/**
     - "**/*.g.dart"
+    - build/**
+    - android/**
+    - ios/**
 
 linter:
   rules:
