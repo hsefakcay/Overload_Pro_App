@@ -158,7 +158,7 @@ abstract class AppLocalizations {
   /// The name of the application
   ///
   /// In en, this message translates to:
-  /// **'Weight Tracker'**
+  /// **'Overload Pro'**
   String get appName;
 
   /// Save button text

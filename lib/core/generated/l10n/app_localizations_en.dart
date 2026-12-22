@@ -39,7 +39,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get categoryLabel => 'Category';
 
   @override
-  String get appName => 'Weight Tracker';
+  String get appName => 'Overload Pro';
 
   @override
   String get save => 'Save';

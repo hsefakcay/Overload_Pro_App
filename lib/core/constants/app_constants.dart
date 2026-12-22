@@ -2,7 +2,7 @@ class AppConstants {
   const AppConstants._();
 
   // App
-  static const String appName = 'Weight Tracker';
+  static const String appName = 'Overload Pro';
   static const String appVersion = '1.0.0';
 
   // Navigation
