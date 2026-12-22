@@ -84,7 +84,7 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
-                        '${stats.totalSets} set',
+                        l10n.setCount(stats.totalSets),
                         style: context.bodySmall.copyWith(
                           color: Theme.of(context).primaryColor,
                           fontWeight: FontWeight.bold,
@@ -203,7 +203,7 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
-                        '${entry.value} set',
+                        l10n.setCount(entry.value),
                         style: context.bodySmall.copyWith(
                           color: Theme.of(context).colorScheme.tertiary,
                           fontWeight: FontWeight.bold,

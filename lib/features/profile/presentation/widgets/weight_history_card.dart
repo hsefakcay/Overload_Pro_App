@@ -1,5 +1,7 @@
 import 'package:fl_chart/fl_chart.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:overload_pro_app/core/constants/app_icons.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/generated/l10n/app_localizations.dart';
 import 'package:overload_pro_app/product/models/user_profile_model.dart';
@@ -19,7 +21,7 @@ class WeightHistoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     if (records.isEmpty) {
@@ -72,7 +74,7 @@ class WeightHistoryCard extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
             child: Row(
               children: [
-                const Icon(Icons.show_chart, color: Colors.white, size: 28),
+                const Icon(AppIcons.chart, color: Colors.white, size: 28),
                 const SizedBox(width: 12),
                 Text(
                   l10n.weightHistory,
@@ -110,7 +112,7 @@ class WeightHistoryCard extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const Icon(
-                        Icons.track_changes,
+                        AppIcons.targetWeight,
                         color: Colors.green,
                         size: 16,
                       ),
@@ -198,7 +200,7 @@ class WeightHistoryCard extends StatelessWidget {
                                 .primaryColor
                                 .withValues(alpha: 0.1),
                             child: Icon(
-                              Icons.monitor_weight,
+                              AppIcons.weight,
                               color: Theme.of(context).primaryColor,
                             ),
                           ),
@@ -206,7 +208,7 @@ class WeightHistoryCard extends StatelessWidget {
                             Tooltip(
                               message: l10n.maxWeight,
                               child: const Icon(
-                                Icons.emoji_events,
+                                AppIcons.record,
                                 color: Colors.amber,
                                 size: 18,
                               ),
@@ -215,7 +217,7 @@ class WeightHistoryCard extends StatelessWidget {
                             Tooltip(
                               message: l10n.minWeight,
                               child: const Icon(
-                                Icons.star,
+                                AppIcons.star,
                                 color: Colors.blue,
                                 size: 18,
                               ),
@@ -224,7 +226,7 @@ class WeightHistoryCard extends StatelessWidget {
                             Tooltip(
                               message: l10n.biggestLoss,
                               child: const Icon(
-                                Icons.trending_down,
+                                AppIcons.trendDown,
                                 color: Colors.green,
                                 size: 18,
                               ),
@@ -233,7 +235,7 @@ class WeightHistoryCard extends StatelessWidget {
                             Tooltip(
                               message: l10n.biggestGain,
                               child: const Icon(
-                                Icons.trending_up,
+                                AppIcons.trendUp,
                                 color: Colors.red,
                                 size: 18,
                               ),
@@ -287,8 +289,8 @@ class WeightHistoryCard extends StatelessWidget {
                                 children: [
                                   Icon(
                                     isPositive
-                                        ? Icons.arrow_upward
-                                        : Icons.arrow_downward,
+                                        ? AppIcons.increase
+                                        : AppIcons.decrease,
                                     size: 16,
                                     color:
                                         isPositive ? Colors.red : Colors.green,
@@ -308,7 +310,7 @@ class WeightHistoryCard extends StatelessWidget {
                               ),
                             ),
                           IconButton(
-                            icon: const Icon(Icons.delete_outline),
+                            icon: const Icon(AppIcons.delete),
                             onPressed: () => onDeleteRecord(record.id),
                             color: Colors.red,
                           ),
@@ -359,7 +361,7 @@ class WeightHistoryCard extends StatelessWidget {
   }
 
   LineChartData _createLineChartData(BuildContext context, bool isDark) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final spots = <FlSpot>[];
     final targetSpots = <FlSpot>[];
     final targetWeight = profile.targetWeight;
@@ -399,7 +401,7 @@ class WeightHistoryCard extends StatelessWidget {
               return Padding(
                 padding: const EdgeInsets.only(top: 8),
                 child: Text(
-                  '${date.day}/${date.month}',
+                  DateFormat.Md(context.l10n.localeName).format(date),
                   style: context.bodySmall
                       .copyWith(color: isDark ? Colors.white70 : null),
                 ),
@@ -499,38 +501,6 @@ class WeightHistoryCard extends StatelessWidget {
     );
   }
 
-  String _formatDate(DateTime date, BuildContext context) {
-    // Türkçe ve İngilizce için ay isimleri
-    final locale = Localizations.localeOf(context).languageCode;
-    final monthsTr = [
-      'Oca',
-      'Şub',
-      'Mar',
-      'Nis',
-      'May',
-      'Haz',
-      'Tem',
-      'Ağu',
-      'Eyl',
-      'Eki',
-      'Kas',
-      'Ara',
-    ];
-    final monthsEn = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ];
-    final months = locale == 'tr' ? monthsTr : monthsEn;
-    return '${date.day} ${months[date.month - 1]} ${date.year}';
-  }
+  String _formatDate(DateTime date, BuildContext context) =>
+      DateFormat.yMMMd(context.l10n.localeName).format(date);
 }

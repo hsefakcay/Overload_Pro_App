@@ -4,6 +4,7 @@
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:overload_pro_app/core/constants/app_icons.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/generated/l10n/app_localizations.dart';
 import 'package:overload_pro_app/core/router/app_routes.dart';
@@ -93,7 +94,12 @@ class _ProfileContent extends StatelessWidget {
                   onBMITap: (bmi) => _showBMIInfoDialog(context, bmi),
                 ),
                 SizedBox(height: context.mediumValue),
-                _ProfileActions(profile: profile),
+                _ProfileActions(
+                  profile: profile,
+                  currentWeight: weightRecords.isNotEmpty
+                      ? weightRecords.first.weight
+                      : profile.weight,
+                ),
               ],
             ),
           ),
@@ -108,25 +114,28 @@ class _ProfileContent extends StatelessWidget {
 }
 
 class _ProfileActions extends StatelessWidget {
-  const _ProfileActions({required this.profile});
+  const _ProfileActions({required this.profile, required this.currentWeight});
   final UserProfileModel profile;
+  final double currentWeight;
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     return Column(
       children: [
         _ProfileActionCard(
-          icon: Icons.edit,
+          icon: AppIcons.edit,
           title: l10n.editPersonalInfo,
-          onTap: () async {
-            final result = await Navigator.push(
+          // UpdateProfile emits the saved profile itself. Reloading here
+          // raced with it and put the old profile back.
+          onTap: () {
+            Navigator.push<void>(
               context,
               MaterialPageRoute<dynamic>(
                 builder: (_) => BlocProvider.value(
                   value: context.read<ProfileBloc>(),
                   child: EditProfilePage(
                     initialName: profile.name,
-                    initialWeight: profile.targetWeight,
+                    initialWeight: currentWeight,
                     initialHeight: profile.height,
                     initialPhotoUrl: profile.photoUrl,
                     initialTargetWeight: profile.targetWeight,
@@ -134,13 +143,10 @@ class _ProfileActions extends StatelessWidget {
                 ),
               ),
             );
-            if (result == true && context.mounted) {
-              context.read<ProfileBloc>().add(LoadProfile());
-            }
           },
         ),
         _ProfileActionCard(
-          icon: Icons.monitor_weight_rounded,
+          icon: AppIcons.weight,
           title: l10n.weightTracking,
           onTap: () {
             Navigator.of(context).push(
@@ -154,7 +160,7 @@ class _ProfileActions extends StatelessWidget {
           },
         ),
         _ProfileActionCard(
-          icon: Icons.bar_chart_outlined,
+          icon: AppIcons.statistics,
           title: l10n.statistics,
           onTap: () {
             Navigator.pushNamed(context, AppRoutes.workoutStatistics);
@@ -162,7 +168,7 @@ class _ProfileActions extends StatelessWidget {
         ),
         const _ThemeToggleCard(),
         _ProfileActionCard(
-          icon: Icons.privacy_tip_outlined,
+          icon: AppIcons.privacy,
           title: l10n.privacyPolicy,
           onTap: _launchPrivacyPolicy,
         ),
@@ -203,13 +209,13 @@ class _ThemeToggleCard extends StatelessWidget {
   const _ThemeToggleCard();
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     return BlocBuilder<ThemeBloc, ThemeState>(
       builder: (context, themeState) {
         final isDarkMode = themeState is ThemeLoaded && themeState.isDarkMode;
         return Card(
           child: ListTile(
-            leading: Icon(isDarkMode ? Icons.dark_mode : Icons.light_mode),
+            leading: Icon(isDarkMode ? AppIcons.darkMode : AppIcons.lightMode),
             title: Text(isDarkMode ? l10n.darkMode : l10n.lightMode),
             trailing: Switch(
               value: isDarkMode,
@@ -227,7 +233,7 @@ class WeightHistoryPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(AppLocalizations.of(context)!.weightHistory)),
+      appBar: AppBar(title: Text(AppLocalizations.of(context).weightHistory)),
       body: BlocBuilder<ProfileBloc, ProfileState>(
         builder: (context, state) {
           if (state is ProfileLoaded) {

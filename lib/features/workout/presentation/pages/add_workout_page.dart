@@ -1,8 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:overload_pro_app/core/constants/app_icons.dart';
 import 'package:overload_pro_app/core/enums/set_type.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
+import 'package:overload_pro_app/core/utils/decimal_input.dart';
 import 'package:overload_pro_app/features/exercise/data/repositories/exercise_repository.dart';
 import 'package:overload_pro_app/features/exercise/widgets/exercise_image.dart';
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_bloc.dart';
@@ -49,10 +51,11 @@ class _AddWorkoutPageState extends State<AddWorkoutPage>
 
       final workoutSet = SetModel(
         id: const Uuid().v4(),
-        weight: double.parse(_weightController.text),
-        reps: int.parse(_repsController.text),
+        weight: parseDecimal(_weightController.text)!,
+        reps: int.parse(_repsController.text.trim()),
         setType: _selectedSetType,
         exercise: _selectedExercise!,
+        completedAt: DateTime.now(),
       );
 
       context.read<WorkoutBloc>().add(AddWorkout(workoutSet));
@@ -106,7 +109,7 @@ class _AddWorkoutPageState extends State<AddWorkoutPage>
                       : const SizedBox(
                           width: 40,
                           height: 40,
-                          child: Icon(Icons.fitness_center),
+                          child: Icon(AppIcons.exercise),
                         ),
                   title: Text(
                     _selectedExercise?.name ?? l10n.selectExercise,
@@ -120,7 +123,7 @@ class _AddWorkoutPageState extends State<AddWorkoutPage>
                           ),
                         )
                       : null,
-                  trailing: const Icon(Icons.chevron_right),
+                  trailing: const Icon(AppIcons.chevronRight),
                   onTap: _selectExercise,
                 ),
               ),
@@ -146,7 +149,7 @@ class _AddWorkoutPageState extends State<AddWorkoutPage>
                     if (value == null || value.isEmpty) {
                       return l10n.requiredField;
                     }
-                    if (double.tryParse(value) == null) {
+                    if (parseDecimal(value) == null) {
                       return l10n.enterValidNumber;
                     }
                     return null;
@@ -162,7 +165,7 @@ class _AddWorkoutPageState extends State<AddWorkoutPage>
                     if (value == null || value.isEmpty) {
                       return l10n.requiredField;
                     }
-                    if (int.tryParse(value) == null) {
+                    if (int.tryParse(value.trim()) == null) {
                       return l10n.enterValidInteger;
                     }
                     return null;

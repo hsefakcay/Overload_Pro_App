@@ -1,4 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:overload_pro_app/core/constants/app_icons.dart';
+import 'package:overload_pro_app/features/exercise/data/repositories/exercise_repository.dart';
+import 'package:overload_pro_app/product/di/locator.dart';
+import 'package:overload_pro_app/product/models/exercise_model.dart';
 
 /// Square exercise thumbnail.
 ///
@@ -13,6 +17,25 @@ class ExerciseImage extends StatelessWidget {
     this.borderRadius = const BorderRadius.all(Radius.circular(8)),
     super.key,
   });
+
+  /// Thumbnail of [exercise].
+  ///
+  /// Logged sets keep a copy of the exercise from when they were saved, so
+  /// their image path can be outdated. The current catalogue entry wins; the
+  /// saved path is the fallback (for example for custom exercises).
+  ExerciseImage.forExercise(
+    ExerciseModel exercise, {
+    double width = 50,
+    double height = 50,
+    BorderRadius borderRadius = const BorderRadius.all(Radius.circular(8)),
+    Key? key,
+  }) : this(
+          imagePath: _currentImagePath(exercise),
+          width: width,
+          height: height,
+          borderRadius: borderRadius,
+          key: key,
+        );
 
   final String? imagePath;
   final double width;
@@ -48,9 +71,16 @@ class _Placeholder extends StatelessWidget {
     return ColoredBox(
       color: colors.surfaceContainerHigh,
       child: Icon(
-        Icons.fitness_center_rounded,
+        AppIcons.exercise,
         color: colors.onSurfaceVariant.withValues(alpha: 0.6),
       ),
     );
   }
+}
+
+String? _currentImagePath(ExerciseModel exercise) {
+  final catalogue = locator.isRegistered<ExerciseRepository>()
+      ? locator<ExerciseRepository>().getExerciseById(exercise.id)
+      : null;
+  return catalogue?.imageUrl ?? exercise.imageUrl;
 }

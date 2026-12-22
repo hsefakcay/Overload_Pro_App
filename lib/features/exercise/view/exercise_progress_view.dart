@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:overload_pro_app/core/enums/set_type.dart';
+import 'package:overload_pro_app/core/constants/app_icons.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
 import 'package:overload_pro_app/features/exercise/widgets/exercise_progress_chart.dart';
@@ -112,7 +112,7 @@ class _ExerciseProgressViewState extends State<ExerciseProgressView>
                                       child: Row(
                                         children: [
                                           Icon(
-                                            Icons.fitness_center,
+                                            AppIcons.exercise,
                                             color: Theme.of(context)
                                                 .colorScheme
                                                 .primary,
@@ -139,21 +139,21 @@ class _ExerciseProgressViewState extends State<ExerciseProgressView>
                                             l10n.weight,
                                             '${exerciseWorkouts.last.weight} '
                                             '${l10n.kg}',
-                                            Icons.monitor_weight_outlined,
+                                            AppIcons.weight,
                                           ),
                                           _buildDetailRow(
                                             context,
                                             l10n.reps,
                                             exerciseWorkouts.last.reps
                                                 .toString(),
-                                            Icons.repeat,
+                                            AppIcons.reps,
                                           ),
                                           _buildDetailRow(
                                             context,
                                             l10n.setType,
-                                            exerciseWorkouts
-                                                .last.setType.displayName,
-                                            Icons.category_outlined,
+                                            exerciseWorkouts.last.setType
+                                                .label(context.l10n),
+                                            AppIcons.category,
                                           ),
                                         ],
                                       ),

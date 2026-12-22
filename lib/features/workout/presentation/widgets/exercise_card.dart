@@ -1,12 +1,11 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:overload_pro_app/core/constants/app_icons.dart';
 import 'package:overload_pro_app/core/enums/set_type.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
-import 'package:overload_pro_app/features/exercise/data/repositories/exercise_repository.dart';
 import 'package:overload_pro_app/features/exercise/view/exercise_progress_view.dart';
 import 'package:overload_pro_app/features/exercise/widgets/exercise_image.dart';
-import 'package:overload_pro_app/product/di/locator.dart';
 import 'package:overload_pro_app/product/models/set_model.dart';
 
 class ExerciseCard extends StatefulWidget {
@@ -72,11 +71,8 @@ class _ExerciseCardState extends State<ExerciseCard> with LocalizationMixin {
       margin: EdgeInsets.only(bottom: context.lowValue),
       child: ListTile(
         contentPadding: const EdgeInsets.all(12),
-        leading: ExerciseImage(
-          imagePath: locator<ExerciseRepository>()
-                  .getExerciseById(widget.workouts.first.exercise.id)
-                  ?.imageUrl ??
-              widget.workouts.first.exercise.imageUrl,
+        leading: ExerciseImage.forExercise(
+          widget.workouts.first.exercise,
           width: 72,
           height: 72,
           borderRadius: const BorderRadius.all(Radius.circular(12)),
@@ -94,7 +90,7 @@ class _ExerciseCardState extends State<ExerciseCard> with LocalizationMixin {
             Row(
               children: [
                 Icon(
-                  Icons.update,
+                  AppIcons.lastSession,
                   size: 14,
                   color: Theme.of(context)
                       .textTheme
@@ -104,7 +100,7 @@ class _ExerciseCardState extends State<ExerciseCard> with LocalizationMixin {
                 ),
                 const SizedBox(width: 4),
                 Text(
-                  DateFormat('dd/MM/yyyy')
+                  DateFormat.yMMMd(context.l10n.localeName)
                       .format(lastWorkout.completedAt ?? DateTime.now()),
                   style: context.bodySmall.copyWith(
                     color: Theme.of(context)
@@ -137,7 +133,7 @@ class _ExerciseCardState extends State<ExerciseCard> with LocalizationMixin {
                   Row(
                     children: [
                       Icon(
-                        Icons.emoji_events_outlined,
+                        AppIcons.record,
                         size: 16,
                         color: Theme.of(context).colorScheme.secondary,
                       ),
@@ -187,7 +183,7 @@ class _ExerciseCardState extends State<ExerciseCard> with LocalizationMixin {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
-                          bestWorkout.setType.displayName,
+                          bestWorkout.setType.label(context.l10n),
                           style: context.bodySmall.copyWith(
                             color: _getSetTypeColor(bestWorkout.setType),
                             fontSize: 10,

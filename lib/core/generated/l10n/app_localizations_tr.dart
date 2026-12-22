@@ -90,7 +90,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get weight => 'Ağırlık';
 
   @override
-  String get weightHint => 'Örn: 60.5';
+  String get weightHint => 'Örn: 60,5';
 
   @override
   String get sets => 'Set Sayısı';
@@ -276,4 +276,85 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get seeWeightHistory => 'Kilo geçmişini görüntüle';
+
+  @override
+  String get editProfile => 'Profili Düzenle';
+
+  @override
+  String get name => 'Ad';
+
+  @override
+  String get weightKgLabel => 'Kilo (kg)';
+
+  @override
+  String get targetWeightKgLabel => 'Hedef Kilo (kg)';
+
+  @override
+  String get heightCmLabel => 'Boy (cm)';
+
+  @override
+  String get deleteWorkoutTitle => 'Antrenmanı Sil';
+
+  @override
+  String get deleteWorkoutMessage =>
+      'Bu antrenmanı silmek istediğine emin misin?';
+
+  @override
+  String get close => 'Kapat';
+
+  @override
+  String get bmiInfoTitle => 'BMI Bilgisi';
+
+  @override
+  String bmiValue(String value) {
+    return 'Vücut Kitle İndeksi (BMI): $value';
+  }
+
+  @override
+  String get bmiRangeUnderweight => '18,5\'in altı';
+
+  @override
+  String get bmiRangeNormal => '18,5 – 24,9';
+
+  @override
+  String get bmiRangeOverweight => '25 – 29,9';
+
+  @override
+  String get bmiRangeObese => '30 ve üzeri';
+
+  @override
+  String get setTypeWarmUp => 'Isınma';
+
+  @override
+  String get setTypeRir => 'RIR 1–2';
+
+  @override
+  String get setTypeFailure => 'Tükeniş';
+
+  @override
+  String get setTypeDropSet => 'Drop set';
+
+  @override
+  String setCount(int count) {
+    return '$count set';
+  }
+
+  @override
+  String get today => 'Bugün';
+
+  @override
+  String get yesterday => 'Dün';
+
+  @override
+  String get lastSet => 'Son set';
+
+  @override
+  String get setDeleted => 'Set silindi';
+
+  @override
+  String get undo => 'Geri al';
+
+  @override
+  String get historyHint =>
+      'Düzenlemek için sete dokun, silmek için sola kaydır.';
 }

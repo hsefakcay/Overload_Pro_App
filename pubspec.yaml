@@ -48,6 +48,16 @@ flutter:
   assets:
     - assets/exercises/
   fonts:
+    # Phosphor icon font (MIT licence: assets/fonts/Phosphor/LICENSE)
+    - family: PhosphorRegular
+      fonts:
+        - asset: assets/fonts/Phosphor/Phosphor-Regular.ttf
+    - family: PhosphorFill
+      fonts:
+        - asset: assets/fonts/Phosphor/Phosphor-Fill.ttf
+    - family: PhosphorBold
+      fonts:
+        - asset: assets/fonts/Phosphor/Phosphor-Bold.ttf
     # Plus Jakarta Sans (OFL licence: assets/fonts/PlusJakartaSans/OFL.txt)
     - family: PlusJakartaSans
       fonts:
@@ -60,10 +70,3 @@ flutter:
           weight: 700
         - asset: assets/fonts/PlusJakartaSans/PlusJakartaSans-ExtraBold.ttf
           weight: 800
-
-flutter_intl:
-  enabled: true
-  class_name: AppLocalizations
-  main_locale: en
-  arb_dir: lib/core/l10n
-  output_dir: lib/core/generated

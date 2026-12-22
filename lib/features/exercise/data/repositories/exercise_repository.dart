@@ -230,7 +230,7 @@ class ExerciseRepository {
   }
 
   List<String?> getAllMuscleGroups(BuildContext context) {
-    final localizations = AppLocalizations.of(context)!;
+    final localizations = AppLocalizations.of(context);
     final muscleGroups = _exercises.map((e) => e.muscleGroup).toSet().toList()
       ..sort();
 
@@ -257,7 +257,7 @@ class ExerciseRepository {
   }
 
   String getMuscleGroupTranslation(BuildContext context, String muscleGroup) {
-    final localizations = AppLocalizations.of(context)!;
+    final localizations = AppLocalizations.of(context);
     switch (muscleGroup) {
       case 'muscleGroupChest':
         return localizations.muscleGroupChest;
@@ -282,7 +282,7 @@ class ExerciseRepository {
     BuildContext context,
     String translatedName,
   ) {
-    final localizations = AppLocalizations.of(context)!;
+    final localizations = AppLocalizations.of(context);
     if (translatedName == localizations.muscleGroupChest) {
       return 'muscleGroupChest';
     }

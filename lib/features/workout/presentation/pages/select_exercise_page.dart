@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:overload_pro_app/core/constants/app_icons.dart';
 import 'package:overload_pro_app/core/enums/muscle_group.dart';
 import 'package:overload_pro_app/core/generated/l10n/app_localizations.dart';
 import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
@@ -106,7 +107,7 @@ class _SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final label = group?.label(AppLocalizations.of(context)!) ?? '—';
+    final label = group?.label(AppLocalizations.of(context)) ?? '—';
     return Padding(
       padding: const EdgeInsets.fromLTRB(4, 16, 4, 10),
       child: Row(
@@ -173,7 +174,7 @@ class _ExerciseTile extends StatelessWidget {
                 ),
               ),
               Icon(
-                Icons.chevron_right_rounded,
+                AppIcons.chevronRight,
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ],
@@ -197,7 +198,7 @@ class _EmptyResult extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
-            Icons.search_off_rounded,
+            AppIcons.search,
             size: 48,
             color: theme.colorScheme.onSurfaceVariant,
           ),

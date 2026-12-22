@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:overload_pro_app/core/enums/set_type.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
+import 'package:overload_pro_app/core/utils/decimal_input.dart';
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_bloc.dart';
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_event.dart';
 import 'package:overload_pro_app/features/workout/presentation/widgets/custom_text_field.dart';
@@ -31,12 +32,20 @@ class _EditWorkoutPageState extends State<EditWorkoutPage>
   @override
   void initState() {
     super.initState();
-    _weightController =
-        TextEditingController(text: widget.workout.weight.toString());
+    _weightController = TextEditingController();
     _repsController =
         TextEditingController(text: widget.workout.reps.toString());
     _notesController = TextEditingController(text: widget.workout.notes ?? '');
     _selectedSetType = widget.workout.setType;
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_weightController.text.isEmpty) {
+      _weightController.text =
+          formatDecimal(widget.workout.weight, context.l10n.localeName);
+    }
   }
 
   @override
@@ -54,8 +63,8 @@ class _EditWorkoutPageState extends State<EditWorkoutPage>
       });
 
       final updatedWorkout = widget.workout.copyWith(
-        weight: double.parse(_weightController.text),
-        reps: int.parse(_repsController.text),
+        weight: parseDecimal(_weightController.text),
+        reps: int.parse(_repsController.text.trim()),
         setType: _selectedSetType,
         notes: _notesController.text.isEmpty ? null : _notesController.text,
       );
@@ -104,7 +113,7 @@ class _EditWorkoutPageState extends State<EditWorkoutPage>
                   if (value == null || value.isEmpty) {
                     return l10n.requiredField;
                   }
-                  final weight = double.tryParse(value);
+                  final weight = parseDecimal(value);
                   if (weight == null || weight <= 0) {
                     return l10n.enterValidNumber;
                   }
@@ -121,7 +130,7 @@ class _EditWorkoutPageState extends State<EditWorkoutPage>
                   if (value == null || value.isEmpty) {
                     return l10n.requiredField;
                   }
-                  final reps = int.tryParse(value);
+                  final reps = int.tryParse(value.trim());
                   if (reps == null || reps <= 0) {
                     return l10n.enterValidInteger;
                   }
@@ -141,7 +150,7 @@ class _EditWorkoutPageState extends State<EditWorkoutPage>
                 items: SetType.values.map((type) {
                   return DropdownMenuItem(
                     value: type,
-                    child: Text(type.displayName),
+                    child: Text(type.label(context.l10n)),
                   );
                 }).toList(),
                 onChanged: (value) {

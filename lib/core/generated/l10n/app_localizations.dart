@@ -67,8 +67,8 @@ abstract class AppLocalizations {
 
   final String localeName;
 
-  static AppLocalizations? of(BuildContext context) {
-    return Localizations.of<AppLocalizations>(context, AppLocalizations);
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
   static const LocalizationsDelegate<AppLocalizations> delegate =
@@ -610,6 +610,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View weight history'**
   String get seeWeightHistory;
+
+  /// No description provided for @editProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Profile'**
+  String get editProfile;
+
+  /// No description provided for @name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get name;
+
+  /// No description provided for @weightKgLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight (kg)'**
+  String get weightKgLabel;
+
+  /// No description provided for @targetWeightKgLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Target Weight (kg)'**
+  String get targetWeightKgLabel;
+
+  /// No description provided for @heightCmLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Height (cm)'**
+  String get heightCmLabel;
+
+  /// No description provided for @deleteWorkoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Workout'**
+  String get deleteWorkoutTitle;
+
+  /// No description provided for @deleteWorkoutMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this workout?'**
+  String get deleteWorkoutMessage;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @bmiInfoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About BMI'**
+  String get bmiInfoTitle;
+
+  /// No description provided for @bmiValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Body Mass Index (BMI): {value}'**
+  String bmiValue(String value);
+
+  /// No description provided for @bmiRangeUnderweight.
+  ///
+  /// In en, this message translates to:
+  /// **'Below 18.5'**
+  String get bmiRangeUnderweight;
+
+  /// No description provided for @bmiRangeNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'18.5 – 24.9'**
+  String get bmiRangeNormal;
+
+  /// No description provided for @bmiRangeOverweight.
+  ///
+  /// In en, this message translates to:
+  /// **'25 – 29.9'**
+  String get bmiRangeOverweight;
+
+  /// No description provided for @bmiRangeObese.
+  ///
+  /// In en, this message translates to:
+  /// **'30 and above'**
+  String get bmiRangeObese;
+
+  /// No description provided for @setTypeWarmUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm-up'**
+  String get setTypeWarmUp;
+
+  /// No description provided for @setTypeRir.
+  ///
+  /// In en, this message translates to:
+  /// **'RIR 1–2'**
+  String get setTypeRir;
+
+  /// No description provided for @setTypeFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'To failure'**
+  String get setTypeFailure;
+
+  /// No description provided for @setTypeDropSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop set'**
+  String get setTypeDropSet;
+
+  /// No description provided for @setCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 set} other{{count} sets}}'**
+  String setCount(int count);
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get yesterday;
+
+  /// No description provided for @lastSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Last set'**
+  String get lastSet;
+
+  /// No description provided for @setDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Set deleted'**
+  String get setDeleted;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @historyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a set to edit it, swipe left to delete it.'**
+  String get historyHint;
 }
 
 class _AppLocalizationsDelegate

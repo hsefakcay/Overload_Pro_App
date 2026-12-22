@@ -1,222 +1,160 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:overload_pro_app/core/enums/set_type.dart';
+import 'package:overload_pro_app/core/constants/app_icons.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
-import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
+import 'package:overload_pro_app/core/utils/date_labels.dart';
+import 'package:overload_pro_app/core/utils/decimal_input.dart';
+import 'package:overload_pro_app/features/exercise/widgets/exercise_image.dart';
+import 'package:overload_pro_app/features/history/domain/exercise_history.dart';
+import 'package:overload_pro_app/features/history/exercise_history_page.dart';
+import 'package:overload_pro_app/features/history/widgets/set_type_chip.dart';
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_bloc.dart';
-import 'package:overload_pro_app/features/workout/presentation/bloc/workout_event.dart';
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_state.dart';
-import 'package:overload_pro_app/features/workout/presentation/pages/edit_workout_page.dart';
 
-class HistoryPage extends StatefulWidget {
+/// Workout history, one card per exercise with its last set.
+class HistoryPage extends StatelessWidget {
   const HistoryPage({super.key});
 
   @override
-  State<HistoryPage> createState() => _HistoryPageState();
-}
-
-class _HistoryPageState extends State<HistoryPage> with LocalizationMixin {
-  @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       appBar: AppBar(
         title: Text(
           l10n.historyTitle,
-          style: context.titleLarge.copyWith(
-            fontWeight: FontWeight.bold,
-          ),
+          style: context.titleLarge.copyWith(fontWeight: FontWeight.bold),
         ),
       ),
       body: BlocBuilder<WorkoutBloc, WorkoutState>(
         builder: (context, state) {
-          if (state is WorkoutLoading) {
+          if (state is WorkoutError) {
+            return Center(
+              child: Text(state.message, style: context.bodyMedium),
+            );
+          }
+          if (state is! WorkoutLoaded) {
             return const Center(child: CircularProgressIndicator());
           }
 
-          if (state is WorkoutError) {
+          final histories = groupSetsByExercise(state.workoutSets);
+          if (histories.isEmpty) {
             return Center(
               child: Text(
-                state.message,
-                style: context.bodyMedium,
+                l10n.noHistory,
+                style: context.bodyLarge.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
               ),
             );
           }
 
-          if (state is WorkoutLoaded) {
-            if (state.workoutSets.isEmpty) {
-              return Center(
-                child: Text(
-                  l10n.noHistory,
-                  style: context.bodyLarge.copyWith(
-                    color: Theme.of(context).colorScheme.primary,
-                  ),
-                ),
-              );
-            }
+          return ListView.separated(
+            // Leaves room for the floating action button.
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+            itemCount: histories.length,
+            separatorBuilder: (_, __) => const SizedBox(height: 10),
+            itemBuilder: (context, index) =>
+                _ExerciseHistoryCard(history: histories[index]),
+          );
+        },
+      ),
+    );
+  }
+}
 
-            return ListView.builder(
-              padding: context.paddingMedium,
-              itemCount: state.workoutSets.length,
-              itemBuilder: (context, index) {
-                final workout = state.workoutSets[index];
-                return Card(
-                  margin: const EdgeInsets.only(bottom: 8),
-                  child: InkWell(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute<EditWorkoutPage>(
-                          builder: (context) =>
-                              EditWorkoutPage(workout: workout),
-                        ),
-                      );
-                    },
-                    borderRadius: BorderRadius.circular(12),
-                    child: ListTile(
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 4,
-                      ),
-                      leading: Container(
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          color: Theme.of(context)
-                              .colorScheme
-                              .primary
-                              .withAlpha(26),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Icon(
-                          Icons.fitness_center,
-                          color: Theme.of(context).colorScheme.primary,
-                          size: 20,
-                        ),
-                      ),
-                      title: Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              workout.exercise.name,
-                              style: context.bodyMedium.copyWith(
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                          Container(
-                            padding: context.paddingLow,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .secondary
-                                  .withValues(alpha: 0.1),
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            child: Text(
-                              '${workout.weight} kg × ${workout.reps}',
-                              style: context.bodySmall.copyWith(
-                                color: Theme.of(context).colorScheme.secondary,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      subtitle: Row(
-                        children: [
-                          Icon(
-                            Icons.calendar_today_outlined,
-                            size: 14,
-                            color: Theme.of(context)
-                                .textTheme
-                                .bodySmall
-                                ?.color
-                                ?.withValues(alpha: 0.7),
-                          ),
-                          const SizedBox(width: 4),
-                          Text(
-                            DateFormat('dd/MM/yyyy')
-                                .format(workout.completedAt ?? DateTime.now()),
-                            style: context.bodySmall.copyWith(
-                              color: Theme.of(context)
-                                  .textTheme
-                                  .bodySmall
-                                  ?.color
-                                  ?.withValues(alpha: 0.7),
-                            ),
-                          ),
-                          SizedBox(width: context.highValue * 2),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 6,
-                              vertical: 2,
-                            ),
-                            decoration: BoxDecoration(
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .primary
-                                  .withValues(alpha: 0.2),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Text(
-                              workout.setType.displayName,
-                              style: context.bodySmall.copyWith(
-                                color: Theme.of(context).colorScheme.primary,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      trailing: IconButton(
-                        icon: Icon(
-                          Icons.delete_rounded,
-                          color: Theme.of(context).colorScheme.error,
-                          size: context.highValue,
-                        ),
-                        onPressed: () {
-                          showDialog<AlertDialog>(
-                            context: context,
-                            builder: (context) => AlertDialog(
-                              title: const Text('Delete Workout'),
-                              content: const Text(
-                                'Are you sure you want to delete this workout?',
-                              ),
-                              actions: [
-                                TextButton(
-                                  onPressed: () => Navigator.pop(context),
-                                  child: const Text('Cancel'),
-                                ),
-                                TextButton(
-                                  onPressed: () {
-                                    context
-                                        .read<WorkoutBloc>()
-                                        .add(DeleteWorkout(workout.id));
-                                    Navigator.pop(context);
-                                  },
-                                  child: Text(
-                                    'Delete',
-                                    style: TextStyle(
-                                      color:
-                                          Theme.of(context).colorScheme.error,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          );
-                        },
+class _ExerciseHistoryCard extends StatelessWidget {
+  const _ExerciseHistoryCard({required this.history});
+
+  final ExerciseHistory history;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final colors = Theme.of(context).colorScheme;
+    final lastSet = history.lastSet;
+    final date = lastSet.completedAt;
+    final weight = formatDecimal(lastSet.weight, l10n.localeName);
+    final mutedStyle = context.bodySmall.copyWith(
+      color: colors.onSurfaceVariant,
+    );
+
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute<void>(
+            builder: (_) => ExerciseHistoryPage(exercise: history.exercise),
+          ),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            children: [
+              ExerciseImage.forExercise(
+                history.exercise,
+                width: 72,
+                height: 72,
+                borderRadius: const BorderRadius.all(Radius.circular(12)),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      history.exercise.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.titleSmall.copyWith(
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
-                  ),
-                );
-              },
-            );
-          }
-
-          return const SizedBox.shrink();
-        },
+                    const SizedBox(height: 6),
+                    Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(
+                            text: '${l10n.lastSet}  ',
+                            style: mutedStyle,
+                          ),
+                          TextSpan(
+                            text: '$weight ${l10n.kg} × ${lastSet.reps}',
+                            style: context.bodyLarge.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 6),
+                    Row(
+                      children: [
+                        SetTypeChip(setType: lastSet.setType),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            [
+                              if (date != null) dayLabel(date, l10n),
+                              l10n.setCount(history.lastSessionSets.length),
+                            ].join(' · '),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: mutedStyle,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              Icon(AppIcons.chevronRight, color: colors.onSurfaceVariant),
+            ],
+          ),
+        ),
       ),
     );
   }
