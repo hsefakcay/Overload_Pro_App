@@ -3,16 +3,20 @@ import 'package:overload_pro_app/core/constants/app_constants.dart';
 
 /// App-wide light and dark themes.
 ///
-/// Both themes are built from the same seed so components look identical in
-/// either brightness: flat cards with a hairline border, borderless filled
+/// Both themes use the "volt" palette (lime on graphite) and the same
+/// component styles: flat cards with a hairline border, borderless filled
 /// inputs and pill-shaped chips.
 @immutable
 class AppTheme {
   const AppTheme._();
 
-  static const Color primaryColor = Color(0xFF5B5BD6);
+  /// Brand accent ("volt").
+  static const Color volt = Color(0xFFC6F135);
 
-  /// Bundled variable font; supports the full Turkish alphabet.
+  /// Near-black used for text and primary controls in the light theme.
+  static const Color ink = Color(0xFF111214);
+
+  /// Bundled font; supports the full Turkish alphabet.
   static const String fontFamily = 'PlusJakartaSans';
 
   static const double _radius = AppConstants.radiusL;
@@ -22,18 +26,26 @@ class AppTheme {
 
   static ThemeData _build(Brightness brightness) {
     final isDark = brightness == Brightness.dark;
+    // Volt palette: lime accent on graphite. In light mode lime is too pale
+    // for text, so primary controls are ink with lime content instead.
     final base = ColorScheme.fromSeed(
-      seedColor: primaryColor,
+      seedColor: volt,
       brightness: brightness,
     );
     final colors = base.copyWith(
-      primary: isDark ? const Color(0xFF9D9CF5) : primaryColor,
-      surface: isDark ? const Color(0xFF121316) : const Color(0xFFF6F7F9),
-      surfaceContainerLowest: isDark ? const Color(0xFF1B1C20) : Colors.white,
+      primary: isDark ? volt : ink,
+      onPrimary: isDark ? ink : volt,
+      secondary: isDark ? volt : const Color(0xFF5E7A00),
+      onSecondary: ink,
+      surface: isDark ? const Color(0xFF0E0F11) : const Color(0xFFF5F6F3),
+      onSurface: isDark ? const Color(0xFFF2F3F5) : ink,
+      onSurfaceVariant:
+          isDark ? const Color(0xFF9A9DA6) : const Color(0xFF5F636B),
+      surfaceContainerLowest: isDark ? const Color(0xFF18191C) : Colors.white,
       surfaceContainerHigh:
-          isDark ? const Color(0xFF26272C) : const Color(0xFFECEDF1),
+          isDark ? const Color(0xFF222428) : const Color(0xFFEBEDE8),
       outlineVariant:
-          isDark ? const Color(0xFF2E3036) : const Color(0xFFE3E5EA),
+          isDark ? const Color(0xFF2A2C30) : const Color(0xFFE2E4DF),
     );
     final roundedShape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(_radius),
