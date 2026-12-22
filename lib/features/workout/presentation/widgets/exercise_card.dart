@@ -2,7 +2,10 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
+import 'package:overload_pro_app/features/exercise/data/repositories/exercise_repository.dart';
 import 'package:overload_pro_app/features/exercise/view/exercise_progress_view.dart';
+import 'package:overload_pro_app/features/exercise/widgets/exercise_image.dart';
+import 'package:overload_pro_app/product/di/locator.dart';
 import 'package:overload_pro_app/product/models/set_model.dart';
 
 class ExerciseCard extends StatefulWidget {
@@ -68,14 +71,11 @@ class _ExerciseCardState extends State<ExerciseCard> with LocalizationMixin {
       margin: EdgeInsets.only(bottom: context.lowValue),
       child: ListTile(
         contentPadding: const EdgeInsets.all(12),
-        leading: ClipRRect(
-          borderRadius: BorderRadius.circular(8),
-          child: Image.asset(
-            widget.workouts.first.exercise.imageUrl ?? '',
-            width: 50,
-            height: 50,
-            fit: BoxFit.cover,
-          ),
+        leading: ExerciseImage(
+          imagePath: locator<ExerciseRepository>()
+                  .getExerciseById(widget.workouts.first.exercise.id)
+                  ?.imageUrl ??
+              widget.workouts.first.exercise.imageUrl,
         ),
         title: Row(
           children: [

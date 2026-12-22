@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
+import 'package:overload_pro_app/features/exercise/widgets/exercise_image.dart';
 import 'package:overload_pro_app/product/models/exercise_model.dart';
 
 class ExerciseListItem extends StatelessWidget {
@@ -51,15 +52,12 @@ class ExerciseListItem extends StatelessWidget {
   Widget _buildExerciseImage(BuildContext context) {
     return Hero(
       tag: 'exercise_${exercise.id}',
-      child: ClipRRect(
+      child: ExerciseImage(
+        imagePath: exercise.imageUrl,
+        width: context.dynamicWidth(0.25),
+        height: context.dynamicWidth(0.2),
         borderRadius: const BorderRadius.horizontal(
           left: Radius.circular(12),
-        ),
-        child: Image.asset(
-          exercise.imageUrl ?? '',
-          width: context.dynamicWidth(0.25),
-          height: context.dynamicWidth(0.2),
-          fit: BoxFit.cover,
         ),
       ),
     );

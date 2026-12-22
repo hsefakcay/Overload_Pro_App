@@ -3,6 +3,7 @@ import 'package:overload_pro_app/core/constants/color_constants.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
 import 'package:overload_pro_app/features/exercise/data/repositories/exercise_repository.dart';
+import 'package:overload_pro_app/features/exercise/widgets/exercise_image.dart';
 import 'package:overload_pro_app/features/workout/presentation/widgets/custom_dropdown.dart';
 import 'package:overload_pro_app/product/models/exercise_model.dart';
 
@@ -227,15 +228,7 @@ class _SelectExercisePageState extends State<SelectExercisePage>
       margin: EdgeInsets.only(bottom: context.lowValue),
       child: ListTile(
         contentPadding: EdgeInsets.all(context.lowValue),
-        leading: ClipRRect(
-          borderRadius: BorderRadius.circular(8),
-          child: Image.asset(
-            exercise.imageUrl ?? '',
-            width: 50,
-            height: 50,
-            fit: BoxFit.cover,
-          ),
-        ),
+        leading: ExerciseImage(imagePath: exercise.imageUrl),
         title: Text(
           exercise.name,
           style: context.bodyMedium.copyWith(
