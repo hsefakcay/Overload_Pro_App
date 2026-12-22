@@ -71,7 +71,7 @@ Salon/makine ayrımı, hesap/giriş, bulut senkronu, sosyal özellikler, yapay z
 
 **Git altyapısı (ilk iş)**
 - [ ] Eski uzak branch'i temizle (`feature/profile-history-enhancements` zaten merge edilmiş)
-- [ ] `docs/project-setup` branch'i: ROADMAP.md, CLAUDE.md, `docs/`, `design/` → ilk PR
+- [x] `docs/project-setup` branch'i: ROADMAP.md, CLAUDE.md, `docs/`, `design/` → ilk PR
 - [ ] `.gitignore`'a gizli bilgi bloğu ekle (`*.jks`, `*.keystore`, `**/android/key.properties`, `.env*`, servis hesabı JSON'ları, `/coverage/`)
 - [ ] GitHub Actions CI (`.github/workflows/ci.yml`): `push` (main) ve `pull_request`'te `flutter pub get` → `dart format --set-exit-if-changed lib test` → `flutter analyze` → `flutter test`
 - [ ] PR şablonu (`.github/pull_request_template.md`): ne / neden / nasıl test edildi / ekran görüntüsü / ROADMAP maddesi
