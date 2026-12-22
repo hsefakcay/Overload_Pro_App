@@ -82,8 +82,8 @@ Salon/makine ayrımı, hesap/giriş, bulut senkronu, sosyal özellikler, yapay z
 **Kod**
 - [x] Güncel Flutter ile `flutter pub get`, `flutter analyze`, Android + iOS derlemesi (Flutter 3.50.4)
 - [ ] Paket adı: `com.example.overload_pro_app` → kalıcı bir ad (ör. `com.hsefakcay.overloadpro`), Android `applicationId`/`namespace` + iOS bundle id. **Yayından sonra değiştirilemez.**
-- [ ] Uygulama adı her yerde **Overload Pro** (`AppConstants.appName` şu an "Weight Tracker")
-- [ ] Çift tanımlı `SetType` enum'unu tek yere topla
+- [x] Uygulama adı her yerde **Overload Pro** (`AppConstants.appName` şu an "Weight Tracker")
+- [x] Çift tanımlı `SetType` enum'unu tek yere topla
 - [ ] README'yi güncelle
 
 ## Faz 1 — Drift ve yeni veri katmanı (25 Aralık – 1 Ocak)
