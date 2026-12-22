@@ -1,22 +1,23 @@
 // ProfilePage'dan dışarı taşınan widgetlar:
-// - ProfileView, _ProfileContent, _ProfileActions, _ProfileActionCard, _ThemeToggleCard, _ErrorView, _LoadingView, WeightHistoryPage
+// - ProfileView, _ProfileContent, _ProfileActions, _ProfileActionCard,
+//   _ThemeToggleCard, _ErrorView, _LoadingView, WeightHistoryPage
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/generated/l10n/app_localizations.dart';
+import 'package:overload_pro_app/core/router/app_routes.dart';
 import 'package:overload_pro_app/core/theme/theme_bloc.dart';
 import 'package:overload_pro_app/features/profile/bloc/profile_bloc.dart';
 import 'package:overload_pro_app/features/profile/bloc/profile_event.dart';
 import 'package:overload_pro_app/features/profile/bloc/profile_state.dart';
 import 'package:overload_pro_app/features/profile/presentation/dialogs/profile_dialogs.dart';
+import 'package:overload_pro_app/features/profile/presentation/screens/edit_profile_page.dart';
 import 'package:overload_pro_app/features/profile/presentation/widgets/profile_app_bar.dart';
-import 'package:overload_pro_app/features/profile/presentation/widgets/weight_summary_card.dart';
 import 'package:overload_pro_app/features/profile/presentation/widgets/weight_history_card.dart';
+import 'package:overload_pro_app/features/profile/presentation/widgets/weight_summary_card.dart';
 import 'package:overload_pro_app/product/models/user_profile_model.dart';
 import 'package:overload_pro_app/product/models/weight_record_model.dart';
-import 'package:overload_pro_app/core/router/app_routes.dart';
-import 'package:overload_pro_app/features/profile/presentation/screens/edit_profile_page.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ProfileView extends StatelessWidget {
@@ -133,7 +134,7 @@ class _ProfileActions extends StatelessWidget {
                 ),
               ),
             );
-            if (result == true) {
+            if (result == true && context.mounted) {
               context.read<ProfileBloc>().add(LoadProfile());
             }
           },
@@ -236,7 +237,8 @@ class WeightHistoryPage extends StatelessWidget {
                 child: WeightHistoryCard(
                   records: state.weightRecords,
                   profile: state.profile,
-                  onDeleteRecord: (id) => context.read<ProfileBloc>().add(DeleteWeightRecord(id)),
+                  onDeleteRecord: (id) =>
+                      context.read<ProfileBloc>().add(DeleteWeightRecord(id)),
                 ),
               ),
             );

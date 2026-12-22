@@ -28,8 +28,9 @@ class UserProfileModel extends Equatable {
       height: (json['height'] as num?)?.toDouble() ?? 0.0,
       targetWeight: (json['targetWeight'] as num?)?.toDouble() ?? 0.0,
       weight: (json['weight'] as num?)?.toDouble() ?? 0.0,
-      birthDate:
-          json['birthDate'] != null ? DateTime.parse(json['birthDate'].toString()) : DateTime.now(),
+      birthDate: json['birthDate'] != null
+          ? DateTime.parse(json['birthDate'].toString())
+          : DateTime.now(),
       photoUrl: json['photoUrl']?.toString(),
     );
   }
@@ -42,7 +43,8 @@ class UserProfileModel extends Equatable {
   final String? photoUrl;
 
   @override
-  List<Object?> get props => [id, name, height, targetWeight, weight, birthDate, photoUrl];
+  List<Object?> get props =>
+      [id, name, height, targetWeight, weight, birthDate, photoUrl];
 
   UserProfileModel copyWith({
     String? id,

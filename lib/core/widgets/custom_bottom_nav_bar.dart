@@ -9,7 +9,7 @@ class CustomBottomNavBar extends StatefulWidget {
     super.key,
   });
   final int currentIndex;
-  final Function(int) onTap;
+  final ValueChanged<int> onTap;
 
   @override
   State<CustomBottomNavBar> createState() => _CustomBottomNavBarState();
@@ -77,7 +77,7 @@ class _CustomBottomNavBarState extends State<CustomBottomNavBar>
         color: Theme.of(context).scaffoldBackgroundColor,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: Colors.black.withValues(alpha: 0.1),
             blurRadius: 10,
             offset: const Offset(0, -5),
           ),
@@ -101,7 +101,8 @@ class _CustomBottomNavBarState extends State<CustomBottomNavBar>
 
   Widget _buildNavItem(int index, IconData icon, String label) {
     final isSelected = widget.currentIndex == index;
-    final color = isSelected ? Theme.of(context).colorScheme.primary : Colors.grey;
+    final color =
+        isSelected ? Theme.of(context).colorScheme.primary : Colors.grey;
 
     return GestureDetector(
       onTap: () => widget.onTap(index),

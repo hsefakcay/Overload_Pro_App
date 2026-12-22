@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
 import 'package:overload_pro_app/product/models/set_model.dart';
-import 'package:overload_pro_app/core/extensions/context_extension.dart';
-import 'package:intl/intl.dart';
 
 class ExerciseProgressChart extends StatefulWidget {
   const ExerciseProgressChart({
@@ -18,7 +18,8 @@ class ExerciseProgressChart extends StatefulWidget {
   State<ExerciseProgressChart> createState() => _ExerciseProgressChartState();
 }
 
-class _ExerciseProgressChartState extends State<ExerciseProgressChart> with LocalizationMixin {
+class _ExerciseProgressChartState extends State<ExerciseProgressChart>
+    with LocalizationMixin {
   @override
   Widget build(BuildContext context) {
     if (widget.progressData.isEmpty) {
@@ -32,10 +33,15 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart> with Loca
 
     // Sort data by date
     final sortedData = List<SetModel>.from(widget.progressData)
-      ..sort((a, b) => a.completedAt?.compareTo(b.completedAt ?? DateTime.now()) ?? 0);
+      ..sort(
+        (a, b) =>
+            a.completedAt?.compareTo(b.completedAt ?? DateTime.now()) ?? 0,
+      );
 
-    final maxY = sortedData.map((e) => e.weight).reduce((a, b) => a > b ? a : b);
-    final minY = sortedData.map((e) => e.weight).reduce((a, b) => a < b ? a : b);
+    final maxY =
+        sortedData.map((e) => e.weight).reduce((a, b) => a > b ? a : b);
+    final minY =
+        sortedData.map((e) => e.weight).reduce((a, b) => a < b ? a : b);
     final yMargin = (maxY - minY) * 0.2;
 
     // Adjust X-axis range for single data point
@@ -63,7 +69,7 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart> with Loca
             borderRadius: BorderRadius.circular(context.lowValue * 2),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.1),
+                color: Colors.black.withValues(alpha: 0.1),
                 blurRadius: 20,
                 offset: const Offset(0, 4),
               ),
@@ -78,13 +84,15 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart> with Loca
                   verticalInterval: 100,
                   getDrawingHorizontalLine: (value) {
                     return FlLine(
-                      color: Theme.of(context).dividerColor.withOpacity(0.2),
+                      color:
+                          Theme.of(context).dividerColor.withValues(alpha: 0.2),
                       strokeWidth: 1,
                     );
                   },
                   getDrawingVerticalLine: (value) {
                     return FlLine(
-                      color: Theme.of(context).dividerColor.withOpacity(0.2),
+                      color:
+                          Theme.of(context).dividerColor.withValues(alpha: 0.2),
                       strokeWidth: 1,
                     );
                   },
@@ -98,7 +106,8 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart> with Loca
                       reservedSize: context.highValue,
                       interval: 1,
                       getTitlesWidget: (value, meta) {
-                        if (value.toInt() >= 0 && value.toInt() < sortedData.length) {
+                        if (value.toInt() >= 0 &&
+                            value.toInt() < sortedData.length) {
                           final date = sortedData[value.toInt()].completedAt;
                           if (date != null) {
                             return Padding(
@@ -136,7 +145,8 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart> with Loca
                 borderData: FlBorderData(
                   show: true,
                   border: Border.all(
-                    color: Theme.of(context).dividerColor.withOpacity(0.2),
+                    color:
+                        Theme.of(context).dividerColor.withValues(alpha: 0.2),
                   ),
                 ),
                 minX: effectiveMinX.toDouble(),
@@ -166,7 +176,8 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart> with Loca
                           radius: context.lowValue / 1.3,
                           color: Theme.of(context).colorScheme.primary,
                           strokeWidth: 2,
-                          strokeColor: Theme.of(context).scaffoldBackgroundColor,
+                          strokeColor:
+                              Theme.of(context).scaffoldBackgroundColor,
                         );
                       },
                       checkToShowDot: (spot, barData) => true,
@@ -177,8 +188,14 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart> with Loca
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
                         colors: [
-                          Theme.of(context).colorScheme.primary.withOpacity(0.3),
-                          Theme.of(context).colorScheme.primary.withOpacity(0),
+                          Theme.of(context)
+                              .colorScheme
+                              .primary
+                              .withValues(alpha: 0.3),
+                          Theme.of(context)
+                              .colorScheme
+                              .primary
+                              .withValues(alpha: 0),
                         ],
                       ),
                     ),
@@ -205,7 +222,8 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart> with Loca
                       }).toList();
                     },
                   ),
-                  getTouchedSpotIndicator: (LineChartBarData barData, List<int> spotIndexes) {
+                  getTouchedSpotIndicator:
+                      (LineChartBarData barData, List<int> spotIndexes) {
                     return spotIndexes.map((spotIndex) {
                       return TouchedSpotIndicatorData(
                         FlLine(
@@ -233,7 +251,8 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart> with Loca
           child: Container(
             padding: context.paddingMedium,
             decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
+              color:
+                  Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(context.lowValue),
             ),
             child: Row(
@@ -244,7 +263,11 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart> with Loca
                     Text(
                       l10n.highest,
                       style: context.bodySmall.copyWith(
-                        color: Theme.of(context).textTheme.bodySmall?.color?.withOpacity(0.7),
+                        color: Theme.of(context)
+                            .textTheme
+                            .bodySmall
+                            ?.color
+                            ?.withValues(alpha: 0.7),
                       ),
                     ),
                     Text(
@@ -259,14 +282,18 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart> with Loca
                 Container(
                   height: context.mediumValue * 2.5,
                   width: 1,
-                  color: Theme.of(context).dividerColor.withOpacity(0.2),
+                  color: Theme.of(context).dividerColor.withValues(alpha: 0.2),
                 ),
                 Column(
                   children: [
                     Text(
                       l10n.lowest,
                       style: context.bodySmall.copyWith(
-                        color: Theme.of(context).textTheme.bodySmall?.color?.withOpacity(0.7),
+                        color: Theme.of(context)
+                            .textTheme
+                            .bodySmall
+                            ?.color
+                            ?.withValues(alpha: 0.7),
                       ),
                     ),
                     Text(

@@ -1,7 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
-import 'dart:async';
-import 'package:overload_pro_app/core/generated/l10n/app_localizations.dart';
 
 class ProfileDialogs {
   static Future<void> showBMIInfoDialog(BuildContext context, double bmi) {
@@ -22,7 +22,12 @@ class ProfileDialogs {
               style: context.titleSmall.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
-            _buildBMIRangeInfo(context, "18.5'ten düşük", 'Zayıf', Colors.orange),
+            _buildBMIRangeInfo(
+              context,
+              "18.5'ten düşük",
+              'Zayıf',
+              Colors.orange,
+            ),
             _buildBMIRangeInfo(context, '18.5 - 24.9', 'Normal', Colors.green),
             _buildBMIRangeInfo(context, '25 - 29.9', 'Kilolu', Colors.orange),
             _buildBMIRangeInfo(context, '30 ve üzeri', 'Obez', Colors.red),
@@ -36,29 +41,6 @@ class ProfileDialogs {
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  static Widget _buildCircularButton(
-    BuildContext context,
-    IconData icon,
-    VoidCallback onPressed,
-  ) {
-    return Material(
-      color: Theme.of(context).primaryColor.withOpacity(0.1),
-      borderRadius: BorderRadius.circular(context.lowValue * 2),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(context.lowValue * 2),
-        onTap: onPressed,
-        child: Container(
-          padding: EdgeInsets.all(context.lowValue),
-          child: Icon(
-            icon,
-            color: Theme.of(context).primaryColor,
-            size: context.mediumValue,
-          ),
-        ),
       ),
     );
   }

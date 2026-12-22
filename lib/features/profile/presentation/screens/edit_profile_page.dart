@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
-import 'package:image_picker/image_picker.dart';
 import 'dart:io';
+
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:overload_pro_app/features/profile/bloc/profile_bloc.dart';
 import 'package:overload_pro_app/features/profile/bloc/profile_event.dart';
 
@@ -36,10 +37,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
   void initState() {
     super.initState();
     _nameController = TextEditingController(text: widget.initialName ?? '');
-    _weightController = TextEditingController(text: widget.initialWeight?.toString() ?? '');
-    _heightController = TextEditingController(text: widget.initialHeight?.toString() ?? '');
-    _targetWeightController =
-        TextEditingController(text: widget.initialTargetWeight?.toString() ?? '');
+    _weightController =
+        TextEditingController(text: widget.initialWeight?.toString() ?? '');
+    _heightController =
+        TextEditingController(text: widget.initialHeight?.toString() ?? '');
+    _targetWeightController = TextEditingController(
+      text: widget.initialTargetWeight?.toString() ?? '',
+    );
   }
 
   @override
@@ -96,9 +100,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         : (widget.initialPhotoUrl != null
                             ? NetworkImage(widget.initialPhotoUrl!)
                             : null) as ImageProvider?,
-                    child: _pickedImage == null && widget.initialPhotoUrl == null
-                        ? const Icon(Icons.person, size: 48)
-                        : null,
+                    child:
+                        _pickedImage == null && widget.initialPhotoUrl == null
+                            ? const Icon(Icons.person, size: 48)
+                            : null,
                   ),
                 ),
               ),
@@ -106,28 +111,34 @@ class _EditProfilePageState extends State<EditProfilePage> {
               TextFormField(
                 controller: _nameController,
                 decoration: const InputDecoration(labelText: 'Name'),
-                validator: (value) => value == null || value.isEmpty ? 'Enter name' : null,
+                validator: (value) =>
+                    value == null || value.isEmpty ? 'Enter name' : null,
               ),
               const SizedBox(height: 8),
               TextFormField(
                 controller: _weightController,
                 decoration: const InputDecoration(labelText: 'Weight (kg)'),
                 keyboardType: TextInputType.number,
-                validator: (value) => value == null || value.isEmpty ? 'Enter weight' : null,
+                validator: (value) =>
+                    value == null || value.isEmpty ? 'Enter weight' : null,
               ),
               const SizedBox(height: 8),
               TextFormField(
                 controller: _targetWeightController,
-                decoration: const InputDecoration(labelText: 'Target Weight (kg)'),
+                decoration:
+                    const InputDecoration(labelText: 'Target Weight (kg)'),
                 keyboardType: TextInputType.number,
-                validator: (value) => value == null || value.isEmpty ? 'Enter target weight' : null,
+                validator: (value) => value == null || value.isEmpty
+                    ? 'Enter target weight'
+                    : null,
               ),
               const SizedBox(height: 8),
               TextFormField(
                 controller: _heightController,
                 decoration: const InputDecoration(labelText: 'Height (cm)'),
                 keyboardType: TextInputType.number,
-                validator: (value) => value == null || value.isEmpty ? 'Enter height' : null,
+                validator: (value) =>
+                    value == null || value.isEmpty ? 'Enter height' : null,
               ),
               const SizedBox(height: 16),
               ElevatedButton(

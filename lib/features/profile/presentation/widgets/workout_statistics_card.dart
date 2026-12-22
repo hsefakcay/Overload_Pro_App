@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
-import 'package:overload_pro_app/product/models/set_model.dart';
 import 'package:overload_pro_app/features/exercise/data/repositories/exercise_repository.dart';
+import 'package:overload_pro_app/product/models/set_model.dart';
 
 class WorkoutStatisticsCard extends StatefulWidget {
   const WorkoutStatisticsCard({
@@ -16,7 +16,8 @@ class WorkoutStatisticsCard extends StatefulWidget {
   State<WorkoutStatisticsCard> createState() => _WorkoutStatisticsCardState();
 }
 
-class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard> with LocalizationMixin {
+class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
+    with LocalizationMixin {
   @override
   Widget build(BuildContext context) {
     final exerciseRepository = ExerciseRepository();
@@ -34,7 +35,11 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard> with Loca
             const SizedBox(height: 16),
             _buildHighestWeights(context, exerciseStats),
             const SizedBox(height: 16),
-            _buildMuscleGroupDistribution(context, exerciseStats, exerciseRepository),
+            _buildMuscleGroupDistribution(
+              context,
+              exerciseStats,
+              exerciseRepository,
+            ),
           ],
         ),
       ),
@@ -68,9 +73,14 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard> with Loca
                       ),
                     ),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
-                        color: Theme.of(context).primaryColor.withOpacity(0.1),
+                        color: Theme.of(context)
+                            .primaryColor
+                            .withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
@@ -116,9 +126,15 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard> with Loca
                       ),
                     ),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
-                        color: Theme.of(context).colorScheme.secondary.withOpacity(0.1),
+                        color: Theme.of(context)
+                            .colorScheme
+                            .secondary
+                            .withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
@@ -148,7 +164,8 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard> with Loca
         context,
         stats.muscleGroup ?? '',
       );
-      muscleGroupStats[muscleGroup] = (muscleGroupStats[muscleGroup] ?? 0) + stats.totalSets;
+      muscleGroupStats[muscleGroup] =
+          (muscleGroupStats[muscleGroup] ?? 0) + stats.totalSets;
     }
 
     final sortedMuscleGroups = muscleGroupStats.entries.toList()
@@ -174,9 +191,15 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard> with Loca
                       ),
                     ),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
-                        color: Theme.of(context).colorScheme.tertiary.withOpacity(0.1),
+                        color: Theme.of(context)
+                            .colorScheme
+                            .tertiary
+                            .withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
@@ -195,7 +218,9 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard> with Loca
     );
   }
 
-  Map<String, ExerciseStats> _calculateExerciseStats(List<SetModel> workoutSets) {
+  Map<String, ExerciseStats> _calculateExerciseStats(
+    List<SetModel> workoutSets,
+  ) {
     final exerciseStats = <String, ExerciseStats>{};
 
     for (final set in workoutSets) {

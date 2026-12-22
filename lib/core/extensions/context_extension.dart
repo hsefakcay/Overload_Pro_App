@@ -25,13 +25,18 @@ extension PaddingExtension on BuildContext {
   EdgeInsets get paddingMedium => EdgeInsets.all(mediumValue);
   EdgeInsets get paddingHigh => EdgeInsets.all(highValue);
 
-  EdgeInsets get horizontalPaddingLow => EdgeInsets.symmetric(horizontal: lowValue);
-  EdgeInsets get horizontalPaddingMedium => EdgeInsets.symmetric(horizontal: mediumValue);
-  EdgeInsets get horizontalPaddingHigh => EdgeInsets.symmetric(horizontal: highValue);
+  EdgeInsets get horizontalPaddingLow =>
+      EdgeInsets.symmetric(horizontal: lowValue);
+  EdgeInsets get horizontalPaddingMedium =>
+      EdgeInsets.symmetric(horizontal: mediumValue);
+  EdgeInsets get horizontalPaddingHigh =>
+      EdgeInsets.symmetric(horizontal: highValue);
 
   EdgeInsets get verticalPaddingLow => EdgeInsets.symmetric(vertical: lowValue);
-  EdgeInsets get verticalPaddingMedium => EdgeInsets.symmetric(vertical: mediumValue);
-  EdgeInsets get verticalPaddingHigh => EdgeInsets.symmetric(vertical: highValue);
+  EdgeInsets get verticalPaddingMedium =>
+      EdgeInsets.symmetric(vertical: mediumValue);
+  EdgeInsets get verticalPaddingHigh =>
+      EdgeInsets.symmetric(vertical: highValue);
 }
 
 extension ResponsiveText on BuildContext {
@@ -40,11 +45,16 @@ extension ResponsiveText on BuildContext {
   double get largeText => width * 0.05;
   double get veryLargeText => width * 0.06;
 
-  TextStyle get bodySmall => Theme.of(this).textTheme.bodySmall!.copyWith(fontSize: smallText);
-  TextStyle get bodyMedium => Theme.of(this).textTheme.bodyMedium!.copyWith(fontSize: mediumText);
-  TextStyle get bodyLarge => Theme.of(this).textTheme.bodyLarge!.copyWith(fontSize: largeText);
-  TextStyle get titleSmall => Theme.of(this).textTheme.titleSmall!.copyWith(fontSize: mediumText);
-  TextStyle get titleMedium => Theme.of(this).textTheme.titleMedium!.copyWith(fontSize: largeText);
+  TextStyle get bodySmall =>
+      Theme.of(this).textTheme.bodySmall!.copyWith(fontSize: smallText);
+  TextStyle get bodyMedium =>
+      Theme.of(this).textTheme.bodyMedium!.copyWith(fontSize: mediumText);
+  TextStyle get bodyLarge =>
+      Theme.of(this).textTheme.bodyLarge!.copyWith(fontSize: largeText);
+  TextStyle get titleSmall =>
+      Theme.of(this).textTheme.titleSmall!.copyWith(fontSize: mediumText);
+  TextStyle get titleMedium =>
+      Theme.of(this).textTheme.titleMedium!.copyWith(fontSize: largeText);
   TextStyle get titleLarge =>
       Theme.of(this).textTheme.titleLarge!.copyWith(fontSize: veryLargeText);
   TextStyle get headlineSmall =>
