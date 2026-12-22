@@ -1,7 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
-import 'dart:async';
-import 'package:overload_pro_app/core/generated/l10n/app_localizations.dart';
 
 class ProfileDialogs {
   static Future<void> showBMIInfoDialog(BuildContext context, double bmi) {
@@ -23,7 +23,11 @@ class ProfileDialogs {
             ),
             const SizedBox(height: 16),
             _buildBMIRangeInfo(
-                context, "18.5'ten düşük", 'Zayıf', Colors.orange),
+              context,
+              "18.5'ten düşük",
+              'Zayıf',
+              Colors.orange,
+            ),
             _buildBMIRangeInfo(context, '18.5 - 24.9', 'Normal', Colors.green),
             _buildBMIRangeInfo(context, '25 - 29.9', 'Kilolu', Colors.orange),
             _buildBMIRangeInfo(context, '30 ve üzeri', 'Obez', Colors.red),

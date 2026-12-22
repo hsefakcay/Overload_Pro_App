@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:overload_pro_app/core/constants/app_constants.dart';
 import 'package:overload_pro_app/core/router/app_routes.dart';
 import 'package:overload_pro_app/core/theme/app_theme.dart';
 

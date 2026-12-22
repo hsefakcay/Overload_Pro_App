@@ -1,15 +1,9 @@
 import 'package:equatable/equatable.dart';
-import 'workout_exercise_model.dart';
+import 'package:overload_pro_app/product/models/workout_exercise_model.dart';
 
 //(Bir günde yapılan tüm hareketler)
 
 class WorkoutDayModel extends Equatable {
-  final String id;
-  final String name;
-  final List<WorkoutExerciseModel> exercises;
-  final DateTime date;
-  final String? notes;
-
   const WorkoutDayModel({
     required this.id,
     required this.name,
@@ -17,6 +11,23 @@ class WorkoutDayModel extends Equatable {
     required this.date,
     this.notes,
   });
+
+  factory WorkoutDayModel.fromJson(Map<String, dynamic> json) {
+    return WorkoutDayModel(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      exercises: (json['exercises'] as List)
+          .map((e) => WorkoutExerciseModel.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      date: DateTime.parse(json['date'] as String),
+      notes: json['notes'] as String?,
+    );
+  }
+  final String id;
+  final String name;
+  final List<WorkoutExerciseModel> exercises;
+  final DateTime date;
+  final String? notes;
 
   @override
   List<Object?> get props => [
@@ -41,18 +52,6 @@ class WorkoutDayModel extends Equatable {
       exercises: exercises ?? this.exercises,
       date: date ?? this.date,
       notes: notes ?? this.notes,
-    );
-  }
-
-  factory WorkoutDayModel.fromJson(Map<String, dynamic> json) {
-    return WorkoutDayModel(
-      id: json['id'] as String,
-      name: json['name'] as String,
-      exercises: (json['exercises'] as List)
-          .map((e) => WorkoutExerciseModel.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      date: DateTime.parse(json['date'] as String),
-      notes: json['notes'] as String?,
     );
   }
 

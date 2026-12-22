@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
 import 'package:overload_pro_app/product/models/set_model.dart';
-import 'package:overload_pro_app/core/extensions/context_extension.dart';
-import 'package:intl/intl.dart';
 
 class ExerciseProgressChart extends StatefulWidget {
   const ExerciseProgressChart({
@@ -33,8 +33,10 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
 
     // Sort data by date
     final sortedData = List<SetModel>.from(widget.progressData)
-      ..sort((a, b) =>
-          a.completedAt?.compareTo(b.completedAt ?? DateTime.now()) ?? 0);
+      ..sort(
+        (a, b) =>
+            a.completedAt?.compareTo(b.completedAt ?? DateTime.now()) ?? 0,
+      );
 
     final maxY =
         sortedData.map((e) => e.weight).reduce((a, b) => a > b ? a : b);

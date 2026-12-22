@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
+import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
+import 'package:overload_pro_app/features/workout/presentation/bloc/workout_bloc.dart';
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_event.dart';
+import 'package:overload_pro_app/features/workout/presentation/bloc/workout_state.dart';
 import 'package:overload_pro_app/features/workout/presentation/pages/edit_workout_page.dart';
 import 'package:overload_pro_app/product/models/set_model.dart';
-import 'package:overload_pro_app/core/extensions/context_extension.dart';
-import 'package:overload_pro_app/features/workout/presentation/bloc/workout_bloc.dart';
-import 'package:overload_pro_app/features/workout/presentation/bloc/workout_state.dart';
-import 'package:intl/intl.dart';
 
 class HistoryPage extends StatefulWidget {
   const HistoryPage({super.key});
@@ -75,7 +75,9 @@ class _HistoryPageState extends State<HistoryPage> with LocalizationMixin {
                     borderRadius: BorderRadius.circular(12),
                     child: ListTile(
                       contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 4),
+                        horizontal: 16,
+                        vertical: 4,
+                      ),
                       leading: Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
@@ -146,7 +148,9 @@ class _HistoryPageState extends State<HistoryPage> with LocalizationMixin {
                           SizedBox(width: context.highValue * 2),
                           Container(
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 6, vertical: 2),
+                              horizontal: 6,
+                              vertical: 2,
+                            ),
                             decoration: BoxDecoration(
                               color: Theme.of(context)
                                   .colorScheme
@@ -177,7 +181,8 @@ class _HistoryPageState extends State<HistoryPage> with LocalizationMixin {
                             builder: (context) => AlertDialog(
                               title: const Text('Delete Workout'),
                               content: const Text(
-                                  'Are you sure you want to delete this workout?'),
+                                'Are you sure you want to delete this workout?',
+                              ),
                               actions: [
                                 TextButton(
                                   onPressed: () => Navigator.pop(context),
@@ -193,9 +198,9 @@ class _HistoryPageState extends State<HistoryPage> with LocalizationMixin {
                                   child: Text(
                                     'Delete',
                                     style: TextStyle(
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .error),
+                                      color:
+                                          Theme.of(context).colorScheme.error,
+                                    ),
                                   ),
                                 ),
                               ],

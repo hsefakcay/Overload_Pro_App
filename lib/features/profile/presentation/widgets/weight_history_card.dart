@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/material.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
-import 'package:overload_pro_app/product/models/weight_record_model.dart';
-import 'package:overload_pro_app/product/models/user_profile_model.dart';
 import 'package:overload_pro_app/core/generated/l10n/app_localizations.dart';
+import 'package:overload_pro_app/product/models/user_profile_model.dart';
+import 'package:overload_pro_app/product/models/weight_record_model.dart';
 
 class WeightHistoryCard extends StatelessWidget {
   const WeightHistoryCard({
@@ -203,26 +203,38 @@ class WeightHistoryCard extends StatelessWidget {
                           if (isMax)
                             Tooltip(
                               message: l10n.maxWeight,
-                              child: const Icon(Icons.emoji_events,
-                                  color: Colors.amber, size: 18),
+                              child: const Icon(
+                                Icons.emoji_events,
+                                color: Colors.amber,
+                                size: 18,
+                              ),
                             ),
                           if (isMin)
                             Tooltip(
                               message: l10n.minWeight ?? 'Min',
-                              child: const Icon(Icons.star,
-                                  color: Colors.blue, size: 18),
+                              child: const Icon(
+                                Icons.star,
+                                color: Colors.blue,
+                                size: 18,
+                              ),
                             ),
                           if (isMaxLoss)
                             Tooltip(
                               message: l10n.biggestLoss ?? 'Biggest Loss',
-                              child: const Icon(Icons.trending_down,
-                                  color: Colors.green, size: 18),
+                              child: const Icon(
+                                Icons.trending_down,
+                                color: Colors.green,
+                                size: 18,
+                              ),
                             ),
                           if (isMaxGain)
                             Tooltip(
                               message: l10n.biggestGain ?? 'Biggest Gain',
-                              child: const Icon(Icons.trending_up,
-                                  color: Colors.red, size: 18),
+                              child: const Icon(
+                                Icons.trending_up,
+                                color: Colors.red,
+                                size: 18,
+                              ),
                             ),
                         ],
                       ),
@@ -256,7 +268,9 @@ class WeightHistoryCard extends StatelessWidget {
                           if (weightChange != 0)
                             Container(
                               padding: const EdgeInsets.symmetric(
-                                  horizontal: 8, vertical: 4),
+                                horizontal: 8,
+                                vertical: 4,
+                              ),
                               decoration: BoxDecoration(
                                 color: isPositive
                                     ? Colors.red.withOpacity(0.1)
@@ -408,7 +422,8 @@ class WeightHistoryCard extends StatelessWidget {
       borderData: FlBorderData(
         show: true,
         border: Border.all(
-            color: isDark ? Colors.white12 : Theme.of(context).dividerColor),
+          color: isDark ? Colors.white12 : Theme.of(context).dividerColor,
+        ),
       ),
       minX: 0,
       maxX: (spots.length - 1).toDouble(),

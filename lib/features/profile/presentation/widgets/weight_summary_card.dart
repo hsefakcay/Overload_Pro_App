@@ -151,7 +151,10 @@ class WeightSummaryCard extends StatelessWidget {
   }
 
   Widget _buildWeightChange(
-      BuildContext context, double change, AppLocalizations l10n) {
+    BuildContext context,
+    double change,
+    AppLocalizations l10n,
+  ) {
     final isPositive = change > 0;
     final color = isPositive ? Colors.red : Colors.green;
     final icon = isPositive ? Icons.arrow_upward : Icons.arrow_downward;

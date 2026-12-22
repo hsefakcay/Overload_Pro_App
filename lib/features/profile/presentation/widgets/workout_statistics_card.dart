@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
-import 'package:overload_pro_app/product/models/set_model.dart';
 import 'package:overload_pro_app/features/exercise/data/repositories/exercise_repository.dart';
+import 'package:overload_pro_app/product/models/set_model.dart';
 
 class WorkoutStatisticsCard extends StatefulWidget {
   const WorkoutStatisticsCard({
@@ -36,7 +36,10 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
             _buildHighestWeights(context, exerciseStats),
             const SizedBox(height: 16),
             _buildMuscleGroupDistribution(
-                context, exerciseStats, exerciseRepository),
+              context,
+              exerciseStats,
+              exerciseRepository,
+            ),
           ],
         ),
       ),
@@ -71,7 +74,9 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
                     ),
                     Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 4),
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
                         color: Theme.of(context).primaryColor.withOpacity(0.1),
                         borderRadius: BorderRadius.circular(12),
@@ -120,7 +125,9 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
                     ),
                     Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 4),
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
                         color: Theme.of(context)
                             .colorScheme
@@ -183,7 +190,9 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
                     ),
                     Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 4),
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
                         color: Theme.of(context)
                             .colorScheme
@@ -208,7 +217,8 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
   }
 
   Map<String, ExerciseStats> _calculateExerciseStats(
-      List<SetModel> workoutSets) {
+    List<SetModel> workoutSets,
+  ) {
     final exerciseStats = <String, ExerciseStats>{};
 
     for (final set in workoutSets) {

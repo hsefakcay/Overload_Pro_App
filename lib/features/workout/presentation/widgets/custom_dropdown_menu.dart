@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 
 class CustomDropdownMenu<T> extends StatelessWidget {
-  final Widget child;
-  final T value;
-
   const CustomDropdownMenu({
-    super.key,
     required this.child,
     required this.value,
+    super.key,
   });
+  final Widget child;
+  final T value;
 
   @override
   Widget build(BuildContext context) {

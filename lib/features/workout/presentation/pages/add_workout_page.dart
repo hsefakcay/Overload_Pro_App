@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:uuid/uuid.dart';
-import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
-import 'package:overload_pro_app/product/models/set_model.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
-import 'package:overload_pro_app/product/models/exercise_model.dart';
+import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
 import 'package:overload_pro_app/features/exercise/data/repositories/exercise_repository.dart';
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_bloc.dart';
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_event.dart';
-import 'package:overload_pro_app/features/workout/presentation/widgets/custom_text_field.dart';
-import 'package:overload_pro_app/features/workout/presentation/widgets/custom_dropdown.dart';
 import 'package:overload_pro_app/features/workout/presentation/pages/select_exercise_page.dart';
+import 'package:overload_pro_app/features/workout/presentation/widgets/custom_dropdown.dart';
+import 'package:overload_pro_app/features/workout/presentation/widgets/custom_text_field.dart';
+import 'package:overload_pro_app/product/models/exercise_model.dart';
+import 'package:overload_pro_app/product/models/set_model.dart';
+import 'package:uuid/uuid.dart';
 
 class AddWorkoutPage extends StatefulWidget {
   const AddWorkoutPage({super.key});

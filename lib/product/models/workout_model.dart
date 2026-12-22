@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'workout_exercise_model.dart';
+import 'package:overload_pro_app/product/models/workout_exercise_model.dart';
 
 enum SetType {
   warmUp,
@@ -24,6 +24,44 @@ extension SetTypeExtension on SetType {
 }
 
 class WorkoutModel extends Equatable {
+  const WorkoutModel({
+    required this.id,
+    required this.name,
+    required this.exercises,
+    required this.date,
+    required this.setType,
+    this.notes,
+    this.isCompleted = false,
+    this.duration,
+  });
+
+  factory WorkoutModel.fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      throw ArgumentError(
+        'A null value cannot be used to construct WorkoutModel',
+      );
+    }
+    return WorkoutModel(
+      id: json['id']?.toString() ?? '',
+      name: json['name']?.toString() ?? '',
+      exercises: (json['exercises'] as List?)
+              ?.map(
+                (e) =>
+                    WorkoutExerciseModel.fromJson(e as Map<String, dynamic>?),
+              )
+              .toList() ??
+          [],
+      date: json['date'] != null
+          ? DateTime.tryParse(json['date'].toString()) ?? DateTime.now()
+          : DateTime.now(),
+      notes: json['notes']?.toString(),
+      isCompleted: json['isCompleted'] as bool? ?? false,
+      duration: json['duration'] != null
+          ? Duration(seconds: (json['duration'] as num?)?.toInt() ?? 0)
+          : null,
+      setType: SetType.values[json['setType'] as int? ?? 0],
+    );
+  }
   final String id;
   final String name;
   final List<WorkoutExerciseModel> exercises;
@@ -32,17 +70,6 @@ class WorkoutModel extends Equatable {
   final bool isCompleted;
   final Duration? duration;
   final SetType setType;
-
-  const WorkoutModel({
-    required this.id,
-    required this.name,
-    required this.exercises,
-    required this.date,
-    this.notes,
-    this.isCompleted = false,
-    this.duration,
-    required this.setType,
-  });
 
   @override
   List<Object?> get props => [
@@ -75,31 +102,6 @@ class WorkoutModel extends Equatable {
       isCompleted: isCompleted ?? this.isCompleted,
       duration: duration ?? this.duration,
       setType: setType ?? this.setType,
-    );
-  }
-
-  factory WorkoutModel.fromJson(Map<String, dynamic>? json) {
-    if (json == null) {
-      throw ArgumentError(
-          'A null value cannot be used to construct WorkoutModel');
-    }
-    return WorkoutModel(
-      id: json['id']?.toString() ?? '',
-      name: json['name']?.toString() ?? '',
-      exercises: (json['exercises'] as List?)
-              ?.map((e) =>
-                  WorkoutExerciseModel.fromJson(e as Map<String, dynamic>?))
-              .toList() ??
-          [],
-      date: json['date'] != null
-          ? DateTime.tryParse(json['date'].toString()) ?? DateTime.now()
-          : DateTime.now(),
-      notes: json['notes']?.toString(),
-      isCompleted: json['isCompleted'] as bool? ?? false,
-      duration: json['duration'] != null
-          ? Duration(seconds: (json['duration'] as num?)?.toInt() ?? 0)
-          : null,
-      setType: SetType.values[json['setType'] as int? ?? 0],
     );
   }
 

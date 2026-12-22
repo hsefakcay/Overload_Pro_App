@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:overload_pro_app/product/models/set_model.dart'
-    show SetModel, SetType, SetTypeExtension;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_bloc.dart';
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_event.dart';
 import 'package:overload_pro_app/features/workout/presentation/widgets/custom_text_field.dart';
+import 'package:overload_pro_app/product/models/set_model.dart'
+    show SetModel, SetType, SetTypeExtension;
 
 class EditWorkoutPage extends StatefulWidget {
   const EditWorkoutPage({
@@ -130,7 +130,7 @@ class _EditWorkoutPageState extends State<EditWorkoutPage>
               ),
               SizedBox(height: context.mediumValue),
               DropdownButtonFormField<SetType>(
-                value: _selectedSetType,
+                initialValue: _selectedSetType,
                 decoration: InputDecoration(
                   labelText: l10n.setType,
                   border: OutlineInputBorder(

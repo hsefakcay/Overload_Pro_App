@@ -1,9 +1,9 @@
 import 'package:get_it/get_it.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:overload_pro_app/features/profile/repositories/profile_repository.dart';
 import 'package:overload_pro_app/features/workout/data/repositories/workout_repository_impl.dart';
 import 'package:overload_pro_app/features/workout/domain/repositories/workout_repository.dart';
 import 'package:overload_pro_app/product/database/database_helper.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 final locator = GetIt.instance;
 

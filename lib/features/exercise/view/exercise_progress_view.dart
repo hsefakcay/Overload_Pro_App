@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
-import 'package:overload_pro_app/product/models/set_model.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
+import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
 import 'package:overload_pro_app/features/exercise/widgets/exercise_progress_chart.dart';
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_bloc.dart';
-import 'package:overload_pro_app/features/workout/presentation/bloc/workout_state.dart';
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_event.dart';
+import 'package:overload_pro_app/features/workout/presentation/bloc/workout_state.dart';
+import 'package:overload_pro_app/product/models/set_model.dart';
 
 class ExerciseProgressView extends StatefulWidget {
   const ExerciseProgressView({
@@ -177,7 +177,11 @@ class _ExerciseProgressViewState extends State<ExerciseProgressView>
   }
 
   Widget _buildDetailRow(
-      BuildContext context, String label, String value, IconData icon) {
+    BuildContext context,
+    String label,
+    String value,
+    IconData icon,
+  ) {
     return Row(
       children: [
         Container(

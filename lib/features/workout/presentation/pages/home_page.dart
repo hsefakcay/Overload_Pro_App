@@ -55,7 +55,7 @@ class _HomePageState extends State<HomePage> with LocalizationMixin {
   Widget _buildCategoryDropdown() {
     final categories = [
       l10n.muscleGroupAll,
-      ..._exerciseRepository.getAllMuscleGroups(context)
+      ..._exerciseRepository.getAllMuscleGroups(context),
     ];
 
     return CustomDropdown<String>(
@@ -180,7 +180,8 @@ class _HomePageState extends State<HomePage> with LocalizationMixin {
   }
 
   Map<String, List<SetModel>> _groupWorkoutsByExercise(
-      List<SetModel> workouts) {
+    List<SetModel> workouts,
+  ) {
     final exerciseGroups = <String, List<SetModel>>{};
     final exerciseRepository = ExerciseRepository();
 

@@ -88,7 +88,7 @@ class SetModel extends Equatable {
         isCompleted,
         notes,
         completedAt,
-        exercise
+        exercise,
       ];
 
   SetModel copyWith({

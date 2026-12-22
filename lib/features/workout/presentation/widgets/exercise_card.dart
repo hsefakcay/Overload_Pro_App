@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
-import 'package:overload_pro_app/product/models/set_model.dart';
 import 'package:overload_pro_app/features/exercise/view/exercise_progress_view.dart';
+import 'package:overload_pro_app/product/models/set_model.dart';
 
 class ExerciseCard extends StatefulWidget {
   const ExerciseCard({
@@ -38,7 +38,10 @@ class _ExerciseCardState extends State<ExerciseCard> with LocalizationMixin {
   }
 
   void _navigateToExerciseProgress(
-      BuildContext context, String exerciseId, String exerciseName) {
+    BuildContext context,
+    String exerciseId,
+    String exerciseName,
+  ) {
     Navigator.push(
       context,
       MaterialPageRoute<ExerciseProgressView>(
@@ -146,7 +149,9 @@ class _ExerciseCardState extends State<ExerciseCard> with LocalizationMixin {
                     children: [
                       Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 6, vertical: 2),
+                          horizontal: 6,
+                          vertical: 2,
+                        ),
                         decoration: BoxDecoration(
                           color: Theme.of(context)
                               .colorScheme
@@ -165,7 +170,9 @@ class _ExerciseCardState extends State<ExerciseCard> with LocalizationMixin {
                       const SizedBox(width: 8),
                       Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 6, vertical: 2),
+                          horizontal: 6,
+                          vertical: 2,
+                        ),
                         decoration: BoxDecoration(
                           color: _getSetTypeColor(bestWorkout.setType)
                               .withOpacity(0.1),
@@ -198,7 +205,10 @@ class _ExerciseCardState extends State<ExerciseCard> with LocalizationMixin {
           ],
         ),
         onTap: () => _navigateToExerciseProgress(
-            context, lastWorkout.id, widget.exerciseName),
+          context,
+          lastWorkout.id,
+          widget.exerciseName,
+        ),
       ),
     );
   }

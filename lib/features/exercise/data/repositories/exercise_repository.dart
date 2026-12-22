@@ -284,26 +284,36 @@ class ExerciseRepository {
   }
 
   String? getMuscleGroupIdentifier(
-      BuildContext context, String translatedName) {
+    BuildContext context,
+    String translatedName,
+  ) {
     final localizations = AppLocalizations.of(context)!;
-    if (translatedName == localizations.muscleGroupChest)
+    if (translatedName == localizations.muscleGroupChest) {
       return 'muscleGroupChest';
-    if (translatedName == localizations.muscleGroupBack)
+    }
+    if (translatedName == localizations.muscleGroupBack) {
       return 'muscleGroupBack';
-    if (translatedName == localizations.muscleGroupLegs)
+    }
+    if (translatedName == localizations.muscleGroupLegs) {
       return 'muscleGroupLegs';
-    if (translatedName == localizations.muscleGroupShoulders)
+    }
+    if (translatedName == localizations.muscleGroupShoulders) {
       return 'muscleGroupShoulders';
-    if (translatedName == localizations.muscleGroupArms)
+    }
+    if (translatedName == localizations.muscleGroupArms) {
       return 'muscleGroupArms';
+    }
     if (translatedName == localizations.muscleGroupAbs) return 'muscleGroupAbs';
-    if (translatedName == localizations.muscleGroupGlutes)
+    if (translatedName == localizations.muscleGroupGlutes) {
       return 'muscleGroupGlutes';
+    }
     return null;
   }
 
-  List<ExerciseModel> getExercisesByMuscleGroup(String muscleGroup,
-      [BuildContext? context]) {
+  List<ExerciseModel> getExercisesByMuscleGroup(
+    String muscleGroup, [
+    BuildContext? context,
+  ]) {
     // If context is provided, try to get the identifier from the translated name
     String? identifier;
     if (context != null) {
@@ -314,7 +324,8 @@ class ExerciseRepository {
     // This handles both translated names and direct identifier usage
     return _exercises
         .where(
-            (exercise) => exercise.muscleGroup == (identifier ?? muscleGroup))
+          (exercise) => exercise.muscleGroup == (identifier ?? muscleGroup),
+        )
         .toList();
   }
 
