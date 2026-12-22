@@ -28,7 +28,8 @@ class ThemeBloc extends Bloc<ThemeEvent, ThemeState> {
   static const String _themeKey = 'is_dark_mode';
 
   void _onLoadTheme(LoadTheme event, Emitter<ThemeState> emit) {
-    final isDarkMode = _prefs.getBool(_themeKey) ?? false;
+    // Dark is the default: the volt palette is designed for it.
+    final isDarkMode = _prefs.getBool(_themeKey) ?? true;
     emit(ThemeLoaded(isDarkMode: isDarkMode));
   }
 
