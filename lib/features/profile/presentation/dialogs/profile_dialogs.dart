@@ -22,7 +22,8 @@ class ProfileDialogs {
               style: context.titleSmall.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
-            _buildBMIRangeInfo(context, "18.5'ten düşük", 'Zayıf', Colors.orange),
+            _buildBMIRangeInfo(
+                context, "18.5'ten düşük", 'Zayıf', Colors.orange),
             _buildBMIRangeInfo(context, '18.5 - 24.9', 'Normal', Colors.green),
             _buildBMIRangeInfo(context, '25 - 29.9', 'Kilolu', Colors.orange),
             _buildBMIRangeInfo(context, '30 ve üzeri', 'Obez', Colors.red),

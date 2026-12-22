@@ -67,17 +67,22 @@ class _HistoryPageState extends State<HistoryPage> with LocalizationMixin {
                       Navigator.push(
                         context,
                         MaterialPageRoute<EditWorkoutPage>(
-                          builder: (context) => EditWorkoutPage(workout: workout),
+                          builder: (context) =>
+                              EditWorkoutPage(workout: workout),
                         ),
                       );
                     },
                     borderRadius: BorderRadius.circular(12),
                     child: ListTile(
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                      contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 4),
                       leading: Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.primary.withAlpha(26),
+                          color: Theme.of(context)
+                              .colorScheme
+                              .primary
+                              .withAlpha(26),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Icon(
@@ -99,7 +104,10 @@ class _HistoryPageState extends State<HistoryPage> with LocalizationMixin {
                           Container(
                             padding: context.paddingLow,
                             decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.secondary.withOpacity(0.1),
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .secondary
+                                  .withOpacity(0.1),
                               borderRadius: BorderRadius.circular(16),
                             ),
                             child: Text(
@@ -117,20 +125,33 @@ class _HistoryPageState extends State<HistoryPage> with LocalizationMixin {
                           Icon(
                             Icons.calendar_today_outlined,
                             size: 14,
-                            color: Theme.of(context).textTheme.bodySmall?.color?.withOpacity(0.7),
+                            color: Theme.of(context)
+                                .textTheme
+                                .bodySmall
+                                ?.color
+                                ?.withOpacity(0.7),
                           ),
                           const SizedBox(width: 4),
                           Text(
-                            DateFormat('dd/MM/yyyy').format(workout.completedAt ?? DateTime.now()),
+                            DateFormat('dd/MM/yyyy')
+                                .format(workout.completedAt ?? DateTime.now()),
                             style: context.bodySmall.copyWith(
-                              color: Theme.of(context).textTheme.bodySmall?.color?.withOpacity(0.7),
+                              color: Theme.of(context)
+                                  .textTheme
+                                  .bodySmall
+                                  ?.color
+                                  ?.withOpacity(0.7),
                             ),
                           ),
                           SizedBox(width: context.highValue * 2),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 6, vertical: 2),
                             decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.primary.withOpacity(0.2),
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .primary
+                                  .withOpacity(0.2),
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Text(
@@ -155,7 +176,8 @@ class _HistoryPageState extends State<HistoryPage> with LocalizationMixin {
                             context: context,
                             builder: (context) => AlertDialog(
                               title: const Text('Delete Workout'),
-                              content: const Text('Are you sure you want to delete this workout?'),
+                              content: const Text(
+                                  'Are you sure you want to delete this workout?'),
                               actions: [
                                 TextButton(
                                   onPressed: () => Navigator.pop(context),
@@ -163,12 +185,17 @@ class _HistoryPageState extends State<HistoryPage> with LocalizationMixin {
                                 ),
                                 TextButton(
                                   onPressed: () {
-                                    context.read<WorkoutBloc>().add(DeleteWorkout(workout.id));
+                                    context
+                                        .read<WorkoutBloc>()
+                                        .add(DeleteWorkout(workout.id));
                                     Navigator.pop(context);
                                   },
                                   child: Text(
                                     'Delete',
-                                    style: TextStyle(color: Theme.of(context).colorScheme.error),
+                                    style: TextStyle(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .error),
                                   ),
                                 ),
                               ],

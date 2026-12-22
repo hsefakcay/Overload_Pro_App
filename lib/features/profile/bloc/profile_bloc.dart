@@ -27,7 +27,8 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
 
   /// Profil bilgilerini yükler
   /// Eğer profil yoksa varsayılan değerlerle yeni profil oluşturur
-  Future<void> _onLoadProfile(LoadProfile event, Emitter<ProfileState> emit) async {
+  Future<void> _onLoadProfile(
+      LoadProfile event, Emitter<ProfileState> emit) async {
     try {
       emit(ProfileLoading());
 
@@ -60,7 +61,8 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
 
   /// Profil bilgilerini günceller
   /// İsim, boy, hedef kilo, kilo ve fotoğraf bilgilerini değiştirir
-  Future<void> _onUpdateProfile(UpdateProfile event, Emitter<ProfileState> emit) async {
+  Future<void> _onUpdateProfile(
+      UpdateProfile event, Emitter<ProfileState> emit) async {
     try {
       emit(ProfileLoading());
 
@@ -103,7 +105,8 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
 
   /// Yeni kilo kaydı ekler
   /// Tarih otomatik olarak şu anki zaman olarak ayarlanır
-  Future<void> _onAddWeightRecord(AddWeightRecord event, Emitter<ProfileState> emit) async {
+  Future<void> _onAddWeightRecord(
+      AddWeightRecord event, Emitter<ProfileState> emit) async {
     try {
       emit(ProfileLoading());
 
@@ -134,7 +137,8 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
 
   /// Kilo kaydını siler
   /// Verilen ID'ye sahip kaydı listeden kaldırır
-  Future<void> _onDeleteWeightRecord(DeleteWeightRecord event, Emitter<ProfileState> emit) async {
+  Future<void> _onDeleteWeightRecord(
+      DeleteWeightRecord event, Emitter<ProfileState> emit) async {
     try {
       emit(ProfileLoading());
 

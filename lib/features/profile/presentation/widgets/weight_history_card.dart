@@ -93,12 +93,17 @@ class WeightHistoryCard extends StatelessWidget {
                 if (records.isNotEmpty) _buildMotivationMessage(context, l10n),
                 const SizedBox(height: 8),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
-                    color: isDark ? Colors.green.withOpacity(0.18) : Colors.green.withOpacity(0.1),
+                    color: isDark
+                        ? Colors.green.withOpacity(0.18)
+                        : Colors.green.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                      color: isDark ? Colors.green.withOpacity(0.5) : Colors.green.withOpacity(0.3),
+                      color: isDark
+                          ? Colors.green.withOpacity(0.5)
+                          : Colors.green.withOpacity(0.3),
                     ),
                   ),
                   child: Row(
@@ -136,16 +141,22 @@ class WeightHistoryCard extends StatelessWidget {
                   itemCount: records.length,
                   itemBuilder: (context, index) {
                     final record = records[index];
-                    final previousWeight =
-                        index < records.length - 1 ? records[index + 1].weight : null;
-                    final weightChange =
-                        previousWeight != null ? record.weight - previousWeight : 0.0;
+                    final previousWeight = index < records.length - 1
+                        ? records[index + 1].weight
+                        : null;
+                    final weightChange = previousWeight != null
+                        ? record.weight - previousWeight
+                        : 0.0;
                     final isPositive = weightChange > 0;
                     final isNegative = weightChange < 0;
 
                     // En yüksek ve en düşük kilo için rozet
-                    final maxWeight = records.map((e) => e.weight).reduce((a, b) => a > b ? a : b);
-                    final minWeight = records.map((e) => e.weight).reduce((a, b) => a < b ? a : b);
+                    final maxWeight = records
+                        .map((e) => e.weight)
+                        .reduce((a, b) => a > b ? a : b);
+                    final minWeight = records
+                        .map((e) => e.weight)
+                        .reduce((a, b) => a < b ? a : b);
                     final isMax = record.weight == maxWeight;
                     final isMin = record.weight == minWeight;
 
@@ -172,7 +183,9 @@ class WeightHistoryCard extends StatelessWidget {
                     // Yüzde değişim
                     double? percentChange;
                     if (previousWeight != null && previousWeight != 0) {
-                      percentChange = ((record.weight - previousWeight) / previousWeight) * 100;
+                      percentChange =
+                          ((record.weight - previousWeight) / previousWeight) *
+                              100;
                     }
 
                     return ListTile(
@@ -180,7 +193,8 @@ class WeightHistoryCard extends StatelessWidget {
                         alignment: Alignment.topRight,
                         children: [
                           CircleAvatar(
-                            backgroundColor: Theme.of(context).primaryColor.withOpacity(0.1),
+                            backgroundColor:
+                                Theme.of(context).primaryColor.withOpacity(0.1),
                             child: Icon(
                               Icons.monitor_weight,
                               color: Theme.of(context).primaryColor,
@@ -189,28 +203,33 @@ class WeightHistoryCard extends StatelessWidget {
                           if (isMax)
                             Tooltip(
                               message: l10n.maxWeight,
-                              child: const Icon(Icons.emoji_events, color: Colors.amber, size: 18),
+                              child: const Icon(Icons.emoji_events,
+                                  color: Colors.amber, size: 18),
                             ),
                           if (isMin)
                             Tooltip(
                               message: l10n.minWeight ?? 'Min',
-                              child: const Icon(Icons.star, color: Colors.blue, size: 18),
+                              child: const Icon(Icons.star,
+                                  color: Colors.blue, size: 18),
                             ),
                           if (isMaxLoss)
                             Tooltip(
                               message: l10n.biggestLoss ?? 'Biggest Loss',
-                              child: const Icon(Icons.trending_down, color: Colors.green, size: 18),
+                              child: const Icon(Icons.trending_down,
+                                  color: Colors.green, size: 18),
                             ),
                           if (isMaxGain)
                             Tooltip(
                               message: l10n.biggestGain ?? 'Biggest Gain',
-                              child: const Icon(Icons.trending_up, color: Colors.red, size: 18),
+                              child: const Icon(Icons.trending_up,
+                                  color: Colors.red, size: 18),
                             ),
                         ],
                       ),
                       title: Text(
                         '${record.weight.toStringAsFixed(1)} ${l10n.kg}',
-                        style: context.titleSmall.copyWith(fontWeight: FontWeight.bold),
+                        style: context.titleSmall
+                            .copyWith(fontWeight: FontWeight.bold),
                       ),
                       subtitle: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -223,7 +242,9 @@ class WeightHistoryCard extends StatelessWidget {
                             Text(
                               '${percentChange > 0 ? '+' : ''}${percentChange.toStringAsFixed(1)}%',
                               style: context.bodySmall.copyWith(
-                                color: percentChange > 0 ? Colors.red : Colors.green,
+                                color: percentChange > 0
+                                    ? Colors.red
+                                    : Colors.green,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -234,7 +255,8 @@ class WeightHistoryCard extends StatelessWidget {
                         children: [
                           if (weightChange != 0)
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 8, vertical: 4),
                               decoration: BoxDecoration(
                                 color: isPositive
                                     ? Colors.red.withOpacity(0.1)
@@ -247,15 +269,20 @@ class WeightHistoryCard extends StatelessWidget {
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   Icon(
-                                    isPositive ? Icons.arrow_upward : Icons.arrow_downward,
+                                    isPositive
+                                        ? Icons.arrow_upward
+                                        : Icons.arrow_downward,
                                     size: 16,
-                                    color: isPositive ? Colors.red : Colors.green,
+                                    color:
+                                        isPositive ? Colors.red : Colors.green,
                                   ),
                                   const SizedBox(width: 4),
                                   Text(
                                     '${weightChange.abs().toStringAsFixed(1)} ${l10n.kg}',
                                     style: context.bodySmall.copyWith(
-                                      color: isPositive ? Colors.red : Colors.green,
+                                      color: isPositive
+                                          ? Colors.red
+                                          : Colors.green,
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),
@@ -356,7 +383,8 @@ class WeightHistoryCard extends StatelessWidget {
                 padding: const EdgeInsets.only(top: 8),
                 child: Text(
                   '${date.day}/${date.month}',
-                  style: context.bodySmall.copyWith(color: isDark ? Colors.white70 : null),
+                  style: context.bodySmall
+                      .copyWith(color: isDark ? Colors.white70 : null),
                 ),
               );
             },
@@ -369,7 +397,8 @@ class WeightHistoryCard extends StatelessWidget {
             getTitlesWidget: (value, meta) {
               return Text(
                 value.toInt().toString(),
-                style: context.bodySmall.copyWith(color: isDark ? Colors.white70 : null),
+                style: context.bodySmall
+                    .copyWith(color: isDark ? Colors.white70 : null),
               );
             },
             reservedSize: 42,
@@ -378,7 +407,8 @@ class WeightHistoryCard extends StatelessWidget {
       ),
       borderData: FlBorderData(
         show: true,
-        border: Border.all(color: isDark ? Colors.white12 : Theme.of(context).dividerColor),
+        border: Border.all(
+            color: isDark ? Colors.white12 : Theme.of(context).dividerColor),
       ),
       minX: 0,
       maxX: (spots.length - 1).toDouble(),
@@ -429,7 +459,8 @@ class WeightHistoryCard extends StatelessWidget {
               return LineTooltipItem(
                 '${spot.y.toStringAsFixed(1)} ${l10n.kg}',
                 TextStyle(
-                  color: isTarget ? Colors.lightGreenAccent : Colors.orangeAccent,
+                  color:
+                      isTarget ? Colors.lightGreenAccent : Colors.orangeAccent,
                   fontWeight: FontWeight.bold,
                 ),
               );

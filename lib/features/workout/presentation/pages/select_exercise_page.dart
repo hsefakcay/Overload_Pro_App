@@ -13,7 +13,8 @@ class SelectExercisePage extends StatefulWidget {
   State<SelectExercisePage> createState() => _SelectExercisePageState();
 }
 
-class _SelectExercisePageState extends State<SelectExercisePage> with LocalizationMixin {
+class _SelectExercisePageState extends State<SelectExercisePage>
+    with LocalizationMixin {
   final _exerciseRepository = ExerciseRepository();
   String? _selectedCategory;
   final _searchController = TextEditingController();
@@ -26,17 +27,22 @@ class _SelectExercisePageState extends State<SelectExercisePage> with Localizati
   }
 
   List<ExerciseModel> _getFilteredExercises() {
-    var exercises = _selectedCategory != null && _selectedCategory != l10n.muscleGroupAll
-        ? _exerciseRepository.getExercisesByMuscleGroup(_selectedCategory!, context)
-        : _exerciseRepository.getAllExercises();
+    var exercises =
+        _selectedCategory != null && _selectedCategory != l10n.muscleGroupAll
+            ? _exerciseRepository.getExercisesByMuscleGroup(
+                _selectedCategory!, context)
+            : _exerciseRepository.getAllExercises();
 
     if (_searchQuery.isNotEmpty) {
       exercises = exercises
           .where(
             (exercise) =>
-                exercise.name.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+                exercise.name
+                    .toLowerCase()
+                    .contains(_searchQuery.toLowerCase()) ||
                 (_exerciseRepository
-                    .getMuscleGroupTranslation(context, exercise.muscleGroup ?? '')
+                    .getMuscleGroupTranslation(
+                        context, exercise.muscleGroup ?? '')
                     .toLowerCase()
                     .contains(_searchQuery.toLowerCase())),
           )
@@ -107,7 +113,10 @@ class _SelectExercisePageState extends State<SelectExercisePage> with Localizati
   }
 
   Widget _buildCategoryDropdown() {
-    final categories = [l10n.muscleGroupAll, ..._exerciseRepository.getAllMuscleGroups(context)];
+    final categories = [
+      l10n.muscleGroupAll,
+      ..._exerciseRepository.getAllMuscleGroups(context)
+    ];
 
     return CustomDropdown<String>(
       value: _selectedCategory,
@@ -176,7 +185,11 @@ class _SelectExercisePageState extends State<SelectExercisePage> with Localizati
             Text(
               l10n.noExercisesFound,
               style: context.bodyMedium.copyWith(
-                color: Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.7),
+                color: Theme.of(context)
+                    .textTheme
+                    .bodyMedium
+                    ?.color
+                    ?.withOpacity(0.7),
               ),
             ),
           ],
@@ -193,10 +206,12 @@ class _SelectExercisePageState extends State<SelectExercisePage> with Localizati
 
   Widget _buildExerciseItem(ExerciseModel exercise) {
     final muscleGroupColor = MuscleGroupColors.getColorForMuscleGroup(
-      _exerciseRepository.getMuscleGroupTranslation(context, exercise.muscleGroup ?? ''),
+      _exerciseRepository.getMuscleGroupTranslation(
+          context, exercise.muscleGroup ?? ''),
     );
     final lightColor = MuscleGroupColors.getLightColorForMuscleGroup(
-      _exerciseRepository.getMuscleGroupTranslation(context, exercise.muscleGroup ?? ''),
+      _exerciseRepository.getMuscleGroupTranslation(
+          context, exercise.muscleGroup ?? ''),
     );
 
     return Card(
@@ -229,7 +244,8 @@ class _SelectExercisePageState extends State<SelectExercisePage> with Localizati
             borderRadius: BorderRadius.circular(4),
           ),
           child: Text(
-            _exerciseRepository.getMuscleGroupTranslation(context, exercise.muscleGroup ?? ''),
+            _exerciseRepository.getMuscleGroupTranslation(
+                context, exercise.muscleGroup ?? ''),
             style: context.bodySmall.copyWith(
               color: muscleGroupColor,
               fontWeight: FontWeight.w600,

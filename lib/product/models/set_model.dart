@@ -57,8 +57,9 @@ class SetModel extends Equatable {
       order: json['order'] as int?,
       isCompleted: json['isCompleted'] as bool? ?? false,
       notes: json['notes']?.toString(),
-      completedAt:
-          json['completedAt'] != null ? DateTime.tryParse(json['completedAt'].toString()) : null,
+      completedAt: json['completedAt'] != null
+          ? DateTime.tryParse(json['completedAt'].toString())
+          : null,
       exercise: json['exercise'] != null
           ? ExerciseModel.fromJson(json['exercise'] as Map<String, dynamic>?)
           : const ExerciseModel(
@@ -78,8 +79,17 @@ class SetModel extends Equatable {
   final DateTime? completedAt;
 
   @override
-  List<Object?> get props =>
-      [id, weight, reps, order, setType, isCompleted, notes, completedAt, exercise];
+  List<Object?> get props => [
+        id,
+        weight,
+        reps,
+        order,
+        setType,
+        isCompleted,
+        notes,
+        completedAt,
+        exercise
+      ];
 
   SetModel copyWith({
     String? id,

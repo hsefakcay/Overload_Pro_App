@@ -19,7 +19,8 @@ class AddWorkoutPage extends StatefulWidget {
   State<AddWorkoutPage> createState() => _AddWorkoutPageState();
 }
 
-class _AddWorkoutPageState extends State<AddWorkoutPage> with LocalizationMixin {
+class _AddWorkoutPageState extends State<AddWorkoutPage>
+    with LocalizationMixin {
   final _formKey = GlobalKey<FormState>();
   final _exerciseRepository = ExerciseRepository();
   ExerciseModel? _selectedExercise;
@@ -145,7 +146,8 @@ class _AddWorkoutPageState extends State<AddWorkoutPage> with LocalizationMixin 
                   controller: _weightController,
                   labelText: l10n.weight,
                   hintText: '${l10n.weight} (${l10n.kg})',
-                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  keyboardType:
+                      const TextInputType.numberWithOptions(decimal: true),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return l10n.requiredField;
@@ -180,7 +182,8 @@ class _AddWorkoutPageState extends State<AddWorkoutPage> with LocalizationMixin 
                   items: SetType.values.map((type) {
                     return DropdownMenuItem(
                       value: type,
-                      child: Text(type.toString().split('.').last.toUpperCase()),
+                      child:
+                          Text(type.toString().split('.').last.toUpperCase()),
                     );
                   }).toList(),
                   onChanged: (SetType? value) {

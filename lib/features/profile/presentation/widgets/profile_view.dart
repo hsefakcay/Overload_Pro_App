@@ -236,7 +236,8 @@ class WeightHistoryPage extends StatelessWidget {
                 child: WeightHistoryCard(
                   records: state.weightRecords,
                   profile: state.profile,
-                  onDeleteRecord: (id) => context.read<ProfileBloc>().add(DeleteWeightRecord(id)),
+                  onDeleteRecord: (id) =>
+                      context.read<ProfileBloc>().add(DeleteWeightRecord(id)),
                 ),
               ),
             );

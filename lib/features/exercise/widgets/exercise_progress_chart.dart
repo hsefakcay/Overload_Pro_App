@@ -18,7 +18,8 @@ class ExerciseProgressChart extends StatefulWidget {
   State<ExerciseProgressChart> createState() => _ExerciseProgressChartState();
 }
 
-class _ExerciseProgressChartState extends State<ExerciseProgressChart> with LocalizationMixin {
+class _ExerciseProgressChartState extends State<ExerciseProgressChart>
+    with LocalizationMixin {
   @override
   Widget build(BuildContext context) {
     if (widget.progressData.isEmpty) {
@@ -32,10 +33,13 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart> with Loca
 
     // Sort data by date
     final sortedData = List<SetModel>.from(widget.progressData)
-      ..sort((a, b) => a.completedAt?.compareTo(b.completedAt ?? DateTime.now()) ?? 0);
+      ..sort((a, b) =>
+          a.completedAt?.compareTo(b.completedAt ?? DateTime.now()) ?? 0);
 
-    final maxY = sortedData.map((e) => e.weight).reduce((a, b) => a > b ? a : b);
-    final minY = sortedData.map((e) => e.weight).reduce((a, b) => a < b ? a : b);
+    final maxY =
+        sortedData.map((e) => e.weight).reduce((a, b) => a > b ? a : b);
+    final minY =
+        sortedData.map((e) => e.weight).reduce((a, b) => a < b ? a : b);
     final yMargin = (maxY - minY) * 0.2;
 
     // Adjust X-axis range for single data point
@@ -98,7 +102,8 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart> with Loca
                       reservedSize: context.highValue,
                       interval: 1,
                       getTitlesWidget: (value, meta) {
-                        if (value.toInt() >= 0 && value.toInt() < sortedData.length) {
+                        if (value.toInt() >= 0 &&
+                            value.toInt() < sortedData.length) {
                           final date = sortedData[value.toInt()].completedAt;
                           if (date != null) {
                             return Padding(
@@ -166,7 +171,8 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart> with Loca
                           radius: context.lowValue / 1.3,
                           color: Theme.of(context).colorScheme.primary,
                           strokeWidth: 2,
-                          strokeColor: Theme.of(context).scaffoldBackgroundColor,
+                          strokeColor:
+                              Theme.of(context).scaffoldBackgroundColor,
                         );
                       },
                       checkToShowDot: (spot, barData) => true,
@@ -177,7 +183,10 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart> with Loca
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
                         colors: [
-                          Theme.of(context).colorScheme.primary.withOpacity(0.3),
+                          Theme.of(context)
+                              .colorScheme
+                              .primary
+                              .withOpacity(0.3),
                           Theme.of(context).colorScheme.primary.withOpacity(0),
                         ],
                       ),
@@ -205,7 +214,8 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart> with Loca
                       }).toList();
                     },
                   ),
-                  getTouchedSpotIndicator: (LineChartBarData barData, List<int> spotIndexes) {
+                  getTouchedSpotIndicator:
+                      (LineChartBarData barData, List<int> spotIndexes) {
                     return spotIndexes.map((spotIndex) {
                       return TouchedSpotIndicatorData(
                         FlLine(
@@ -244,7 +254,11 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart> with Loca
                     Text(
                       l10n.highest,
                       style: context.bodySmall.copyWith(
-                        color: Theme.of(context).textTheme.bodySmall?.color?.withOpacity(0.7),
+                        color: Theme.of(context)
+                            .textTheme
+                            .bodySmall
+                            ?.color
+                            ?.withOpacity(0.7),
                       ),
                     ),
                     Text(
@@ -266,7 +280,11 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart> with Loca
                     Text(
                       l10n.lowest,
                       style: context.bodySmall.copyWith(
-                        color: Theme.of(context).textTheme.bodySmall?.color?.withOpacity(0.7),
+                        color: Theme.of(context)
+                            .textTheme
+                            .bodySmall
+                            ?.color
+                            ?.withOpacity(0.7),
                       ),
                     ),
                     Text(

@@ -20,7 +20,8 @@ class MuscleGroupColors {
   };
 
   static Color getColorForMuscleGroup(String? muscleGroup) {
-    return colors[muscleGroup] ?? const Color(0xFF9E9E9E); // Varsayılan gri renk
+    return colors[muscleGroup] ??
+        const Color(0xFF9E9E9E); // Varsayılan gri renk
   }
 
   static Color getLightColorForMuscleGroup(String? muscleGroup) {

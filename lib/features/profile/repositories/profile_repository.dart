@@ -15,7 +15,8 @@ class ProfileRepository {
   Future<UserProfileModel?> getProfile() async {
     final profileJson = _prefs.getString(_profileKey);
     if (profileJson != null) {
-      return UserProfileModel.fromJson(json.decode(profileJson) as Map<String, dynamic>);
+      return UserProfileModel.fromJson(
+          json.decode(profileJson) as Map<String, dynamic>);
     }
     return null;
   }
@@ -43,7 +44,8 @@ class ProfileRepository {
 
   /// Saves the list of weight records to local storage.
   Future<void> saveWeightRecords(List<WeightRecordModel> records) async {
-    final recordsJson = records.map((record) => json.encode(record.toJson())).toList();
+    final recordsJson =
+        records.map((record) => json.encode(record.toJson())).toList();
     await _prefs.setStringList(_weightRecordsKey, recordsJson);
   }
 

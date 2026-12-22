@@ -42,7 +42,8 @@ class MyApp extends StatelessWidget {
           ),
         ),
         BlocProvider<ThemeBloc>(
-          create: (context) => ThemeBloc(locator<SharedPreferences>())..add(LoadTheme()),
+          create: (context) =>
+              ThemeBloc(locator<SharedPreferences>())..add(LoadTheme()),
         ),
       ],
       child: BlocBuilder<ThemeBloc, ThemeState>(
@@ -52,7 +53,9 @@ class MyApp extends StatelessWidget {
             debugShowCheckedModeBanner: false,
             theme: AppTheme.getLightTheme(context),
             darkTheme: AppTheme.getDarkTheme(context),
-            themeMode: state is ThemeLoaded && state.isDarkMode ? ThemeMode.dark : ThemeMode.light,
+            themeMode: state is ThemeLoaded && state.isDarkMode
+                ? ThemeMode.dark
+                : ThemeMode.light,
             initialRoute: AppRoutes.splash,
             routes: AppRoutes.routes,
             localizationsDelegates: const [

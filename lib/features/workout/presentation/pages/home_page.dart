@@ -53,7 +53,10 @@ class _HomePageState extends State<HomePage> with LocalizationMixin {
   }
 
   Widget _buildCategoryDropdown() {
-    final categories = [l10n.muscleGroupAll, ..._exerciseRepository.getAllMuscleGroups(context)];
+    final categories = [
+      l10n.muscleGroupAll,
+      ..._exerciseRepository.getAllMuscleGroups(context)
+    ];
 
     return CustomDropdown<String>(
       value: _selectedCategory,
@@ -176,14 +179,16 @@ class _HomePageState extends State<HomePage> with LocalizationMixin {
     );
   }
 
-  Map<String, List<SetModel>> _groupWorkoutsByExercise(List<SetModel> workouts) {
+  Map<String, List<SetModel>> _groupWorkoutsByExercise(
+      List<SetModel> workouts) {
     final exerciseGroups = <String, List<SetModel>>{};
     final exerciseRepository = ExerciseRepository();
 
     for (final workout in workouts) {
-      if (_selectedCategory != null && _selectedCategory != l10n.muscleGroupAll) {
-        final selectedCategoryIdentifier =
-            exerciseRepository.getMuscleGroupIdentifier(context, _selectedCategory!);
+      if (_selectedCategory != null &&
+          _selectedCategory != l10n.muscleGroupAll) {
+        final selectedCategoryIdentifier = exerciseRepository
+            .getMuscleGroupIdentifier(context, _selectedCategory!);
         if (workout.exercise.muscleGroup != selectedCategoryIdentifier) {
           continue;
         }
@@ -203,13 +208,21 @@ class _HomePageState extends State<HomePage> with LocalizationMixin {
       ..sort((a, b) {
         final lastWorkoutA = exerciseGroups[a]!.reduce(
           (curr, next) =>
-              curr.completedAt?.isAfter(next.completedAt ?? DateTime.now()) ?? false ? curr : next,
+              curr.completedAt?.isAfter(next.completedAt ?? DateTime.now()) ??
+                      false
+                  ? curr
+                  : next,
         );
         final lastWorkoutB = exerciseGroups[b]!.reduce(
           (curr, next) =>
-              curr.completedAt?.isAfter(next.completedAt ?? DateTime.now()) ?? false ? curr : next,
+              curr.completedAt?.isAfter(next.completedAt ?? DateTime.now()) ??
+                      false
+                  ? curr
+                  : next,
         );
-        return lastWorkoutB.completedAt?.compareTo(lastWorkoutA.completedAt ?? DateTime.now()) ?? 0;
+        return lastWorkoutB.completedAt
+                ?.compareTo(lastWorkoutA.completedAt ?? DateTime.now()) ??
+            0;
       });
   }
 

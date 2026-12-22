@@ -40,11 +40,13 @@ class WorkoutExerciseModel extends Equatable {
 
   factory WorkoutExerciseModel.fromJson(Map<String, dynamic>? json) {
     if (json == null) {
-      throw ArgumentError('A null value cannot be used to construct WorkoutExerciseModel');
+      throw ArgumentError(
+          'A null value cannot be used to construct WorkoutExerciseModel');
     }
     return WorkoutExerciseModel(
       id: json['id']?.toString() ?? '',
-      exercise: ExerciseModel.fromJson(json['exercise'] as Map<String, dynamic>?),
+      exercise:
+          ExerciseModel.fromJson(json['exercise'] as Map<String, dynamic>?),
       sets: (json['sets'] as List?)
               ?.map((e) => SetModel.fromJson(e as Map<String, dynamic>?))
               .toList() ??

@@ -36,8 +36,9 @@ class CustomDropdown<T> extends StatelessWidget {
           labelText: labelText,
           hintText: hintText,
           filled: true,
-          fillColor:
-              theme.brightness == Brightness.light ? Colors.grey[100] : const Color(0xFF2C2C2C),
+          fillColor: theme.brightness == Brightness.light
+              ? Colors.grey[100]
+              : const Color(0xFF2C2C2C),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(context.lowValue),
             borderSide: BorderSide.none,
@@ -66,13 +67,18 @@ class CustomDropdown<T> extends StatelessWidget {
         menuMaxHeight: menuMaxHeight,
         icon: Icon(
           Icons.arrow_drop_down,
-          color: theme.brightness == Brightness.light ? Colors.black54 : Colors.white70,
+          color: theme.brightness == Brightness.light
+              ? Colors.black54
+              : Colors.white70,
           size: 28,
         ),
-        dropdownColor:
-            theme.brightness == Brightness.light ? Colors.white : const Color(0xFF2C2C2C),
+        dropdownColor: theme.brightness == Brightness.light
+            ? Colors.white
+            : const Color(0xFF2C2C2C),
         style: theme.textTheme.bodyLarge?.copyWith(
-          color: theme.brightness == Brightness.light ? Colors.black87 : Colors.white,
+          color: theme.brightness == Brightness.light
+              ? Colors.black87
+              : Colors.white,
         ),
         items: items
             .map((item) => DropdownMenuItem<T>(

@@ -75,7 +75,8 @@ class DatabaseHelper {
       'weight': workout.weight,
       'sets': workout.reps,
       'reps': workout.reps,
-      'date': workout.completedAt?.toIso8601String() ?? DateTime.now().toIso8601String(),
+      'date': workout.completedAt?.toIso8601String() ??
+          DateTime.now().toIso8601String(),
       'notes': workout.notes,
       'setType': workout.setType.index,
     };
@@ -144,7 +145,8 @@ class DatabaseHelper {
       'weight': workout.weight,
       'sets': workout.reps,
       'reps': workout.reps,
-      'date': workout.completedAt?.toIso8601String() ?? DateTime.now().toIso8601String(),
+      'date': workout.completedAt?.toIso8601String() ??
+          DateTime.now().toIso8601String(),
       'notes': workout.notes,
       'setType': workout.setType.index,
     };

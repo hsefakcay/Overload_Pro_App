@@ -20,12 +20,15 @@ class WeightSummaryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final latestWeight = weightRecords.isNotEmpty ? weightRecords.first.weight : 0.0;
+    final latestWeight =
+        weightRecords.isNotEmpty ? weightRecords.first.weight : 0.0;
     final bmi = profile.height > 0
         ? (latestWeight / ((profile.height / 100) * (profile.height / 100)))
         : 0.0;
     final bmiStatus = BMIStatus.fromBMI(bmi);
-    final weightChange = weightRecords.length >= 2 ? latestWeight - weightRecords[1].weight : 0.0;
+    final weightChange = weightRecords.length >= 2
+        ? latestWeight - weightRecords[1].weight
+        : 0.0;
 
     return Card(
       elevation: 4,
@@ -73,7 +76,8 @@ class WeightSummaryCard extends StatelessWidget {
             GestureDetector(
               onTap: () => onBMITap(bmi),
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 decoration: BoxDecoration(
                   color: bmiStatus.getColor().withOpacity(0.1),
                   borderRadius: BorderRadius.circular(12),
@@ -146,7 +150,8 @@ class WeightSummaryCard extends StatelessWidget {
     );
   }
 
-  Widget _buildWeightChange(BuildContext context, double change, AppLocalizations l10n) {
+  Widget _buildWeightChange(
+      BuildContext context, double change, AppLocalizations l10n) {
     final isPositive = change > 0;
     final color = isPositive ? Colors.red : Colors.green;
     final icon = isPositive ? Icons.arrow_upward : Icons.arrow_downward;

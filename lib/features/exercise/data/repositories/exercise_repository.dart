@@ -236,7 +236,8 @@ class ExerciseRepository {
 
   List<String?> getAllMuscleGroups(BuildContext context) {
     final localizations = AppLocalizations.of(context)!;
-    final muscleGroups = _exercises.map((e) => e.muscleGroup).toSet().toList()..sort();
+    final muscleGroups = _exercises.map((e) => e.muscleGroup).toSet().toList()
+      ..sort();
 
     return muscleGroups.map((group) {
       switch (group) {
@@ -282,19 +283,27 @@ class ExerciseRepository {
     }
   }
 
-  String? getMuscleGroupIdentifier(BuildContext context, String translatedName) {
+  String? getMuscleGroupIdentifier(
+      BuildContext context, String translatedName) {
     final localizations = AppLocalizations.of(context)!;
-    if (translatedName == localizations.muscleGroupChest) return 'muscleGroupChest';
-    if (translatedName == localizations.muscleGroupBack) return 'muscleGroupBack';
-    if (translatedName == localizations.muscleGroupLegs) return 'muscleGroupLegs';
-    if (translatedName == localizations.muscleGroupShoulders) return 'muscleGroupShoulders';
-    if (translatedName == localizations.muscleGroupArms) return 'muscleGroupArms';
+    if (translatedName == localizations.muscleGroupChest)
+      return 'muscleGroupChest';
+    if (translatedName == localizations.muscleGroupBack)
+      return 'muscleGroupBack';
+    if (translatedName == localizations.muscleGroupLegs)
+      return 'muscleGroupLegs';
+    if (translatedName == localizations.muscleGroupShoulders)
+      return 'muscleGroupShoulders';
+    if (translatedName == localizations.muscleGroupArms)
+      return 'muscleGroupArms';
     if (translatedName == localizations.muscleGroupAbs) return 'muscleGroupAbs';
-    if (translatedName == localizations.muscleGroupGlutes) return 'muscleGroupGlutes';
+    if (translatedName == localizations.muscleGroupGlutes)
+      return 'muscleGroupGlutes';
     return null;
   }
 
-  List<ExerciseModel> getExercisesByMuscleGroup(String muscleGroup, [BuildContext? context]) {
+  List<ExerciseModel> getExercisesByMuscleGroup(String muscleGroup,
+      [BuildContext? context]) {
     // If context is provided, try to get the identifier from the translated name
     String? identifier;
     if (context != null) {
@@ -304,7 +313,8 @@ class ExerciseRepository {
     // If identifier is not found, use the original muscleGroup value
     // This handles both translated names and direct identifier usage
     return _exercises
-        .where((exercise) => exercise.muscleGroup == (identifier ?? muscleGroup))
+        .where(
+            (exercise) => exercise.muscleGroup == (identifier ?? muscleGroup))
         .toList();
   }
 

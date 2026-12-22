@@ -41,7 +41,9 @@ class WeightRecordModel extends Equatable {
     return WeightRecordModel(
       id: json['id']?.toString() ?? '',
       weight: (json['weight'] as num?)?.toDouble() ?? 0.0,
-      date: json['date'] != null ? DateTime.parse(json['date'].toString()) : DateTime.now(),
+      date: json['date'] != null
+          ? DateTime.parse(json['date'].toString())
+          : DateTime.now(),
       note: json['note']?.toString(),
     );
   }

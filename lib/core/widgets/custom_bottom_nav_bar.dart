@@ -101,7 +101,8 @@ class _CustomBottomNavBarState extends State<CustomBottomNavBar>
 
   Widget _buildNavItem(int index, IconData icon, String label) {
     final isSelected = widget.currentIndex == index;
-    final color = isSelected ? Theme.of(context).colorScheme.primary : Colors.grey;
+    final color =
+        isSelected ? Theme.of(context).colorScheme.primary : Colors.grey;
 
     return GestureDetector(
       onTap: () => widget.onTap(index),

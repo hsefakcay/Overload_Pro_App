@@ -24,7 +24,8 @@ class ExerciseModel {
 
   factory ExerciseModel.fromJson(Map<String, dynamic>? json) {
     if (json == null) {
-      throw ArgumentError('A null value cannot be used to construct ExerciseModel');
+      throw ArgumentError(
+          'A null value cannot be used to construct ExerciseModel');
     }
     return ExerciseModel(
       id: json['id']?.toString() ?? '',

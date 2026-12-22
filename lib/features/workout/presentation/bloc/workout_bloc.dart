@@ -13,7 +13,8 @@ class WorkoutBloc extends Bloc<WorkoutEvent, WorkoutState> {
     on<DeleteWorkout>(_onDeleteWorkout);
   }
 
-  Future<void> _onLoadWorkouts(LoadWorkouts event, Emitter<WorkoutState> emit) async {
+  Future<void> _onLoadWorkouts(
+      LoadWorkouts event, Emitter<WorkoutState> emit) async {
     try {
       emit(WorkoutLoading());
       final workouts = await _repository.getWorkouts();
@@ -23,7 +24,8 @@ class WorkoutBloc extends Bloc<WorkoutEvent, WorkoutState> {
     }
   }
 
-  Future<void> _onAddWorkout(AddWorkout event, Emitter<WorkoutState> emit) async {
+  Future<void> _onAddWorkout(
+      AddWorkout event, Emitter<WorkoutState> emit) async {
     try {
       if (state is WorkoutLoaded) {
         final currentWorkouts = (state as WorkoutLoaded).workoutSets;
@@ -35,13 +37,15 @@ class WorkoutBloc extends Bloc<WorkoutEvent, WorkoutState> {
     }
   }
 
-  Future<void> _onUpdateWorkout(UpdateWorkout event, Emitter<WorkoutState> emit) async {
+  Future<void> _onUpdateWorkout(
+      UpdateWorkout event, Emitter<WorkoutState> emit) async {
     try {
       if (state is WorkoutLoaded) {
         final currentWorkouts = (state as WorkoutLoaded).workoutSets;
         await _repository.updateWorkout(event.workoutSet);
         final updatedWorkouts = currentWorkouts
-            .map((workout) => workout.id == event.workoutSet.id ? event.workoutSet : workout)
+            .map((workout) =>
+                workout.id == event.workoutSet.id ? event.workoutSet : workout)
             .toList();
         emit(WorkoutLoaded(updatedWorkouts));
       }
@@ -50,12 +54,14 @@ class WorkoutBloc extends Bloc<WorkoutEvent, WorkoutState> {
     }
   }
 
-  Future<void> _onDeleteWorkout(DeleteWorkout event, Emitter<WorkoutState> emit) async {
+  Future<void> _onDeleteWorkout(
+      DeleteWorkout event, Emitter<WorkoutState> emit) async {
     try {
       if (state is WorkoutLoaded) {
         final currentWorkouts = (state as WorkoutLoaded).workoutSets;
         await _repository.deleteWorkout(event.id);
-        final updatedWorkouts = currentWorkouts.where((workout) => workout.id != event.id).toList();
+        final updatedWorkouts =
+            currentWorkouts.where((workout) => workout.id != event.id).toList();
         emit(WorkoutLoaded(updatedWorkouts));
       }
     } catch (e) {
