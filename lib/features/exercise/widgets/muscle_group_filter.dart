@@ -21,7 +21,7 @@ class MuscleGroupFilter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     return SizedBox(
       height: 40,
       child: ListView.separated(

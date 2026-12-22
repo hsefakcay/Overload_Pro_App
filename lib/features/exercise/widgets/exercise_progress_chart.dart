@@ -1,7 +1,6 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:overload_pro_app/core/enums/set_type.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
 import 'package:overload_pro_app/product/models/set_model.dart';
@@ -114,7 +113,8 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
                             return Padding(
                               padding: EdgeInsets.only(top: context.lowValue),
                               child: Text(
-                                DateFormat('dd/MM').format(date),
+                                DateFormat.Md(context.l10n.localeName)
+                                    .format(date),
                                 style: context.bodySmall,
                               ),
                             );
@@ -214,7 +214,7 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
                         return LineTooltipItem(
                           '${setData.weight.toStringAsFixed(1)} ${l10n.kg}\n'
                           '${setData.reps} ${l10n.repFormat}\n'
-                          '${setData.setType.displayName}',
+                          '${setData.setType.label(context.l10n)}',
                           context.bodySmall.copyWith(
                             color: Theme.of(context).colorScheme.onTertiary,
                             fontWeight: FontWeight.bold,

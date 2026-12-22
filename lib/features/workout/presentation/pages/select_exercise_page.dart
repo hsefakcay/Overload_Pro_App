@@ -107,7 +107,7 @@ class _SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final label = group?.label(AppLocalizations.of(context)!) ?? '—';
+    final label = group?.label(AppLocalizations.of(context)) ?? '—';
     return Padding(
       padding: const EdgeInsets.fromLTRB(4, 16, 4, 10),
       child: Row(

@@ -1,4 +1,5 @@
 {
+    "@@locale": "en",
     "muscleGroupAll": "All",
     "muscleGroupChest": "Chest",
     "muscleGroupBack": "Back",
@@ -339,5 +340,39 @@
     "minWeight": "Lowest Weight",
     "biggestLoss": "Biggest Weight Loss",
     "biggestGain": "Biggest Weight Gain",
-    "seeWeightHistory": "View weight history"
-} 
+    "seeWeightHistory": "View weight history",
+    "editProfile": "Edit Profile",
+    "name": "Name",
+    "weightKgLabel": "Weight (kg)",
+    "targetWeightKgLabel": "Target Weight (kg)",
+    "heightCmLabel": "Height (cm)",
+    "deleteWorkoutTitle": "Delete Workout",
+    "deleteWorkoutMessage": "Are you sure you want to delete this workout?",
+    "close": "Close",
+    "bmiInfoTitle": "About BMI",
+    "bmiValue": "Body Mass Index (BMI): {value}",
+    "@bmiValue": {
+        "placeholders": {
+            "value": {
+                "type": "String",
+                "example": "22.4"
+            }
+        }
+    },
+    "bmiRangeUnderweight": "Below 18.5",
+    "bmiRangeNormal": "18.5 – 24.9",
+    "bmiRangeOverweight": "25 – 29.9",
+    "bmiRangeObese": "30 and above",
+    "setTypeWarmUp": "Warm-up",
+    "setTypeRir": "RIR 1–2",
+    "setTypeFailure": "To failure",
+    "setTypeDropSet": "Drop set",
+    "setCount": "{count, plural, =1{1 set} other{{count} sets}}",
+    "@setCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    }
+}

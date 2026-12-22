@@ -1,7 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:overload_pro_app/core/constants/app_icons.dart';
-import 'package:overload_pro_app/core/enums/set_type.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
 import 'package:overload_pro_app/features/exercise/widgets/exercise_progress_chart.dart';
@@ -152,8 +151,8 @@ class _ExerciseProgressViewState extends State<ExerciseProgressView>
                                           _buildDetailRow(
                                             context,
                                             l10n.setType,
-                                            exerciseWorkouts
-                                                .last.setType.displayName,
+                                            exerciseWorkouts.last.setType
+                                                .label(context.l10n),
                                             AppIcons.category,
                                           ),
                                         ],

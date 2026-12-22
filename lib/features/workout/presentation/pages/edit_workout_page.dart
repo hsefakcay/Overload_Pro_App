@@ -141,7 +141,7 @@ class _EditWorkoutPageState extends State<EditWorkoutPage>
                 items: SetType.values.map((type) {
                   return DropdownMenuItem(
                     value: type,
-                    child: Text(type.displayName),
+                    child: Text(type.label(context.l10n)),
                   );
                 }).toList(),
                 onChanged: (value) {

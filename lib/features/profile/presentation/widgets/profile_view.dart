@@ -113,7 +113,7 @@ class _ProfileActions extends StatelessWidget {
   final UserProfileModel profile;
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     return Column(
       children: [
         _ProfileActionCard(
@@ -204,7 +204,7 @@ class _ThemeToggleCard extends StatelessWidget {
   const _ThemeToggleCard();
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     return BlocBuilder<ThemeBloc, ThemeState>(
       builder: (context, themeState) {
         final isDarkMode = themeState is ThemeLoaded && themeState.isDarkMode;
@@ -228,7 +228,7 @@ class WeightHistoryPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(AppLocalizations.of(context)!.weightHistory)),
+      appBar: AppBar(title: Text(AppLocalizations.of(context).weightHistory)),
       body: BlocBuilder<ProfileBloc, ProfileState>(
         builder: (context, state) {
           if (state is ProfileLoaded) {

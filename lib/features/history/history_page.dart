@@ -2,7 +2,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:overload_pro_app/core/constants/app_icons.dart';
-import 'package:overload_pro_app/core/enums/set_type.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_bloc.dart';
@@ -136,7 +135,7 @@ class _HistoryPageState extends State<HistoryPage> with LocalizationMixin {
                           ),
                           const SizedBox(width: 4),
                           Text(
-                            DateFormat('dd/MM/yyyy')
+                            DateFormat.yMMMd(context.l10n.localeName)
                                 .format(workout.completedAt ?? DateTime.now()),
                             style: context.bodySmall.copyWith(
                               color: Theme.of(context)
@@ -160,7 +159,7 @@ class _HistoryPageState extends State<HistoryPage> with LocalizationMixin {
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Text(
-                              workout.setType.displayName,
+                              workout.setType.label(context.l10n),
                               style: context.bodySmall.copyWith(
                                 color: Theme.of(context).colorScheme.primary,
                                 fontSize: 12,
@@ -180,14 +179,12 @@ class _HistoryPageState extends State<HistoryPage> with LocalizationMixin {
                           showDialog<AlertDialog>(
                             context: context,
                             builder: (context) => AlertDialog(
-                              title: const Text('Delete Workout'),
-                              content: const Text(
-                                'Are you sure you want to delete this workout?',
-                              ),
+                              title: Text(context.l10n.deleteWorkoutTitle),
+                              content: Text(context.l10n.deleteWorkoutMessage),
                               actions: [
                                 TextButton(
                                   onPressed: () => Navigator.pop(context),
-                                  child: const Text('Cancel'),
+                                  child: Text(context.l10n.cancel),
                                 ),
                                 TextButton(
                                   onPressed: () {
@@ -197,7 +194,7 @@ class _HistoryPageState extends State<HistoryPage> with LocalizationMixin {
                                     Navigator.pop(context);
                                   },
                                   child: Text(
-                                    'Delete',
+                                    context.l10n.delete,
                                     style: TextStyle(
                                       color:
                                           Theme.of(context).colorScheme.error,

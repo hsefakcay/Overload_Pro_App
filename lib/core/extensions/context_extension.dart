@@ -1,6 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:overload_pro_app/core/generated/l10n/app_localizations.dart';
 
 extension ContextExtension on BuildContext {
+  /// Strings for the current locale.
+  AppLocalizations get l10n => AppLocalizations.of(this);
+
   MediaQueryData get mediaQuery => MediaQuery.of(this);
 
   double get height => mediaQuery.size.height;

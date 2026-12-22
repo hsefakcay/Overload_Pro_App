@@ -277,4 +277,72 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get seeWeightHistory => 'View weight history';
+
+  @override
+  String get editProfile => 'Edit Profile';
+
+  @override
+  String get name => 'Name';
+
+  @override
+  String get weightKgLabel => 'Weight (kg)';
+
+  @override
+  String get targetWeightKgLabel => 'Target Weight (kg)';
+
+  @override
+  String get heightCmLabel => 'Height (cm)';
+
+  @override
+  String get deleteWorkoutTitle => 'Delete Workout';
+
+  @override
+  String get deleteWorkoutMessage =>
+      'Are you sure you want to delete this workout?';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get bmiInfoTitle => 'About BMI';
+
+  @override
+  String bmiValue(String value) {
+    return 'Body Mass Index (BMI): $value';
+  }
+
+  @override
+  String get bmiRangeUnderweight => 'Below 18.5';
+
+  @override
+  String get bmiRangeNormal => '18.5 – 24.9';
+
+  @override
+  String get bmiRangeOverweight => '25 – 29.9';
+
+  @override
+  String get bmiRangeObese => '30 and above';
+
+  @override
+  String get setTypeWarmUp => 'Warm-up';
+
+  @override
+  String get setTypeRir => 'RIR 1–2';
+
+  @override
+  String get setTypeFailure => 'To failure';
+
+  @override
+  String get setTypeDropSet => 'Drop set';
+
+  @override
+  String setCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sets',
+      one: '1 set',
+    );
+    return '$_temp0';
+  }
 }

@@ -70,10 +70,3 @@ flutter:
           weight: 700
         - asset: assets/fonts/PlusJakartaSans/PlusJakartaSans-ExtraBold.ttf
           weight: 800
-
-flutter_intl:
-  enabled: true
-  class_name: AppLocalizations
-  main_locale: en
-  arb_dir: lib/core/l10n
-  output_dir: lib/core/generated

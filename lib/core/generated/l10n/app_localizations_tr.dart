@@ -276,4 +276,66 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get seeWeightHistory => 'Kilo geçmişini görüntüle';
+
+  @override
+  String get editProfile => 'Profili Düzenle';
+
+  @override
+  String get name => 'Ad';
+
+  @override
+  String get weightKgLabel => 'Kilo (kg)';
+
+  @override
+  String get targetWeightKgLabel => 'Hedef Kilo (kg)';
+
+  @override
+  String get heightCmLabel => 'Boy (cm)';
+
+  @override
+  String get deleteWorkoutTitle => 'Antrenmanı Sil';
+
+  @override
+  String get deleteWorkoutMessage =>
+      'Bu antrenmanı silmek istediğine emin misin?';
+
+  @override
+  String get close => 'Kapat';
+
+  @override
+  String get bmiInfoTitle => 'BMI Bilgisi';
+
+  @override
+  String bmiValue(String value) {
+    return 'Vücut Kitle İndeksi (BMI): $value';
+  }
+
+  @override
+  String get bmiRangeUnderweight => '18,5\'in altı';
+
+  @override
+  String get bmiRangeNormal => '18,5 – 24,9';
+
+  @override
+  String get bmiRangeOverweight => '25 – 29,9';
+
+  @override
+  String get bmiRangeObese => '30 ve üzeri';
+
+  @override
+  String get setTypeWarmUp => 'Isınma';
+
+  @override
+  String get setTypeRir => 'RIR 1–2';
+
+  @override
+  String get setTypeFailure => 'Tükeniş';
+
+  @override
+  String get setTypeDropSet => 'Drop set';
+
+  @override
+  String setCount(int count) {
+    return '$count set';
+  }
 }

@@ -1,4 +1,5 @@
 import 'package:fl_chart/fl_chart.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:overload_pro_app/core/constants/app_icons.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
@@ -20,7 +21,7 @@ class WeightHistoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     if (records.isEmpty) {
@@ -360,7 +361,7 @@ class WeightHistoryCard extends StatelessWidget {
   }
 
   LineChartData _createLineChartData(BuildContext context, bool isDark) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final spots = <FlSpot>[];
     final targetSpots = <FlSpot>[];
     final targetWeight = profile.targetWeight;
@@ -400,7 +401,7 @@ class WeightHistoryCard extends StatelessWidget {
               return Padding(
                 padding: const EdgeInsets.only(top: 8),
                 child: Text(
-                  '${date.day}/${date.month}',
+                  DateFormat.Md(context.l10n.localeName).format(date),
                   style: context.bodySmall
                       .copyWith(color: isDark ? Colors.white70 : null),
                 ),
@@ -500,38 +501,6 @@ class WeightHistoryCard extends StatelessWidget {
     );
   }
 
-  String _formatDate(DateTime date, BuildContext context) {
-    // Türkçe ve İngilizce için ay isimleri
-    final locale = Localizations.localeOf(context).languageCode;
-    final monthsTr = [
-      'Oca',
-      'Şub',
-      'Mar',
-      'Nis',
-      'May',
-      'Haz',
-      'Tem',
-      'Ağu',
-      'Eyl',
-      'Eki',
-      'Kas',
-      'Ara',
-    ];
-    final monthsEn = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ];
-    final months = locale == 'tr' ? monthsTr : monthsEn;
-    return '${date.day} ${months[date.month - 1]} ${date.year}';
-  }
+  String _formatDate(DateTime date, BuildContext context) =>
+      DateFormat.yMMMd(context.l10n.localeName).format(date);
 }

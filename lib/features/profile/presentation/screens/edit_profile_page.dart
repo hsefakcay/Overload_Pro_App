@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:overload_pro_app/core/constants/app_icons.dart';
+import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/features/profile/bloc/profile_bloc.dart';
 import 'package:overload_pro_app/features/profile/bloc/profile_event.dart';
 
@@ -83,8 +84,11 @@ class _EditProfilePageState extends State<EditProfilePage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    String? requiredValidator(String? value) =>
+        value == null || value.isEmpty ? l10n.requiredField : null;
     return Scaffold(
-      appBar: AppBar(title: const Text('Edit Profile')),
+      appBar: AppBar(title: Text(l10n.editProfile)),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Form(
@@ -111,40 +115,35 @@ class _EditProfilePageState extends State<EditProfilePage> {
               const SizedBox(height: 16),
               TextFormField(
                 controller: _nameController,
-                decoration: const InputDecoration(labelText: 'Name'),
-                validator: (value) =>
-                    value == null || value.isEmpty ? 'Enter name' : null,
+                decoration: InputDecoration(labelText: l10n.name),
+                validator: requiredValidator,
               ),
               const SizedBox(height: 8),
               TextFormField(
                 controller: _weightController,
-                decoration: const InputDecoration(labelText: 'Weight (kg)'),
+                decoration: InputDecoration(labelText: l10n.weightKgLabel),
                 keyboardType: TextInputType.number,
-                validator: (value) =>
-                    value == null || value.isEmpty ? 'Enter weight' : null,
+                validator: requiredValidator,
               ),
               const SizedBox(height: 8),
               TextFormField(
                 controller: _targetWeightController,
                 decoration:
-                    const InputDecoration(labelText: 'Target Weight (kg)'),
+                    InputDecoration(labelText: l10n.targetWeightKgLabel),
                 keyboardType: TextInputType.number,
-                validator: (value) => value == null || value.isEmpty
-                    ? 'Enter target weight'
-                    : null,
+                validator: requiredValidator,
               ),
               const SizedBox(height: 8),
               TextFormField(
                 controller: _heightController,
-                decoration: const InputDecoration(labelText: 'Height (cm)'),
+                decoration: InputDecoration(labelText: l10n.heightCmLabel),
                 keyboardType: TextInputType.number,
-                validator: (value) =>
-                    value == null || value.isEmpty ? 'Enter height' : null,
+                validator: requiredValidator,
               ),
               const SizedBox(height: 16),
               ElevatedButton(
                 onPressed: _saveProfile,
-                child: const Text('Save'),
+                child: Text(l10n.save),
               ),
             ],
           ),

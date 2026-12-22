@@ -105,7 +105,7 @@ class _ExerciseCardState extends State<ExerciseCard> with LocalizationMixin {
                 ),
                 const SizedBox(width: 4),
                 Text(
-                  DateFormat('dd/MM/yyyy')
+                  DateFormat.yMMMd(context.l10n.localeName)
                       .format(lastWorkout.completedAt ?? DateTime.now()),
                   style: context.bodySmall.copyWith(
                     color: Theme.of(context)
@@ -188,7 +188,7 @@ class _ExerciseCardState extends State<ExerciseCard> with LocalizationMixin {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
-                          bestWorkout.setType.displayName,
+                          bestWorkout.setType.label(context.l10n),
                           style: context.bodySmall.copyWith(
                             color: _getSetTypeColor(bestWorkout.setType),
                             fontSize: 10,

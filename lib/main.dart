@@ -1,9 +1,6 @@
 import 'dart:io';
-import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_localizations/flutter_localizations.dart'
-    show GlobalWidgetsLocalizations;
 import 'package:material_ui/material_ui.dart';
 import 'package:overload_pro_app/core/constants/app_constants.dart';
 import 'package:overload_pro_app/core/generated/l10n/app_localizations.dart';
@@ -60,16 +57,8 @@ class MyApp extends StatelessWidget {
                 : ThemeMode.dark,
             initialRoute: AppRoutes.main,
             routes: AppRoutes.routes,
-            localizationsDelegates: const [
-              AppLocalizations.delegate,
-              GlobalMaterialLocalizations.delegate,
-              GlobalWidgetsLocalizations.delegate,
-              GlobalCupertinoLocalizations.delegate,
-            ],
-            supportedLocales: const [
-              Locale('en'), // English
-              Locale('tr'), // Turkish
-            ],
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
           );
         },
       ),

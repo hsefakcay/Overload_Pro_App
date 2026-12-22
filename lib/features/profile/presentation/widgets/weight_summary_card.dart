@@ -20,7 +20,7 @@ class WeightSummaryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final latestWeight =
         weightRecords.isNotEmpty ? weightRecords.first.weight : 0.0;
     final bmi = profile.height > 0

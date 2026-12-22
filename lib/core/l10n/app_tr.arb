@@ -1,4 +1,5 @@
 {
+    "@@locale": "tr",
     "appName": "Overload Pro",
     "save": "Kaydet",
     "cancel": "İptal",
@@ -84,5 +85,24 @@
     "minWeight": "En Düşük Kilo",
     "biggestLoss": "En Büyük Kilo Kaybı",
     "biggestGain": "En Büyük Kilo Artışı",
-    "seeWeightHistory": "Kilo geçmişini görüntüle"
-} 
+    "seeWeightHistory": "Kilo geçmişini görüntüle",
+    "editProfile": "Profili Düzenle",
+    "name": "Ad",
+    "weightKgLabel": "Kilo (kg)",
+    "targetWeightKgLabel": "Hedef Kilo (kg)",
+    "heightCmLabel": "Boy (cm)",
+    "deleteWorkoutTitle": "Antrenmanı Sil",
+    "deleteWorkoutMessage": "Bu antrenmanı silmek istediğine emin misin?",
+    "close": "Kapat",
+    "bmiInfoTitle": "BMI Bilgisi",
+    "bmiValue": "Vücut Kitle İndeksi (BMI): {value}",
+    "bmiRangeUnderweight": "18,5'in altı",
+    "bmiRangeNormal": "18,5 – 24,9",
+    "bmiRangeOverweight": "25 – 29,9",
+    "bmiRangeObese": "30 ve üzeri",
+    "setTypeWarmUp": "Isınma",
+    "setTypeRir": "RIR 1–2",
+    "setTypeFailure": "Tükeniş",
+    "setTypeDropSet": "Drop set",
+    "setCount": "{count} set"
+}

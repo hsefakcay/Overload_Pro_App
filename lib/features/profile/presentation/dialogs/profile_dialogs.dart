@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 
@@ -7,41 +8,61 @@ class ProfileDialogs {
   static Future<void> showBMIInfoDialog(BuildContext context, double bmi) {
     return showDialog<void>(
       context: context,
-      builder: (context) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Text(
-          'BMI Bilgisi',
-          style: context.titleMedium.copyWith(fontWeight: FontWeight.bold),
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Vücut Kitle İndeksi (BMI) : ${bmi.toStringAsFixed(1)}',
-              style: context.titleSmall.copyWith(fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 16),
-            _buildBMIRangeInfo(
-              context,
-              "18.5'ten düşük",
-              'Zayıf',
-              Colors.orange,
-            ),
-            _buildBMIRangeInfo(context, '18.5 - 24.9', 'Normal', Colors.green),
-            _buildBMIRangeInfo(context, '25 - 29.9', 'Kilolu', Colors.orange),
-            _buildBMIRangeInfo(context, '30 ve üzeri', 'Obez', Colors.red),
-          ],
-        ),
-        actions: [
-          Center(
-            child: ElevatedButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Kapat'),
-            ),
+      builder: (context) {
+        final l10n = context.l10n;
+        final bmiText = NumberFormat('0.0', l10n.localeName).format(bmi);
+        return AlertDialog(
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          title: Text(
+            l10n.bmiInfoTitle,
+            style: context.titleMedium.copyWith(fontWeight: FontWeight.bold),
           ),
-        ],
-      ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l10n.bmiValue(bmiText),
+                style: context.titleSmall.copyWith(fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 16),
+              _buildBMIRangeInfo(
+                context,
+                l10n.bmiRangeUnderweight,
+                l10n.bmiUnderweight,
+                Colors.orange,
+              ),
+              _buildBMIRangeInfo(
+                context,
+                l10n.bmiRangeNormal,
+                l10n.bmiNormal,
+                Colors.green,
+              ),
+              _buildBMIRangeInfo(
+                context,
+                l10n.bmiRangeOverweight,
+                l10n.bmiOverweight,
+                Colors.orange,
+              ),
+              _buildBMIRangeInfo(
+                context,
+                l10n.bmiRangeObese,
+                l10n.bmiObese,
+                Colors.red,
+              ),
+            ],
+          ),
+          actions: [
+            Center(
+              child: ElevatedButton(
+                onPressed: () => Navigator.pop(context),
+                child: Text(l10n.close),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 
