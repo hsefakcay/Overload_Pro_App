@@ -10,31 +10,28 @@ class ExerciseRepository {
       id: '1',
       name: 'Bench Press',
       muscleGroup: 'muscleGroupChest',
-      imageUrl: 'assets/images/squat.JPG',
+      imageUrl: 'assets/exercises/bench_press.webp',
     ),
     const ExerciseModel(
       id: '2',
       name: 'Incline Bench Press',
       muscleGroup: 'muscleGroupChest',
-      imageUrl: 'assets/images/squat.JPG',
     ),
     const ExerciseModel(
       id: '3',
       name: 'Decline Bench Press',
       muscleGroup: 'muscleGroupChest',
-      imageUrl: 'assets/images/squat.JPG',
     ),
     const ExerciseModel(
       id: '4',
       name: 'Dumbbell Fly',
       muscleGroup: 'muscleGroupChest',
-      imageUrl: 'assets/images/squat.JPG',
     ),
     const ExerciseModel(
       id: '5',
       name: 'Cable Crossover',
       muscleGroup: 'muscleGroupChest',
-      imageUrl: 'assets/images/squat.JPG',
+      imageUrl: 'assets/exercises/cable_crossover.webp',
     ),
 
     // Back Exercises
@@ -42,31 +39,28 @@ class ExerciseRepository {
       id: '6',
       name: 'Lat Pulldown',
       muscleGroup: 'muscleGroupBack',
-      imageUrl: 'assets/images/squat.JPG',
+      imageUrl: 'assets/exercises/lat_pulldown.webp',
     ),
     const ExerciseModel(
       id: '7',
       name: 'Barbell Row',
       muscleGroup: 'muscleGroupBack',
-      imageUrl: 'assets/images/squat.JPG',
+      imageUrl: 'assets/exercises/barbell_row.webp',
     ),
     const ExerciseModel(
       id: '8',
       name: 'Seated Cable Row',
       muscleGroup: 'muscleGroupBack',
-      imageUrl: 'assets/images/squat.JPG',
     ),
     const ExerciseModel(
       id: '9',
       name: 'Pull-up',
       muscleGroup: 'muscleGroupBack',
-      imageUrl: 'assets/images/squat.JPG',
     ),
     const ExerciseModel(
       id: '10',
       name: 'T-Bar Row',
       muscleGroup: 'muscleGroupBack',
-      imageUrl: 'assets/images/squat.JPG',
     ),
 
     // Leg Exercises
@@ -74,31 +68,26 @@ class ExerciseRepository {
       id: '11',
       name: 'Squat',
       muscleGroup: 'muscleGroupLegs',
-      imageUrl: 'assets/images/squat.JPG',
     ),
     const ExerciseModel(
       id: '12',
       name: 'Leg Press',
       muscleGroup: 'muscleGroupLegs',
-      imageUrl: 'assets/images/squat.JPG',
     ),
     const ExerciseModel(
       id: '13',
       name: 'Romanian Deadlift',
       muscleGroup: 'muscleGroupLegs',
-      imageUrl: 'assets/images/squat.JPG',
     ),
     const ExerciseModel(
       id: '14',
       name: 'Leg Extension',
       muscleGroup: 'muscleGroupLegs',
-      imageUrl: 'assets/images/squat.JPG',
     ),
     const ExerciseModel(
       id: '15',
       name: 'Leg Curl',
       muscleGroup: 'muscleGroupLegs',
-      imageUrl: 'assets/images/squat.JPG',
     ),
 
     // Shoulder Exercises
@@ -106,31 +95,27 @@ class ExerciseRepository {
       id: '16',
       name: 'Military Press',
       muscleGroup: 'muscleGroupShoulders',
-      imageUrl: 'assets/images/squat.JPG',
     ),
     const ExerciseModel(
       id: '17',
       name: 'Lateral Raise',
       muscleGroup: 'muscleGroupShoulders',
-      imageUrl: 'assets/images/squat.JPG',
+      imageUrl: 'assets/exercises/dumbbell_lateral_raise.webp',
     ),
     const ExerciseModel(
       id: '18',
       name: 'Front Raise',
       muscleGroup: 'muscleGroupShoulders',
-      imageUrl: 'assets/images/squat.JPG',
     ),
     const ExerciseModel(
       id: '19',
       name: 'Face Pull',
       muscleGroup: 'muscleGroupShoulders',
-      imageUrl: 'assets/images/squat.JPG',
     ),
     const ExerciseModel(
       id: '20',
       name: 'Reverse Fly',
       muscleGroup: 'muscleGroupShoulders',
-      imageUrl: 'assets/images/squat.JPG',
     ),
 
     // Arm Exercises
@@ -138,31 +123,27 @@ class ExerciseRepository {
       id: '21',
       name: 'Barbell Curl',
       muscleGroup: 'muscleGroupArms',
-      imageUrl: 'assets/images/squat.JPG',
+      imageUrl: 'assets/exercises/barbell_curl.webp',
     ),
     const ExerciseModel(
       id: '22',
       name: 'Tricep Pushdown',
       muscleGroup: 'muscleGroupArms',
-      imageUrl: 'assets/images/squat.JPG',
     ),
     const ExerciseModel(
       id: '23',
       name: 'Hammer Curl',
       muscleGroup: 'muscleGroupArms',
-      imageUrl: 'assets/images/squat.JPG',
     ),
     const ExerciseModel(
       id: '24',
       name: 'Skull Crusher',
       muscleGroup: 'muscleGroupArms',
-      imageUrl: 'assets/images/squat.JPG',
     ),
     const ExerciseModel(
       id: '25',
       name: 'Preacher Curl',
       muscleGroup: 'muscleGroupArms',
-      imageUrl: 'assets/images/squat.JPG',
     ),
 
     // Abdominal Exercises
@@ -170,31 +151,26 @@ class ExerciseRepository {
       id: '26',
       name: 'Crunch',
       muscleGroup: 'muscleGroupAbs',
-      imageUrl: 'assets/images/squat.JPG',
     ),
     const ExerciseModel(
       id: '27',
       name: 'Plank',
       muscleGroup: 'muscleGroupAbs',
-      imageUrl: 'assets/images/squat.JPG',
     ),
     const ExerciseModel(
       id: '28',
       name: 'Russian Twist',
       muscleGroup: 'muscleGroupAbs',
-      imageUrl: 'assets/images/squat.JPG',
     ),
     const ExerciseModel(
       id: '29',
       name: 'Leg Raise',
       muscleGroup: 'muscleGroupAbs',
-      imageUrl: 'assets/images/squat.JPG',
     ),
     const ExerciseModel(
       id: '30',
       name: 'Cable Woodchopper',
       muscleGroup: 'muscleGroupAbs',
-      imageUrl: 'assets/images/squat.JPG',
     ),
 
     // Glute Exercises
@@ -202,31 +178,50 @@ class ExerciseRepository {
       id: '31',
       name: 'Hip Thrust',
       muscleGroup: 'muscleGroupGlutes',
-      imageUrl: 'assets/images/squat.JPG',
     ),
     const ExerciseModel(
       id: '32',
       name: 'Glute Bridge',
       muscleGroup: 'muscleGroupGlutes',
-      imageUrl: 'assets/images/squat.JPG',
     ),
     const ExerciseModel(
       id: '33',
       name: 'Bulgarian Split Squat',
       muscleGroup: 'muscleGroupGlutes',
-      imageUrl: 'assets/images/squat.JPG',
     ),
     const ExerciseModel(
       id: '34',
       name: 'Cable Kickback',
       muscleGroup: 'muscleGroupGlutes',
-      imageUrl: 'assets/images/squat.JPG',
     ),
     const ExerciseModel(
       id: '35',
       name: 'Side Leg Raise',
       muscleGroup: 'muscleGroupGlutes',
-      imageUrl: 'assets/images/squat.JPG',
+    ),
+    const ExerciseModel(
+      id: '36',
+      name: 'Incline Dumbbell Press',
+      muscleGroup: 'muscleGroupChest',
+      imageUrl: 'assets/exercises/incline_dumbbell_press.webp',
+    ),
+    const ExerciseModel(
+      id: '37',
+      name: 'Machine Chest Press',
+      muscleGroup: 'muscleGroupChest',
+      imageUrl: 'assets/exercises/machine_chest_press.webp',
+    ),
+    const ExerciseModel(
+      id: '38',
+      name: 'Pec Deck',
+      muscleGroup: 'muscleGroupChest',
+      imageUrl: 'assets/exercises/pec_deck.webp',
+    ),
+    const ExerciseModel(
+      id: '39',
+      name: 'Machine Shoulder Press',
+      muscleGroup: 'muscleGroupShoulders',
+      imageUrl: 'assets/exercises/machine_shoulder_press.webp',
     ),
   ];
 

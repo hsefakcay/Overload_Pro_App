@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
 import 'package:overload_pro_app/features/exercise/data/repositories/exercise_repository.dart';
+import 'package:overload_pro_app/features/exercise/widgets/exercise_image.dart';
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_bloc.dart';
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_event.dart';
 import 'package:overload_pro_app/features/workout/presentation/pages/select_exercise_page.dart';
@@ -96,18 +97,10 @@ class _AddWorkoutPageState extends State<AddWorkoutPage>
               Card(
                 child: ListTile(
                   leading: _selectedExercise != null
-                      ? SizedBox(
+                      ? ExerciseImage(
+                          imagePath: _selectedExercise!.imageUrl,
                           width: 40,
                           height: 40,
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(8),
-                            child: Image.asset(
-                              _selectedExercise!.imageUrl ?? '',
-                              width: 40,
-                              height: 40,
-                              fit: BoxFit.cover,
-                            ),
-                          ),
                         )
                       : const SizedBox(
                           width: 40,

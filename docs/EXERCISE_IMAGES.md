@@ -17,6 +17,12 @@ Hazır egzersiz görsellerini yapay zekâ ile **tek tip** üretmek için kullan�
 - [ ] Diğer görsellerle aynı karakter ve tarz
 - Orijinal dosyayı `design/exercise_images/<slug>.jpg` olarak sakla (uygulamaya WebP'si girer)
 
+## Uygulamaya ekleme
+1. Üretilen görseli `design/exercise_images/` klasörüne koy. Ad önemli değil (`Bench Press.jpeg` da olur); script küçük harf + `_` yapar. Ad listedeki `slug` ile birebir aynı değilse elle düzelt.
+2. `tool/build_exercise_images.sh` çalıştır → `assets/exercises/<slug>.webp` (600 px, WebP, ~20–30 KB) üretilir.
+3. Egzersizin `imageUrl` alanı `assets/exercises/<slug>.webp` olur. Görseli olmayan egzersizde uygulama ikon gösterir.
+4. Bu tablodaki durumu ✅ yap.
+
 ## Şablon
 ```text
 Fitness app exercise illustration of {en} ({equip}). Square 1:1 image, pure white background, two side-by-side panels separated by a thin light-grey vertical line: left panel = start position, right panel = end position. The same athletic adult male in both panels: short dark hair, shirtless, plain navy-blue athletic shorts, white sneakers. Clean semi-realistic digital illustration, soft shading, even studio lighting, {view} so the full range of motion is clear. Highlight ONLY these muscles in red-orange: {primary}. Lighter orange tint on: {secondary}. All other muscles in natural skin tone. Equipment in neutral grey and black, and it must be the exact same equipment with identical shape and position in both panels. Correct form: {cues}. No text, no letters, no labels, no arrows, no numbers, no logos, no watermark, no other people, no background objects.
@@ -26,12 +32,12 @@ Fitness app exercise illustration of {en} ({equip}). Square 1:1 image, pure whit
 | # | slug | Türkçe | English | Grup | Birincil kas | İkincil kas | Durum |
 |---|---|---|---|---|---|---|---|
 | 1 | `bench_press` | Bench Press | Barbell Bench Press | Göğüs | chest (pectoralis major) | front deltoids, triceps | ✅ |
-| 2 | `incline_dumbbell_press` | Eğimli Dumbbell Press | Incline Dumbbell Press | Göğüs | upper chest (clavicular pectoralis) | front deltoids, triceps | ☐ |
-| 3 | `machine_chest_press` | Makinede Göğüs Press | Machine Chest Press | Göğüs | chest (pectoralis major) | front deltoids, triceps | ☐ |
-| 4 | `pec_deck` | Pec Deck (Makinede Fly) | Pec Deck Machine Fly | Göğüs | chest (pectoralis major) | front deltoids | ☐ |
-| 5 | `lat_pulldown` | Lat Pulldown | Lat Pulldown | Sırt | latissimus dorsi | biceps, rear deltoids, lower trapezius | ☐ |
+| 2 | `incline_dumbbell_press` | Eğimli Dumbbell Press | Incline Dumbbell Press | Göğüs | upper chest (clavicular pectoralis) | front deltoids, triceps | ✅ |
+| 3 | `machine_chest_press` | Makinede Göğüs Press | Machine Chest Press | Göğüs | chest (pectoralis major) | front deltoids, triceps | ✅ |
+| 4 | `pec_deck` | Pec Deck (Makinede Fly) | Pec Deck Machine Fly | Göğüs | chest (pectoralis major) | front deltoids | ✅ |
+| 5 | `lat_pulldown` | Lat Pulldown | Lat Pulldown | Sırt | latissimus dorsi | biceps, rear deltoids, lower trapezius | ✅ |
 | 6 | `seated_cable_row` | Oturarak Kablo Row | Seated Cable Row | Sırt | latissimus dorsi, rhomboids, middle trapezius | biceps, rear deltoids | ☐ |
-| 7 | `barbell_row` | Barbell Row | Bent-Over Barbell Row | Sırt | latissimus dorsi, rhomboids, middle trapezius | rear deltoids, biceps, lower back | ☐ |
+| 7 | `barbell_row` | Barbell Row | Bent-Over Barbell Row | Sırt | latissimus dorsi, rhomboids, middle trapezius | rear deltoids, biceps, lower back | ✅ |
 | 8 | `pull_up` | Barfiks | Pull-Up | Sırt | latissimus dorsi | biceps, rear deltoids, lower trapezius | ☐ |
 | 9 | `back_squat` | Squat | Barbell Back Squat | Bacak | quadriceps, gluteus maximus | hamstrings, adductors, lower back | ☐ |
 | 10 | `leg_press` | Leg Press | Leg Press | Bacak | quadriceps, gluteus maximus | hamstrings, adductors | ☐ |
@@ -40,11 +46,12 @@ Fitness app exercise illustration of {en} ({equip}). Square 1:1 image, pure whit
 | 13 | `leg_extension` | Leg Extension | Leg Extension | Bacak | quadriceps | none | ☐ |
 | 14 | `lying_leg_curl` | Yatarak Leg Curl | Lying Leg Curl | Bacak | hamstrings | calves | ☐ |
 | 15 | `machine_shoulder_press` | Makinede Omuz Press | Machine Shoulder Press | Omuz | front deltoids, lateral deltoids | triceps, upper trapezius | ✅ |
-| 16 | `dumbbell_lateral_raise` | Dumbbell Yana Açış | Dumbbell Lateral Raise | Omuz | lateral deltoids | upper trapezius, front deltoids | ☐ |
-| 17 | `barbell_curl` | Barbell Curl | Barbell Curl | Kol | biceps | forearms (brachioradialis) | ☐ |
+| 16 | `dumbbell_lateral_raise` | Dumbbell Yana Açış | Dumbbell Lateral Raise | Omuz | lateral deltoids | upper trapezius, front deltoids | ✅ |
+| 17 | `barbell_curl` | Barbell Curl | Barbell Curl | Kol | biceps | forearms (brachioradialis) | ✅ |
 | 18 | `cable_triceps_pushdown` | Kablo Triceps Pushdown | Cable Triceps Pushdown | Kol | triceps | forearms | ☐ |
 | 19 | `hip_thrust` | Hip Thrust | Barbell Hip Thrust | Kalça | gluteus maximus | hamstrings, quadriceps | ☐ |
 | 20 | `standing_calf_raise` | Ayakta Kalf Raise | Standing Calf Raise | Bacak | calves (gastrocnemius, soleus) | none | ☐ |
+| 21 | `cable_crossover` | Kablo Crossover | Cable Crossover | Göğüs | chest (pectoralis major) | front deltoids | ✅ |
 
 ## Hazır istemler (kopyala-yapıştır)
 
