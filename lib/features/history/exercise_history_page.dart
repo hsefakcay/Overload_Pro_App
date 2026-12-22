@@ -39,6 +39,9 @@ class _ExerciseHistoryPageState extends State<ExerciseHistoryPage> {
       ..showSnackBar(
         SnackBar(
           behavior: SnackBarBehavior.floating,
+          // A snack bar with an action stays until dismissed by default.
+          // Undo is only offered for the default 4 seconds.
+          persist: false,
           content: Text(l10n.setDeleted),
           action: SnackBarAction(
             label: l10n.undo,
