@@ -9,7 +9,7 @@
     "muscleGroupGlutes": "Glutes",
     "categorySelectHint": "Select Category",
     "categoryLabel": "Category",
-    "appName": "Weight Tracker",
+    "appName": "Overload Pro",
     "@appName": {
         "description": "The name of the application"
     },
