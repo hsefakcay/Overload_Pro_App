@@ -35,8 +35,7 @@ class _MainPageState extends State<MainPage> {
       floatingActionButton: _currentIndex == 2
           ? null
           : FloatingActionButton(
-              onPressed: () =>
-                  Navigator.pushNamed(context, AppRoutes.addWorkout),
+              onPressed: () => Navigator.pushNamed(context, AppRoutes.logSet),
               child: const Icon(AppIcons.add),
             ),
     );

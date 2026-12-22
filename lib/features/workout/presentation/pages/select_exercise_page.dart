@@ -8,10 +8,12 @@ import 'package:overload_pro_app/features/exercise/data/repositories/exercise_re
 import 'package:overload_pro_app/features/exercise/domain/exercise_grouping.dart';
 import 'package:overload_pro_app/features/exercise/widgets/exercise_image.dart';
 import 'package:overload_pro_app/features/exercise/widgets/muscle_group_filter.dart';
+import 'package:overload_pro_app/features/workout/presentation/pages/add_workout_page.dart';
 import 'package:overload_pro_app/product/di/locator.dart';
 import 'package:overload_pro_app/product/models/exercise_model.dart';
 
-/// Lets the user pick an exercise. Pops with the selected [ExerciseModel].
+/// First step of logging a set: pick the exercise, then its set page opens
+/// on top ([AddWorkoutPage]). Back from there returns here.
 class SelectExercisePage extends StatefulWidget {
   const SelectExercisePage({super.key});
 
@@ -59,7 +61,12 @@ class _SelectExercisePageState extends State<SelectExercisePage>
                 ? _EmptyResult(message: l10n.noExercisesFound)
                 : _SectionedList(
                     sections: sections,
-                    onTap: (exercise) => Navigator.pop(context, exercise),
+                    onTap: (exercise) => Navigator.push(
+                      context,
+                      MaterialPageRoute<void>(
+                        builder: (_) => AddWorkoutPage(exercise: exercise),
+                      ),
+                    ),
                   ),
           ),
         ],
