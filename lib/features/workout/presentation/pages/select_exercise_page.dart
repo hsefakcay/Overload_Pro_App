@@ -1,12 +1,16 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:overload_pro_app/core/constants/color_constants.dart';
-import 'package:overload_pro_app/core/extensions/context_extension.dart';
+import 'package:overload_pro_app/core/enums/muscle_group.dart';
+import 'package:overload_pro_app/core/generated/l10n/app_localizations.dart';
 import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
+import 'package:overload_pro_app/core/widgets/search_field.dart';
 import 'package:overload_pro_app/features/exercise/data/repositories/exercise_repository.dart';
+import 'package:overload_pro_app/features/exercise/domain/exercise_grouping.dart';
 import 'package:overload_pro_app/features/exercise/widgets/exercise_image.dart';
-import 'package:overload_pro_app/features/workout/presentation/widgets/custom_dropdown.dart';
+import 'package:overload_pro_app/features/exercise/widgets/muscle_group_filter.dart';
+import 'package:overload_pro_app/product/di/locator.dart';
 import 'package:overload_pro_app/product/models/exercise_model.dart';
 
+/// Lets the user pick an exercise. Pops with the selected [ExerciseModel].
 class SelectExercisePage extends StatefulWidget {
   const SelectExercisePage({super.key});
 
@@ -16,247 +20,195 @@ class SelectExercisePage extends StatefulWidget {
 
 class _SelectExercisePageState extends State<SelectExercisePage>
     with LocalizationMixin {
-  final _exerciseRepository = ExerciseRepository();
-  String? _selectedCategory;
-  final _searchController = TextEditingController();
-  String _searchQuery = '';
+  final _exercises = locator<ExerciseRepository>().getAllExercises();
+  MuscleGroup? _selectedGroup;
+  String _query = '';
 
-  @override
-  void dispose() {
-    _searchController.dispose();
-    super.dispose();
-  }
-
-  List<ExerciseModel> _getFilteredExercises() {
-    var exercises =
-        _selectedCategory != null && _selectedCategory != l10n.muscleGroupAll
-            ? _exerciseRepository.getExercisesByMuscleGroup(
-                _selectedCategory!,
-                context,
-              )
-            : _exerciseRepository.getAllExercises();
-
-    if (_searchQuery.isNotEmpty) {
-      exercises = exercises
-          .where(
-            (exercise) =>
-                exercise.name
-                    .toLowerCase()
-                    .contains(_searchQuery.toLowerCase()) ||
-                (_exerciseRepository
-                    .getMuscleGroupTranslation(
-                      context,
-                      exercise.muscleGroup ?? '',
-                    )
-                    .toLowerCase()
-                    .contains(_searchQuery.toLowerCase())),
-          )
-          .toList();
-    }
-
-    return exercises;
-  }
+  Map<MuscleGroup?, List<ExerciseModel>> get _sections =>
+      groupExercisesByMuscle(
+        _exercises.where(
+          (e) =>
+              (_selectedGroup == null ||
+                  e.muscleGroup == _selectedGroup!.key) &&
+              exerciseMatchesQuery(e, _query),
+        ),
+      );
 
   @override
   Widget build(BuildContext context) {
+    final sections = _sections;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          l10n.searchExercise,
-          style: context.titleMedium,
-        ),
-      ),
+      appBar: AppBar(title: Text(l10n.selectExercise)),
       body: Column(
         children: [
           Padding(
-            padding: context.paddingMedium,
-            child: Column(
-              children: [
-                _buildSearchField(),
-                SizedBox(height: context.lowValue),
-                _buildCategoryDropdown(),
-              ],
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+            child: SearchField(
+              hintText: l10n.searchExercise,
+              onChanged: (value) => setState(() => _query = value),
             ),
           ),
-          Expanded(child: _buildExerciseList()),
+          MuscleGroupFilter(
+            selected: _selectedGroup,
+            onChanged: (group) => setState(() => _selectedGroup = group),
+          ),
+          const SizedBox(height: 8),
+          Expanded(
+            child: sections.isEmpty
+                ? _EmptyResult(message: l10n.noExercisesFound)
+                : _SectionedList(
+                    sections: sections,
+                    onTap: (exercise) => Navigator.pop(context, exercise),
+                  ),
+          ),
         ],
       ),
     );
   }
+}
 
-  Widget _buildSearchField() {
-    return TextField(
-      controller: _searchController,
-      decoration: InputDecoration(
-        hintText: l10n.searchExercise,
-        prefixIcon: const Icon(Icons.search),
-        suffixIcon: _searchQuery.isNotEmpty
-            ? IconButton(
-                icon: const Icon(Icons.clear),
-                onPressed: () {
-                  setState(() {
-                    _searchController.clear();
-                    _searchQuery = '';
-                  });
-                },
-              )
-            : null,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(context.lowValue),
-        ),
-        contentPadding: EdgeInsets.symmetric(
-          horizontal: context.lowValue,
-          vertical: context.lowValue,
-        ),
-      ),
-      onChanged: (value) {
-        setState(() {
-          _searchQuery = value;
-        });
-      },
-    );
-  }
+class _SectionedList extends StatelessWidget {
+  const _SectionedList({required this.sections, required this.onTap});
 
-  Widget _buildCategoryDropdown() {
-    final categories = [
-      l10n.muscleGroupAll,
-      ..._exerciseRepository.getAllMuscleGroups(context),
+  final Map<MuscleGroup?, List<ExerciseModel>> sections;
+  final ValueChanged<ExerciseModel> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final rows = <Widget>[
+      for (final MapEntry(key: group, value: exercises)
+          in sections.entries) ...[
+        _SectionHeader(group: group, count: exercises.length),
+        for (final exercise in exercises)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: _ExerciseTile(
+              exercise: exercise,
+              onTap: () => onTap(exercise),
+            ),
+          ),
+      ],
     ];
-
-    return CustomDropdown<String>(
-      value: _selectedCategory,
-      labelText: l10n.category,
-      hintText: l10n.selectCategory,
-      items: categories.map(_buildDropdownMenuItem).toList(),
-      onChanged: (value) => setState(() => _selectedCategory = value),
-      menuMaxHeight: context.height * 0.6,
-    );
-  }
-
-  DropdownMenuItem<String> _buildDropdownMenuItem(String? category) {
-    if (category == l10n.muscleGroupAll) {
-      return DropdownMenuItem(
-        value: category,
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: context.lowValue,
-            vertical: context.lowValue / 2,
-          ),
-          child: Text(category ?? ''),
-        ),
-      );
-    }
-
-    final color = MuscleGroupColors.getColorForMuscleGroup(category);
-    return DropdownMenuItem(
-      value: category,
-      child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: context.lowValue,
-          vertical: context.lowValue / 2,
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 12,
-              height: 12,
-              decoration: BoxDecoration(
-                color: color,
-                shape: BoxShape.circle,
-              ),
-            ),
-            SizedBox(width: context.lowValue),
-            Text(category ?? ''),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildExerciseList() {
-    final exercises = _getFilteredExercises();
-
-    if (exercises.isEmpty) {
-      return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              Icons.search_off,
-              size: 48,
-              color:
-                  Theme.of(context).colorScheme.primary.withValues(alpha: 0.5),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              l10n.noExercisesFound,
-              style: context.bodyMedium.copyWith(
-                color: Theme.of(context)
-                    .textTheme
-                    .bodyMedium
-                    ?.color
-                    ?.withValues(alpha: 0.7),
-              ),
-            ),
-          ],
-        ),
-      );
-    }
-
     return ListView.builder(
-      padding: context.paddingMedium,
-      itemCount: exercises.length,
-      itemBuilder: (context, index) => _buildExerciseItem(exercises[index]),
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+      itemCount: rows.length,
+      itemBuilder: (_, index) => rows[index],
     );
   }
+}
 
-  Widget _buildExerciseItem(ExerciseModel exercise) {
-    final muscleGroupColor = MuscleGroupColors.getColorForMuscleGroup(
-      _exerciseRepository.getMuscleGroupTranslation(
-        context,
-        exercise.muscleGroup ?? '',
+class _SectionHeader extends StatelessWidget {
+  const _SectionHeader({required this.group, required this.count});
+
+  final MuscleGroup? group;
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final label = group?.label(AppLocalizations.of(context)!) ?? '—';
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 16, 4, 10),
+      child: Row(
+        children: [
+          Container(
+            width: 4,
+            height: 18,
+            decoration: BoxDecoration(
+              color: group?.color ?? theme.colorScheme.outline,
+              borderRadius: BorderRadius.circular(2),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Text(
+            label,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(width: 8),
+          Text(
+            '$count',
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
       ),
     );
-    final lightColor = MuscleGroupColors.getLightColorForMuscleGroup(
-      _exerciseRepository.getMuscleGroupTranslation(
-        context,
-        exercise.muscleGroup ?? '',
-      ),
-    );
+  }
+}
 
+class _ExerciseTile extends StatelessWidget {
+  const _ExerciseTile({required this.exercise, required this.onTap});
+
+  final ExerciseModel exercise;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Card(
-      margin: EdgeInsets.only(bottom: context.lowValue),
-      child: ListTile(
-        contentPadding: EdgeInsets.all(context.lowValue),
-        leading: ExerciseImage(imagePath: exercise.imageUrl),
-        title: Text(
-          exercise.name,
-          style: context.bodyMedium.copyWith(
-            fontWeight: FontWeight.bold,
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(8),
+          child: Row(
+            children: [
+              ExerciseImage(
+                imagePath: exercise.imageUrl,
+                width: 88,
+                height: 88,
+                borderRadius: const BorderRadius.all(Radius.circular(12)),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Text(
+                  exercise.name,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              Icon(
+                Icons.chevron_right_rounded,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ],
           ),
         ),
-        subtitle: Container(
-          margin: EdgeInsets.only(top: context.lowValue / 2),
-          padding: EdgeInsets.symmetric(
-            horizontal: context.lowValue,
-            vertical: context.lowValue / 2,
+      ),
+    );
+  }
+}
+
+class _EmptyResult extends StatelessWidget {
+  const _EmptyResult({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            Icons.search_off_rounded,
+            size: 48,
+            color: theme.colorScheme.onSurfaceVariant,
           ),
-          decoration: BoxDecoration(
-            color: lightColor,
-            borderRadius: BorderRadius.circular(4),
-          ),
-          child: Text(
-            _exerciseRepository.getMuscleGroupTranslation(
-              context,
-              exercise.muscleGroup ?? '',
+          const SizedBox(height: 12),
+          Text(
+            message,
+            style: theme.textTheme.bodyLarge?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
             ),
-            style: context.bodySmall.copyWith(
-              color: muscleGroupColor,
-              fontWeight: FontWeight.w600,
-            ),
           ),
-        ),
-        onTap: () => Navigator.pop(context, exercise),
+        ],
       ),
     );
   }

@@ -46,8 +46,11 @@ class _Placeholder extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return ColoredBox(
-      color: colors.primaryContainer,
-      child: Icon(Icons.fitness_center, color: colors.onPrimaryContainer),
+      color: colors.surfaceContainerHigh,
+      child: Icon(
+        Icons.fitness_center_rounded,
+        color: colors.onSurfaceVariant.withValues(alpha: 0.6),
+      ),
     );
   }
 }

@@ -1,12 +1,12 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:overload_pro_app/core/enums/muscle_group.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
-import 'package:overload_pro_app/features/exercise/data/repositories/exercise_repository.dart';
+import 'package:overload_pro_app/features/exercise/widgets/muscle_group_filter.dart';
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_bloc.dart';
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_event.dart';
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_state.dart';
-import 'package:overload_pro_app/features/workout/presentation/widgets/custom_dropdown.dart';
 import 'package:overload_pro_app/features/workout/presentation/widgets/exercise_card.dart';
 import 'package:overload_pro_app/product/models/set_model.dart';
 
@@ -18,8 +18,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> with LocalizationMixin {
-  final _exerciseRepository = ExerciseRepository();
-  String? _selectedCategory;
+  MuscleGroup? _selectedGroup;
 
   @override
   Widget build(BuildContext context) {
@@ -35,36 +34,16 @@ class _HomePageState extends State<HomePage> with LocalizationMixin {
   }
 
   PreferredSizeWidget _buildAppBar() {
-    return AppBar(
-      title: Text(
-        l10n.homeTitle,
-        style: context.titleLarge.copyWith(
-          fontWeight: FontWeight.bold,
-        ),
-      ),
-    );
+    return AppBar(title: Text(l10n.homeTitle));
   }
 
   Widget _buildCategoryFilter() {
     return Padding(
-      padding: context.paddingMedium,
-      child: _buildCategoryDropdown(),
-    );
-  }
-
-  Widget _buildCategoryDropdown() {
-    final categories = [
-      l10n.muscleGroupAll,
-      ..._exerciseRepository.getAllMuscleGroups(context),
-    ];
-
-    return CustomDropdown<String>(
-      value: _selectedCategory,
-      labelText: l10n.categoryLabel,
-      hintText: l10n.categorySelectHint,
-      items: categories.map(_buildDropdownMenuItem).toList(),
-      onChanged: (value) => setState(() => _selectedCategory = value),
-      menuMaxHeight: context.height * 0.5,
+      padding: const EdgeInsets.only(top: 4, bottom: 8),
+      child: MuscleGroupFilter(
+        selected: _selectedGroup,
+        onChanged: (group) => setState(() => _selectedGroup = group),
+      ),
     );
   }
 
@@ -101,19 +80,6 @@ class _HomePageState extends State<HomePage> with LocalizationMixin {
 
         return const SizedBox.shrink();
       },
-    );
-  }
-
-  DropdownMenuItem<String> _buildDropdownMenuItem(String? category) {
-    return DropdownMenuItem(
-      value: category,
-      child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: context.lowValue,
-          vertical: context.lowValue / 2,
-        ),
-        child: Text(category ?? ''),
-      ),
     );
   }
 
@@ -165,8 +131,8 @@ class _HomePageState extends State<HomePage> with LocalizationMixin {
             ),
             const SizedBox(height: 8),
             Text(
-              _selectedCategory != null
-                  ? l10n.noCategoryWorkoutsDetail(_selectedCategory!)
+              _selectedGroup != null
+                  ? l10n.noCategoryWorkoutsDetail(_selectedGroup!.label(l10n))
                   : l10n.noWorkoutsDetail,
               style: context.bodyMedium.copyWith(
                 color: Theme.of(context)
@@ -186,16 +152,11 @@ class _HomePageState extends State<HomePage> with LocalizationMixin {
     List<SetModel> workouts,
   ) {
     final exerciseGroups = <String, List<SetModel>>{};
-    final exerciseRepository = ExerciseRepository();
 
     for (final workout in workouts) {
-      if (_selectedCategory != null &&
-          _selectedCategory != l10n.muscleGroupAll) {
-        final selectedCategoryIdentifier = exerciseRepository
-            .getMuscleGroupIdentifier(context, _selectedCategory!);
-        if (workout.exercise.muscleGroup != selectedCategoryIdentifier) {
-          continue;
-        }
+      if (_selectedGroup != null &&
+          workout.exercise.muscleGroup != _selectedGroup!.key) {
+        continue;
       }
 
       if (!exerciseGroups.containsKey(workout.exercise.name)) {
