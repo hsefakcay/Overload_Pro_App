@@ -75,18 +75,18 @@ Salon/makine ayrımı, hesap/giriş, bulut senkronu, sosyal özellikler, yapay z
 **Git altyapısı (ilk iş)**
 - [ ] Eski uzak branch'i temizle (`feature/profile-history-enhancements` zaten merge edilmiş)
 - [x] `docs/project-setup` branch'i: ROADMAP.md, CLAUDE.md, `docs/`, `design/` → ilk PR
-- [ ] `.gitignore`'a gizli bilgi bloğu ekle (`*.jks`, `*.keystore`, `**/android/key.properties`, `.env*`, servis hesabı JSON'ları, `/coverage/`)
-- [ ] GitHub Actions CI (`.github/workflows/ci.yml`): `push` (main) ve `pull_request`'te `flutter pub get` → `dart format --set-exit-if-changed lib test` → `flutter analyze` → `flutter test`
-- [ ] PR şablonu (`.github/pull_request_template.md`): ne / neden / nasıl test edildi / ekran görüntüsü / ROADMAP maddesi
-- [ ] GitHub ayarları: yalnızca **Squash merge** açık, "Automatically delete head branches" açık, `main` için branch koruması (PR zorunlu, CI yeşil olmalı, force push kapalı)
-- [ ] `CHANGELOG.md` (Keep a Changelog, `## [Unreleased]`)
+- [x] `.gitignore`'a gizli bilgi bloğu ekle (`*.jks`, `*.keystore`, `**/android/key.properties`, `.env*`, servis hesabı JSON'ları, `/coverage/`)
+- [x] GitHub Actions CI (`.github/workflows/ci.yml`): `push` (main) ve `pull_request`'te `flutter pub get` → `dart format --set-exit-if-changed lib test` → `flutter analyze` → `flutter test`
+- [x] PR şablonu (`.github/pull_request_template.md`): ne / neden / nasıl test edildi / ekran görüntüsü / ROADMAP maddesi
+- [x] GitHub ayarları: yalnızca **Squash merge** açık, "Automatically delete head branches" açık, `main` için branch koruması (PR zorunlu, CI yeşil olmalı, force push kapalı)
+- [x] `CHANGELOG.md` (Keep a Changelog, `## [Unreleased]`)
 
 **Kod**
 - [x] Güncel Flutter ile `flutter pub get`, `flutter analyze`, Android + iOS derlemesi (Flutter 3.50.4)
 - [x] Paket adı: `com.example.overload_pro_app` → kalıcı ad `com.hsefakcay.overloadpro`, Android `applicationId`/`namespace` + iOS bundle id. **Yayından sonra değiştirilemez.**
 - [x] Uygulama adı her yerde **Overload Pro** (`AppConstants.appName` şu an "Weight Tracker")
 - [x] Çift tanımlı `SetType` enum'unu tek yere topla
-- [ ] README'yi güncelle
+- [x] README'yi güncelle
 
 ## Faz 1 — Drift ve yeni veri katmanı (25 Aralık – 1 Ocak)
 
@@ -114,7 +114,7 @@ Salon/makine ayrımı, hesap/giriş, bulut senkronu, sosyal özellikler, yapay z
 - [ ] **Bugünü kaydet ekranı:** son seferin setleriyle önceden dolu; ağırlık (±2,5 kg) ve tekrar (±1) için +/−; set ekle/sil/kopyala; set tipi; not alanı; tek dokunuşla kaydet
 - [ ] Rekor kırıldıysa kutlama (kısa animasyon + rozet)
 - [ ] (Opsiyonel) "Bugünün hedefi" ipucu: son sefere göre "+2,5 kg veya +1 tekrar dene"
-- [ ] Kayıt düzenle/sil
+- [x] Kayıt düzenle/sil
 - [ ] **Geçmiş ekranı:** gün gün hangi egzersizler yapıldı
 - [ ] Ayarlar: kg/lb, tema, dil
 
