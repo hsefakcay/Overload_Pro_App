@@ -10,7 +10,7 @@ void main() {
   ) async {
     await tester.pumpWidget(_wrap(const ExerciseImage(imagePath: null)));
 
-    expect(find.byIcon(Icons.fitness_center), findsOneWidget);
+    expect(find.byIcon(Icons.fitness_center_rounded), findsOneWidget);
     expect(find.byType(Image), findsNothing);
   });
 
@@ -22,6 +22,6 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.byIcon(Icons.fitness_center), findsOneWidget);
+    expect(find.byIcon(Icons.fitness_center_rounded), findsOneWidget);
   });
 }

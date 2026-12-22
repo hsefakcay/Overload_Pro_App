@@ -77,6 +77,9 @@ class _ExerciseCardState extends State<ExerciseCard> with LocalizationMixin {
                   .getExerciseById(widget.workouts.first.exercise.id)
                   ?.imageUrl ??
               widget.workouts.first.exercise.imageUrl,
+          width: 72,
+          height: 72,
+          borderRadius: const BorderRadius.all(Radius.circular(12)),
         ),
         title: Row(
           children: [
