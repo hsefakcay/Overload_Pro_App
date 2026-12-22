@@ -5,6 +5,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:overload_pro_app/core/constants/app_icons.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
+import 'package:overload_pro_app/core/utils/decimal_input.dart';
 import 'package:overload_pro_app/features/profile/bloc/profile_bloc.dart';
 import 'package:overload_pro_app/features/profile/bloc/profile_event.dart';
 
@@ -34,18 +35,28 @@ class _EditProfilePageState extends State<EditProfilePage> {
   late TextEditingController _heightController;
   late TextEditingController _targetWeightController;
   XFile? _pickedImage;
+  bool _initialized = false;
 
   @override
   void initState() {
     super.initState();
     _nameController = TextEditingController(text: widget.initialName ?? '');
-    _weightController =
-        TextEditingController(text: widget.initialWeight?.toString() ?? '');
-    _heightController =
-        TextEditingController(text: widget.initialHeight?.toString() ?? '');
-    _targetWeightController = TextEditingController(
-      text: widget.initialTargetWeight?.toString() ?? '',
-    );
+    _weightController = TextEditingController();
+    _heightController = TextEditingController();
+    _targetWeightController = TextEditingController();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_initialized) return;
+    _initialized = true;
+    final locale = context.l10n.localeName;
+    String format(double? value) =>
+        value == null ? '' : formatDecimal(value, locale);
+    _weightController.text = format(widget.initialWeight);
+    _heightController.text = format(widget.initialHeight);
+    _targetWeightController.text = format(widget.initialTargetWeight);
   }
 
   @override
@@ -71,14 +82,14 @@ class _EditProfilePageState extends State<EditProfilePage> {
     if (_formKey.currentState?.validate() ?? false) {
       context.read<ProfileBloc>().add(
             UpdateProfile(
-              name: _nameController.text,
-              height: double.tryParse(_heightController.text) ?? 0,
-              targetWeight: double.tryParse(_targetWeightController.text) ?? 0,
-              weight: double.tryParse(_weightController.text) ?? 0,
+              name: _nameController.text.trim(),
+              height: parseDecimal(_heightController.text)!,
+              targetWeight: parseDecimal(_targetWeightController.text)!,
+              weight: parseDecimal(_weightController.text)!,
               photoUrl: _pickedImage?.path ?? widget.initialPhotoUrl,
             ),
           );
-      Navigator.pop(context, true);
+      Navigator.pop(context);
     }
   }
 
@@ -86,7 +97,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     String? requiredValidator(String? value) =>
-        value == null || value.isEmpty ? l10n.requiredField : null;
+        value == null || value.trim().isEmpty ? l10n.requiredField : null;
+    String? decimalValidator(String? value) {
+      if (value == null || value.trim().isEmpty) return l10n.requiredField;
+      final number = parseDecimal(value);
+      return number == null || number <= 0 ? l10n.enterValidNumber : null;
+    }
+
     return Scaffold(
       appBar: AppBar(title: Text(l10n.editProfile)),
       body: Padding(
@@ -122,23 +139,26 @@ class _EditProfilePageState extends State<EditProfilePage> {
               TextFormField(
                 controller: _weightController,
                 decoration: InputDecoration(labelText: l10n.weightKgLabel),
-                keyboardType: TextInputType.number,
-                validator: requiredValidator,
+                keyboardType:
+                    const TextInputType.numberWithOptions(decimal: true),
+                validator: decimalValidator,
               ),
               const SizedBox(height: 8),
               TextFormField(
                 controller: _targetWeightController,
                 decoration:
                     InputDecoration(labelText: l10n.targetWeightKgLabel),
-                keyboardType: TextInputType.number,
-                validator: requiredValidator,
+                keyboardType:
+                    const TextInputType.numberWithOptions(decimal: true),
+                validator: decimalValidator,
               ),
               const SizedBox(height: 8),
               TextFormField(
                 controller: _heightController,
                 decoration: InputDecoration(labelText: l10n.heightCmLabel),
-                keyboardType: TextInputType.number,
-                validator: requiredValidator,
+                keyboardType:
+                    const TextInputType.numberWithOptions(decimal: true),
+                validator: decimalValidator,
               ),
               const SizedBox(height: 16),
               ElevatedButton(

@@ -94,7 +94,12 @@ class _ProfileContent extends StatelessWidget {
                   onBMITap: (bmi) => _showBMIInfoDialog(context, bmi),
                 ),
                 SizedBox(height: context.mediumValue),
-                _ProfileActions(profile: profile),
+                _ProfileActions(
+                  profile: profile,
+                  currentWeight: weightRecords.isNotEmpty
+                      ? weightRecords.first.weight
+                      : profile.weight,
+                ),
               ],
             ),
           ),
@@ -109,8 +114,9 @@ class _ProfileContent extends StatelessWidget {
 }
 
 class _ProfileActions extends StatelessWidget {
-  const _ProfileActions({required this.profile});
+  const _ProfileActions({required this.profile, required this.currentWeight});
   final UserProfileModel profile;
+  final double currentWeight;
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -119,15 +125,17 @@ class _ProfileActions extends StatelessWidget {
         _ProfileActionCard(
           icon: AppIcons.edit,
           title: l10n.editPersonalInfo,
-          onTap: () async {
-            final result = await Navigator.push(
+          // UpdateProfile emits the saved profile itself. Reloading here
+          // raced with it and put the old profile back.
+          onTap: () {
+            Navigator.push<void>(
               context,
               MaterialPageRoute<dynamic>(
                 builder: (_) => BlocProvider.value(
                   value: context.read<ProfileBloc>(),
                   child: EditProfilePage(
                     initialName: profile.name,
-                    initialWeight: profile.targetWeight,
+                    initialWeight: currentWeight,
                     initialHeight: profile.height,
                     initialPhotoUrl: profile.photoUrl,
                     initialTargetWeight: profile.targetWeight,
@@ -135,9 +143,6 @@ class _ProfileActions extends StatelessWidget {
                 ),
               ),
             );
-            if (result == true && context.mounted) {
-              context.read<ProfileBloc>().add(LoadProfile());
-            }
           },
         ),
         _ProfileActionCard(

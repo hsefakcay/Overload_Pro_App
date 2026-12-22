@@ -10,11 +10,18 @@ import 'package:uuid/uuid.dart';
 /// Kullanıcı profilini ve kilo kayıtlarını yönetir
 class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   ProfileBloc(this._repository) : super(ProfileInitial()) {
-    // Event handler'ları tanımlama
-    on<LoadProfile>(_onLoadProfile);
-    on<UpdateProfile>(_onUpdateProfile);
-    on<AddWeightRecord>(_onAddWeightRecord);
-    on<DeleteWeightRecord>(_onDeleteWeightRecord);
+    // Events are handled one at a time, in order. They all read and write
+    // _profile and _weightRecords, so running them concurrently (bloc's
+    // default) let a LoadProfile overwrite an UpdateProfile in progress.
+    on<ProfileEvent>(
+      (event, emit) => switch (event) {
+        LoadProfile() => _onLoadProfile(event, emit),
+        UpdateProfile() => _onUpdateProfile(event, emit),
+        AddWeightRecord() => _onAddWeightRecord(event, emit),
+        DeleteWeightRecord() => _onDeleteWeightRecord(event, emit),
+      },
+      transformer: (events, mapper) => events.asyncExpand(mapper),
+    );
   }
   // Benzersiz ID oluşturmak için UUID kütüphanesi
   final _uuid = const Uuid();
