@@ -54,6 +54,8 @@ Salon/makine ayrımı, hesap/giriş, bulut senkronu, sosyal özellikler, yapay z
 |---|---|---|
 | Kalıyor | flutter_bloc (+ Cubit), get_it, fl_chart, intl, flutter_localizations, shared_preferences (ayarlar), image_picker, uuid, very_good_analysis | |
 | Eklendi | `material_ui`, `cupertino_ui` | Flutter 3.47+ ile `package:flutter/material.dart` yerine |
+| Eklendi (dev) | `flutter_native_splash` | Native açılış ekranı (`flutter_native_splash.yaml`); Flutter tarafında splash ekranı yok |
+| Eklenecek (dev) | `flutter_launcher_icons` | Logo hazır olunca uygulama ikonları |
 | Değişiyor | `sqflite` → `drift`, `drift_flutter`, `drift_dev`, `build_runner` | |
 | Eklenecek | `flutter_image_compress` (görsel sıkıştırma), `share_plus` + `file_picker` (yedek dışa/içe aktarma), `archive` (JSON + görselleri tek .zip) | Eklemeden önce son sürüm/uyumluluk kontrolü |
 | Opsiyonel | `go_router` (adlandırılmış route'lar yerine) | Sadece navigasyon karmaşıklaşırsa |
