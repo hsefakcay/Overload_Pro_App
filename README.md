@@ -7,13 +7,28 @@
 ![Platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS-lightgrey)
 ![Status](https://img.shields.io/badge/status-in%20development-orange)
 
-<p align="center">
-  <img src="docs/screenshots/1_workouts.webp" width="180" alt="Workouts with records per exercise">
-  <img src="docs/screenshots/2_picker.webp" width="180" alt="Exercise picker grouped by muscle">
-  <img src="docs/screenshots/3_log_set.webp" width="180" alt="Logging a set, prefilled from the last set">
-  <img src="docs/screenshots/4_history.webp" width="180" alt="History grouped by exercise">
-  <img src="docs/screenshots/5_exercise_history.webp" width="180" alt="All sets of one exercise by day">
-</p>
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/1_workouts.webp" width="240" alt="Workouts with the record of every exercise"></td>
+    <td align="center"><img src="docs/screenshots/2_progress.webp" width="240" alt="Progress chart with the top set of each day"></td>
+    <td align="center"><img src="docs/screenshots/3_log_set.webp" width="240" alt="Logging a set, prefilled from the last set"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Records at a glance</b><br><sub>Best set of every exercise on the home screen</sub></td>
+    <td align="center"><b>See the progress</b><br><sub>Top set of each day; tap a point for its details</sub></td>
+    <td align="center"><b>Log in seconds</b><br><sub>Prefilled from your last set, record shown above</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/4_history.webp" width="240" alt="History grouped by exercise"></td>
+    <td align="center"><img src="docs/screenshots/5_exercise_history.webp" width="240" alt="All sets of one exercise by day"></td>
+    <td align="center"><img src="docs/screenshots/6_picker.webp" width="240" alt="Exercise picker grouped by muscle"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>History by exercise</b><br><sub>Last set and when you did it</sub></td>
+    <td align="center"><b>Every set, by day</b><br><sub>Tap to edit, swipe to delete with undo</sub></td>
+    <td align="center"><b>Find any exercise</b><br><sub>Grouped by muscle, with search and filters</sub></td>
+  </tr>
+</table>
 
 ## Why
 
@@ -26,6 +41,7 @@ Most workout apps are built around routines and social feeds. In the gym the onl
 ## Features
 
 - **Log a set in seconds** – the add button opens the exercise picker; the set page starts from your last set's weight, reps and set type, with the record shown above.
+- **Progress chart** – the top set of each training day over time; tap a point to see weight × reps, set type and date. Highest and lowest sets are shown in full below the chart.
 - **Exercise library with images** – grouped by muscle, searchable, with chip filters.
 - **History by exercise** – one card per exercise with its last set; open it to see every set grouped by day, record highlighted. Tap to edit, swipe to delete with undo.
 - **Set types** – warm-up, RIR 1–2, to failure, drop set.
