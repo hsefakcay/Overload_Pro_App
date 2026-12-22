@@ -51,7 +51,7 @@ class ProfileDialogs {
     VoidCallback onPressed,
   ) {
     return Material(
-      color: Theme.of(context).primaryColor.withOpacity(0.1),
+      color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
       borderRadius: BorderRadius.circular(context.lowValue * 2),
       child: InkWell(
         borderRadius: BorderRadius.circular(context.lowValue * 2),

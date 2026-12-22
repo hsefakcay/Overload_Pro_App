@@ -59,7 +59,7 @@ class WeightHistoryCard extends StatelessWidget {
                   : LinearGradient(
                       colors: [
                         Theme.of(context).primaryColor,
-                        Theme.of(context).primaryColor.withOpacity(0.7),
+                        Theme.of(context).primaryColor.withValues(alpha: 0.7),
                       ],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
@@ -97,13 +97,13 @@ class WeightHistoryCard extends StatelessWidget {
                       const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
                     color: isDark
-                        ? Colors.green.withOpacity(0.18)
-                        : Colors.green.withOpacity(0.1),
+                        ? Colors.green.withValues(alpha: 0.18)
+                        : Colors.green.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
                       color: isDark
-                          ? Colors.green.withOpacity(0.5)
-                          : Colors.green.withOpacity(0.3),
+                          ? Colors.green.withValues(alpha: 0.5)
+                          : Colors.green.withValues(alpha: 0.3),
                     ),
                   ),
                   child: Row(
@@ -193,8 +193,9 @@ class WeightHistoryCard extends StatelessWidget {
                         alignment: Alignment.topRight,
                         children: [
                           CircleAvatar(
-                            backgroundColor:
-                                Theme.of(context).primaryColor.withOpacity(0.1),
+                            backgroundColor: Theme.of(context)
+                                .primaryColor
+                                .withValues(alpha: 0.1),
                             child: Icon(
                               Icons.monitor_weight,
                               color: Theme.of(context).primaryColor,
@@ -273,10 +274,10 @@ class WeightHistoryCard extends StatelessWidget {
                               ),
                               decoration: BoxDecoration(
                                 color: isPositive
-                                    ? Colors.red.withOpacity(0.1)
+                                    ? Colors.red.withValues(alpha: 0.1)
                                     : isNegative
-                                        ? Colors.green.withOpacity(0.1)
-                                        : Colors.grey.withOpacity(0.1),
+                                        ? Colors.green.withValues(alpha: 0.1)
+                                        : Colors.grey.withValues(alpha: 0.1),
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Row(
@@ -459,7 +460,7 @@ class WeightHistoryCard extends StatelessWidget {
           ),
           belowBarData: BarAreaData(
             show: true,
-            color: Colors.orangeAccent.withOpacity(0.12),
+            color: Colors.orangeAccent.withValues(alpha: 0.12),
           ),
         ),
       ],

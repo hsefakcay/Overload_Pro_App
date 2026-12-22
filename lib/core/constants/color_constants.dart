@@ -26,6 +26,6 @@ class MuscleGroupColors {
 
   static Color getLightColorForMuscleGroup(String? muscleGroup) {
     final color = getColorForMuscleGroup(muscleGroup);
-    return color.withOpacity(0.2);
+    return color.withValues(alpha: 0.2);
   }
 }

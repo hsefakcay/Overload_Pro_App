@@ -78,7 +78,9 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: Theme.of(context).primaryColor.withOpacity(0.1),
+                        color: Theme.of(context)
+                            .primaryColor
+                            .withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
@@ -132,7 +134,7 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
                         color: Theme.of(context)
                             .colorScheme
                             .secondary
-                            .withOpacity(0.1),
+                            .withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
@@ -197,7 +199,7 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
                         color: Theme.of(context)
                             .colorScheme
                             .tertiary
-                            .withOpacity(0.1),
+                            .withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(

@@ -96,7 +96,7 @@ class _ExerciseCardState extends State<ExerciseCard> with LocalizationMixin {
                       .textTheme
                       .bodySmall
                       ?.color
-                      ?.withOpacity(0.7),
+                      ?.withValues(alpha: 0.7),
                 ),
                 const SizedBox(width: 4),
                 Text(
@@ -107,7 +107,7 @@ class _ExerciseCardState extends State<ExerciseCard> with LocalizationMixin {
                         .textTheme
                         .bodySmall
                         ?.color
-                        ?.withOpacity(0.7),
+                        ?.withValues(alpha: 0.7),
                   ),
                 ),
               ],
@@ -121,7 +121,10 @@ class _ExerciseCardState extends State<ExerciseCard> with LocalizationMixin {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
               decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.secondary.withOpacity(0.1),
+                color: Theme.of(context)
+                    .colorScheme
+                    .secondary
+                    .withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Column(
@@ -156,7 +159,7 @@ class _ExerciseCardState extends State<ExerciseCard> with LocalizationMixin {
                           color: Theme.of(context)
                               .colorScheme
                               .primary
-                              .withOpacity(0.1),
+                              .withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
@@ -175,7 +178,7 @@ class _ExerciseCardState extends State<ExerciseCard> with LocalizationMixin {
                         ),
                         decoration: BoxDecoration(
                           color: _getSetTypeColor(bestWorkout.setType)
-                              .withOpacity(0.1),
+                              .withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
@@ -194,7 +197,7 @@ class _ExerciseCardState extends State<ExerciseCard> with LocalizationMixin {
                               .textTheme
                               .bodySmall
                               ?.color
-                              ?.withOpacity(0.7),
+                              ?.withValues(alpha: 0.7),
                         ),
                       ),
                     ],

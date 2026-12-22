@@ -69,7 +69,7 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
             borderRadius: BorderRadius.circular(context.lowValue * 2),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.1),
+                color: Colors.black.withValues(alpha: 0.1),
                 blurRadius: 20,
                 offset: const Offset(0, 4),
               ),
@@ -84,13 +84,15 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
                   verticalInterval: 100,
                   getDrawingHorizontalLine: (value) {
                     return FlLine(
-                      color: Theme.of(context).dividerColor.withOpacity(0.2),
+                      color:
+                          Theme.of(context).dividerColor.withValues(alpha: 0.2),
                       strokeWidth: 1,
                     );
                   },
                   getDrawingVerticalLine: (value) {
                     return FlLine(
-                      color: Theme.of(context).dividerColor.withOpacity(0.2),
+                      color:
+                          Theme.of(context).dividerColor.withValues(alpha: 0.2),
                       strokeWidth: 1,
                     );
                   },
@@ -143,7 +145,8 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
                 borderData: FlBorderData(
                   show: true,
                   border: Border.all(
-                    color: Theme.of(context).dividerColor.withOpacity(0.2),
+                    color:
+                        Theme.of(context).dividerColor.withValues(alpha: 0.2),
                   ),
                 ),
                 minX: effectiveMinX.toDouble(),
@@ -188,8 +191,11 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
                           Theme.of(context)
                               .colorScheme
                               .primary
-                              .withOpacity(0.3),
-                          Theme.of(context).colorScheme.primary.withOpacity(0),
+                              .withValues(alpha: 0.3),
+                          Theme.of(context)
+                              .colorScheme
+                              .primary
+                              .withValues(alpha: 0),
                         ],
                       ),
                     ),
@@ -245,7 +251,8 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
           child: Container(
             padding: context.paddingMedium,
             decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
+              color:
+                  Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(context.lowValue),
             ),
             child: Row(
@@ -260,7 +267,7 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
                             .textTheme
                             .bodySmall
                             ?.color
-                            ?.withOpacity(0.7),
+                            ?.withValues(alpha: 0.7),
                       ),
                     ),
                     Text(
@@ -275,7 +282,7 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
                 Container(
                   height: context.mediumValue * 2.5,
                   width: 1,
-                  color: Theme.of(context).dividerColor.withOpacity(0.2),
+                  color: Theme.of(context).dividerColor.withValues(alpha: 0.2),
                 ),
                 Column(
                   children: [
@@ -286,7 +293,7 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
                             .textTheme
                             .bodySmall
                             ?.color
-                            ?.withOpacity(0.7),
+                            ?.withValues(alpha: 0.7),
                       ),
                     ),
                     Text(

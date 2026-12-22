@@ -109,7 +109,7 @@ class _HistoryPageState extends State<HistoryPage> with LocalizationMixin {
                               color: Theme.of(context)
                                   .colorScheme
                                   .secondary
-                                  .withOpacity(0.1),
+                                  .withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(16),
                             ),
                             child: Text(
@@ -131,7 +131,7 @@ class _HistoryPageState extends State<HistoryPage> with LocalizationMixin {
                                 .textTheme
                                 .bodySmall
                                 ?.color
-                                ?.withOpacity(0.7),
+                                ?.withValues(alpha: 0.7),
                           ),
                           const SizedBox(width: 4),
                           Text(
@@ -142,7 +142,7 @@ class _HistoryPageState extends State<HistoryPage> with LocalizationMixin {
                                   .textTheme
                                   .bodySmall
                                   ?.color
-                                  ?.withOpacity(0.7),
+                                  ?.withValues(alpha: 0.7),
                             ),
                           ),
                           SizedBox(width: context.highValue * 2),
@@ -155,7 +155,7 @@ class _HistoryPageState extends State<HistoryPage> with LocalizationMixin {
                               color: Theme.of(context)
                                   .colorScheme
                                   .primary
-                                  .withOpacity(0.2),
+                                  .withValues(alpha: 0.2),
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Text(

@@ -79,7 +79,7 @@ class WeightSummaryCard extends StatelessWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 decoration: BoxDecoration(
-                  color: bmiStatus.getColor().withOpacity(0.1),
+                  color: bmiStatus.getColor().withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
