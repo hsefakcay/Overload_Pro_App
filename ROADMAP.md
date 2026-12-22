@@ -53,6 +53,7 @@ Salon/makine ayrımı, hesap/giriş, bulut senkronu, sosyal özellikler, yapay z
 | Durum | Paket | Not |
 |---|---|---|
 | Kalıyor | flutter_bloc (+ Cubit), get_it, fl_chart, intl, flutter_localizations, shared_preferences (ayarlar), image_picker, uuid, very_good_analysis | |
+| Eklendi | `material_ui`, `cupertino_ui` | Flutter 3.47+ ile `package:flutter/material.dart` yerine |
 | Değişiyor | `sqflite` → `drift`, `drift_flutter`, `drift_dev`, `build_runner` | |
 | Eklenecek | `flutter_image_compress` (görsel sıkıştırma), `share_plus` + `file_picker` (yedek dışa/içe aktarma), `archive` (JSON + görselleri tek .zip) | Eklemeden önce son sürüm/uyumluluk kontrolü |
 | Opsiyonel | `go_router` (adlandırılmış route'lar yerine) | Sadece navigasyon karmaşıklaşırsa |
@@ -79,7 +80,7 @@ Salon/makine ayrımı, hesap/giriş, bulut senkronu, sosyal özellikler, yapay z
 - [ ] `CHANGELOG.md` (Keep a Changelog, `## [Unreleased]`)
 
 **Kod**
-- [ ] Güncel Flutter ile `flutter pub get`, `flutter analyze`, Android + iOS derlemesi
+- [x] Güncel Flutter ile `flutter pub get`, `flutter analyze`, Android + iOS derlemesi (Flutter 3.50.4)
 - [ ] Paket adı: `com.example.overload_pro_app` → kalıcı bir ad (ör. `com.hsefakcay.overloadpro`), Android `applicationId`/`namespace` + iOS bundle id. **Yayından sonra değiştirilemez.**
 - [ ] Uygulama adı her yerde **Overload Pro** (`AppConstants.appName` şu an "Weight Tracker")
 - [ ] Çift tanımlı `SetType` enum'unu tek yere topla
