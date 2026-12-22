@@ -43,3 +43,14 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Secrets & signing (never commit)
+*.jks
+*.keystore
+**/android/key.properties
+.env*
+*service-account*.json
+*-credentials.json
+
+# Coverage
+/coverage/

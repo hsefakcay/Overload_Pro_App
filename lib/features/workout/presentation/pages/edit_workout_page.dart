@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:overload_pro_app/product/models/set_model.dart'
-    show SetModel, SetType, SetTypeExtension;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_bloc.dart';
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_event.dart';
 import 'package:overload_pro_app/features/workout/presentation/widgets/custom_text_field.dart';
+import 'package:overload_pro_app/product/models/set_model.dart'
+    show SetModel, SetType, SetTypeExtension;
 
 class EditWorkoutPage extends StatefulWidget {
   const EditWorkoutPage({
@@ -19,7 +19,8 @@ class EditWorkoutPage extends StatefulWidget {
   State<EditWorkoutPage> createState() => _EditWorkoutPageState();
 }
 
-class _EditWorkoutPageState extends State<EditWorkoutPage> with LocalizationMixin {
+class _EditWorkoutPageState extends State<EditWorkoutPage>
+    with LocalizationMixin {
   final _formKey = GlobalKey<FormState>();
   late TextEditingController _weightController;
   late TextEditingController _repsController;
@@ -30,8 +31,10 @@ class _EditWorkoutPageState extends State<EditWorkoutPage> with LocalizationMixi
   @override
   void initState() {
     super.initState();
-    _weightController = TextEditingController(text: widget.workout.weight.toString());
-    _repsController = TextEditingController(text: widget.workout.reps.toString());
+    _weightController =
+        TextEditingController(text: widget.workout.weight.toString());
+    _repsController =
+        TextEditingController(text: widget.workout.reps.toString());
     _notesController = TextEditingController(text: widget.workout.notes ?? '');
     _selectedSetType = widget.workout.setType;
   }
@@ -95,7 +98,8 @@ class _EditWorkoutPageState extends State<EditWorkoutPage> with LocalizationMixi
                 controller: _weightController,
                 labelText: l10n.weight,
                 hintText: l10n.weightHint,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                keyboardType:
+                    const TextInputType.numberWithOptions(decimal: true),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
                     return l10n.requiredField;
@@ -126,7 +130,7 @@ class _EditWorkoutPageState extends State<EditWorkoutPage> with LocalizationMixi
               ),
               SizedBox(height: context.mediumValue),
               DropdownButtonFormField<SetType>(
-                value: _selectedSetType,
+                initialValue: _selectedSetType,
                 decoration: InputDecoration(
                   labelText: l10n.setType,
                   border: OutlineInputBorder(
@@ -161,7 +165,9 @@ class _EditWorkoutPageState extends State<EditWorkoutPage> with LocalizationMixi
                 style: ElevatedButton.styleFrom(
                   padding: context.paddingMedium,
                 ),
-                child: _isLoading ? const CircularProgressIndicator() : Text(l10n.save),
+                child: _isLoading
+                    ? const CircularProgressIndicator()
+                    : Text(l10n.save),
               ),
             ],
           ),

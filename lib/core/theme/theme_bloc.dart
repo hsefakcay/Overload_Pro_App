@@ -14,7 +14,7 @@ abstract class ThemeState {}
 class ThemeInitial extends ThemeState {}
 
 class ThemeLoaded extends ThemeState {
-  ThemeLoaded(this.isDarkMode);
+  ThemeLoaded({required this.isDarkMode});
   final bool isDarkMode;
 }
 
@@ -29,7 +29,7 @@ class ThemeBloc extends Bloc<ThemeEvent, ThemeState> {
 
   void _onLoadTheme(LoadTheme event, Emitter<ThemeState> emit) {
     final isDarkMode = _prefs.getBool(_themeKey) ?? false;
-    emit(ThemeLoaded(isDarkMode));
+    emit(ThemeLoaded(isDarkMode: isDarkMode));
   }
 
   void _onToggleTheme(ToggleTheme event, Emitter<ThemeState> emit) {
@@ -37,7 +37,7 @@ class ThemeBloc extends Bloc<ThemeEvent, ThemeState> {
     if (currentState is ThemeLoaded) {
       final newIsDarkMode = !currentState.isDarkMode;
       _prefs.setBool(_themeKey, newIsDarkMode);
-      emit(ThemeLoaded(newIsDarkMode));
+      emit(ThemeLoaded(isDarkMode: newIsDarkMode));
     }
   }
 }

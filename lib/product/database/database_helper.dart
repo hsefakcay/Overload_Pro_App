@@ -1,15 +1,14 @@
+import 'package:flutter/foundation.dart';
+import 'package:overload_pro_app/product/models/set_model.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:overload_pro_app/product/models/set_model.dart';
-import 'package:flutter/foundation.dart';
 
 class DatabaseHelper {
-  static final DatabaseHelper _instance = DatabaseHelper._internal();
-  static Database? _database;
-
   factory DatabaseHelper() => _instance;
 
   DatabaseHelper._internal();
+  static final DatabaseHelper _instance = DatabaseHelper._internal();
+  static Database? _database;
 
   Future<Database> get database async {
     if (_database != null) return _database!;
@@ -18,9 +17,9 @@ class DatabaseHelper {
   }
 
   Future<Database> _initDatabase() async {
-    String path = join(await getDatabasesPath(), 'workout_database.db');
+    final path = join(await getDatabasesPath(), 'workout_database.db');
     debugPrint('Database path: $path');
-    return await openDatabase(
+    return openDatabase(
       path,
       version: 3,
       onCreate: _onCreate,
@@ -62,7 +61,7 @@ class DatabaseHelper {
   Future<int> insertWorkout(SetModel workout) async {
     final db = await database;
     final exercise = workout.exercise;
-    final Map<String, dynamic> row = {
+    final row = <String, dynamic>{
       'id': workout.id,
       'exerciseId': exercise.id,
       'exerciseName': exercise.name,
@@ -75,11 +74,12 @@ class DatabaseHelper {
       'weight': workout.weight,
       'sets': workout.reps,
       'reps': workout.reps,
-      'date': workout.completedAt?.toIso8601String() ?? DateTime.now().toIso8601String(),
+      'date': workout.completedAt?.toIso8601String() ??
+          DateTime.now().toIso8601String(),
       'notes': workout.notes,
       'setType': workout.setType.index,
     };
-    return await db.insert(
+    return db.insert(
       'workouts',
       row,
       conflictAlgorithm: ConflictAlgorithm.replace,
@@ -120,7 +120,7 @@ class DatabaseHelper {
 //delete workout
   Future<int> deleteWorkout(String id) async {
     final db = await database;
-    return await db.delete(
+    return db.delete(
       'workouts',
       where: 'id = ?',
       whereArgs: [id],
@@ -131,7 +131,7 @@ class DatabaseHelper {
   Future<int> updateWorkout(SetModel workout) async {
     final db = await database;
     final exercise = workout.exercise;
-    final Map<String, dynamic> row = {
+    final row = <String, dynamic>{
       'id': workout.id,
       'exerciseId': exercise.id,
       'exerciseName': exercise.name,
@@ -144,11 +144,12 @@ class DatabaseHelper {
       'weight': workout.weight,
       'sets': workout.reps,
       'reps': workout.reps,
-      'date': workout.completedAt?.toIso8601String() ?? DateTime.now().toIso8601String(),
+      'date': workout.completedAt?.toIso8601String() ??
+          DateTime.now().toIso8601String(),
       'notes': workout.notes,
       'setType': workout.setType.index,
     };
-    return await db.update(
+    return db.update(
       'workouts',
       row,
       where: 'id = ?',

@@ -1,18 +1,17 @@
 import 'package:flutter/material.dart';
-import '../../../../core/extensions/context_extension.dart';
-import '../../../../product/models/exercise_model.dart';
+import 'package:overload_pro_app/core/extensions/context_extension.dart';
+import 'package:overload_pro_app/product/models/exercise_model.dart';
 
 class ExerciseListItem extends StatelessWidget {
-  final ExerciseModel exercise;
-  final bool isSelected;
-  final VoidCallback onTap;
-
   const ExerciseListItem({
-    super.key,
     required this.exercise,
     required this.isSelected,
     required this.onTap,
+    super.key,
   });
+  final ExerciseModel exercise;
+  final bool isSelected;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +56,7 @@ class ExerciseListItem extends StatelessWidget {
           left: Radius.circular(12),
         ),
         child: Image.asset(
-          exercise.imageUrl ?? "",
+          exercise.imageUrl ?? '',
           width: context.dynamicWidth(0.25),
           height: context.dynamicWidth(0.2),
           fit: BoxFit.cover,
@@ -68,7 +67,7 @@ class ExerciseListItem extends StatelessWidget {
 
   Widget _buildExerciseDetails(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(12.0),
+      padding: const EdgeInsets.all(12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

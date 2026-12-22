@@ -1,7 +1,8 @@
 import 'dart:convert';
-import 'package:shared_preferences/shared_preferences.dart';
+
 import 'package:overload_pro_app/product/models/user_profile_model.dart';
 import 'package:overload_pro_app/product/models/weight_record_model.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// Repository for managing user profile and weight records in local storage.
 class ProfileRepository {
@@ -15,7 +16,9 @@ class ProfileRepository {
   Future<UserProfileModel?> getProfile() async {
     final profileJson = _prefs.getString(_profileKey);
     if (profileJson != null) {
-      return UserProfileModel.fromJson(json.decode(profileJson) as Map<String, dynamic>);
+      return UserProfileModel.fromJson(
+        json.decode(profileJson) as Map<String, dynamic>,
+      );
     }
     return null;
   }
@@ -43,15 +46,16 @@ class ProfileRepository {
 
   /// Saves the list of weight records to local storage.
   Future<void> saveWeightRecords(List<WeightRecordModel> records) async {
-    final recordsJson = records.map((record) => json.encode(record.toJson())).toList();
+    final recordsJson =
+        records.map((record) => json.encode(record.toJson())).toList();
     await _prefs.setStringList(_weightRecordsKey, recordsJson);
   }
 
   /// Adds a new weight record and saves it to local storage.
   Future<void> addWeightRecord(WeightRecordModel record) async {
-    final records = await getWeightRecords();
-    records.add(record);
-    records.sort((a, b) => b.date.compareTo(a.date));
+    final records = (await getWeightRecords())
+      ..add(record)
+      ..sort((a, b) => b.date.compareTo(a.date));
     await saveWeightRecords(records);
   }
 

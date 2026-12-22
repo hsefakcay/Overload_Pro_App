@@ -1,10 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:uuid/uuid.dart';
-import 'package:overload_pro_app/product/models/user_profile_model.dart';
-import 'package:overload_pro_app/product/models/weight_record_model.dart';
-import 'package:overload_pro_app/features/profile/repositories/profile_repository.dart';
 import 'package:overload_pro_app/features/profile/bloc/profile_event.dart';
 import 'package:overload_pro_app/features/profile/bloc/profile_state.dart';
+import 'package:overload_pro_app/features/profile/repositories/profile_repository.dart';
+import 'package:overload_pro_app/product/models/user_profile_model.dart';
+import 'package:overload_pro_app/product/models/weight_record_model.dart';
+import 'package:uuid/uuid.dart';
 
 /// Profil yönetimi için BLoC sınıfı
 /// Kullanıcı profilini ve kilo kayıtlarını yönetir
@@ -27,7 +27,10 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
 
   /// Profil bilgilerini yükler
   /// Eğer profil yoksa varsayılan değerlerle yeni profil oluşturur
-  Future<void> _onLoadProfile(LoadProfile event, Emitter<ProfileState> emit) async {
+  Future<void> _onLoadProfile(
+    LoadProfile event,
+    Emitter<ProfileState> emit,
+  ) async {
     try {
       emit(ProfileLoading());
 
@@ -60,7 +63,10 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
 
   /// Profil bilgilerini günceller
   /// İsim, boy, hedef kilo, kilo ve fotoğraf bilgilerini değiştirir
-  Future<void> _onUpdateProfile(UpdateProfile event, Emitter<ProfileState> emit) async {
+  Future<void> _onUpdateProfile(
+    UpdateProfile event,
+    Emitter<ProfileState> emit,
+  ) async {
     try {
       emit(ProfileLoading());
 
@@ -74,7 +80,8 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
         photoUrl: event.photoUrl,
       );
 
-      // Eğer kilo değiştiyse ve yeni kilo sıfırdan büyükse, her seferinde yeni kayıt ekle
+      // Eğer kilo değiştiyse ve yeni kilo sıfırdan büyükse, her seferinde
+      // yeni kayıt ekle.
       final now = DateTime.now();
       if (event.weight > 0 && event.weight != oldWeight) {
         final newRecord = WeightRecordModel(
@@ -103,7 +110,10 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
 
   /// Yeni kilo kaydı ekler
   /// Tarih otomatik olarak şu anki zaman olarak ayarlanır
-  Future<void> _onAddWeightRecord(AddWeightRecord event, Emitter<ProfileState> emit) async {
+  Future<void> _onAddWeightRecord(
+    AddWeightRecord event,
+    Emitter<ProfileState> emit,
+  ) async {
     try {
       emit(ProfileLoading());
 
@@ -134,7 +144,10 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
 
   /// Kilo kaydını siler
   /// Verilen ID'ye sahip kaydı listeden kaldırır
-  Future<void> _onDeleteWeightRecord(DeleteWeightRecord event, Emitter<ProfileState> emit) async {
+  Future<void> _onDeleteWeightRecord(
+    DeleteWeightRecord event,
+    Emitter<ProfileState> emit,
+  ) async {
     try {
       emit(ProfileLoading());
 

@@ -2,15 +2,6 @@ import 'package:flutter/foundation.dart';
 
 @immutable
 class ExerciseModel {
-  final String id;
-  final String name;
-  final String? description;
-  final String? imageUrl;
-  final String? videoUrl;
-  final String? muscleGroup;
-  final String? equipment;
-  final bool isCustom;
-
   const ExerciseModel({
     required this.id,
     required this.name,
@@ -24,7 +15,9 @@ class ExerciseModel {
 
   factory ExerciseModel.fromJson(Map<String, dynamic>? json) {
     if (json == null) {
-      throw ArgumentError('A null value cannot be used to construct ExerciseModel');
+      throw ArgumentError(
+        'A null value cannot be used to construct ExerciseModel',
+      );
     }
     return ExerciseModel(
       id: json['id']?.toString() ?? '',
@@ -37,6 +30,14 @@ class ExerciseModel {
       isCustom: json['isCustom'] as bool? ?? false,
     );
   }
+  final String id;
+  final String name;
+  final String? description;
+  final String? imageUrl;
+  final String? videoUrl;
+  final String? muscleGroup;
+  final String? equipment;
+  final bool isCustom;
 
   Map<String, dynamic> toJson() {
     return {

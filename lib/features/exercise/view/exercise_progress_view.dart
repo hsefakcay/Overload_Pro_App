@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
-import 'package:overload_pro_app/product/models/set_model.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
+import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
 import 'package:overload_pro_app/features/exercise/widgets/exercise_progress_chart.dart';
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_bloc.dart';
-import 'package:overload_pro_app/features/workout/presentation/bloc/workout_state.dart';
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_event.dart';
+import 'package:overload_pro_app/features/workout/presentation/bloc/workout_state.dart';
+import 'package:overload_pro_app/product/models/set_model.dart';
 
 class ExerciseProgressView extends StatefulWidget {
   const ExerciseProgressView({
@@ -21,7 +21,8 @@ class ExerciseProgressView extends StatefulWidget {
   State<ExerciseProgressView> createState() => _ExerciseProgressViewState();
 }
 
-class _ExerciseProgressViewState extends State<ExerciseProgressView> with LocalizationMixin {
+class _ExerciseProgressViewState extends State<ExerciseProgressView>
+    with LocalizationMixin {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -49,8 +50,9 @@ class _ExerciseProgressViewState extends State<ExerciseProgressView> with Locali
           }
 
           if (state is WorkoutLoaded) {
-            final exerciseWorkouts =
-                state.workoutSets.where((set) => set.exercise.name == widget.exerciseName).toList();
+            final exerciseWorkouts = state.workoutSets
+                .where((set) => set.exercise.name == widget.exerciseName)
+                .toList();
 
             if (exerciseWorkouts.isEmpty) {
               return Center(
@@ -85,7 +87,8 @@ class _ExerciseProgressViewState extends State<ExerciseProgressView> with Locali
                                   borderRadius: BorderRadius.circular(16),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: Colors.black.withOpacity(0.1),
+                                      color:
+                                          Colors.black.withValues(alpha: 0.1),
                                       blurRadius: 20,
                                       offset: const Offset(0, 4),
                                     ),
@@ -97,8 +100,10 @@ class _ExerciseProgressViewState extends State<ExerciseProgressView> with Locali
                                     Container(
                                       padding: context.paddingMedium,
                                       decoration: BoxDecoration(
-                                        color:
-                                            Theme.of(context).colorScheme.primary.withOpacity(0.1),
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .primary
+                                            .withValues(alpha: 0.1),
                                         borderRadius: const BorderRadius.only(
                                           topLeft: Radius.circular(16),
                                           topRight: Radius.circular(16),
@@ -108,14 +113,18 @@ class _ExerciseProgressViewState extends State<ExerciseProgressView> with Locali
                                         children: [
                                           Icon(
                                             Icons.fitness_center,
-                                            color: Theme.of(context).colorScheme.primary,
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .primary,
                                           ),
                                           const SizedBox(width: 8),
                                           Text(
                                             l10n.lastWorkoutDetails,
                                             style: context.titleMedium.copyWith(
                                               fontWeight: FontWeight.bold,
-                                              color: Theme.of(context).colorScheme.primary,
+                                              color: Theme.of(context)
+                                                  .colorScheme
+                                                  .primary,
                                             ),
                                           ),
                                         ],
@@ -128,19 +137,22 @@ class _ExerciseProgressViewState extends State<ExerciseProgressView> with Locali
                                           _buildDetailRow(
                                             context,
                                             l10n.weight,
-                                            '${exerciseWorkouts.last.weight} ${l10n.kg}',
+                                            '${exerciseWorkouts.last.weight} '
+                                            '${l10n.kg}',
                                             Icons.monitor_weight_outlined,
                                           ),
                                           _buildDetailRow(
                                             context,
                                             l10n.reps,
-                                            exerciseWorkouts.last.reps.toString(),
+                                            exerciseWorkouts.last.reps
+                                                .toString(),
                                             Icons.repeat,
                                           ),
                                           _buildDetailRow(
                                             context,
                                             l10n.setType,
-                                            exerciseWorkouts.last.setType.displayName,
+                                            exerciseWorkouts
+                                                .last.setType.displayName,
                                             Icons.category_outlined,
                                           ),
                                         ],
@@ -166,13 +178,18 @@ class _ExerciseProgressViewState extends State<ExerciseProgressView> with Locali
     );
   }
 
-  Widget _buildDetailRow(BuildContext context, String label, String value, IconData icon) {
+  Widget _buildDetailRow(
+    BuildContext context,
+    String label,
+    String value,
+    IconData icon,
+  ) {
     return Row(
       children: [
         Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
+            color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(8),
           ),
           child: Icon(
@@ -189,7 +206,11 @@ class _ExerciseProgressViewState extends State<ExerciseProgressView> with Locali
               Text(
                 label,
                 style: context.bodySmall.copyWith(
-                  color: Theme.of(context).textTheme.bodySmall?.color?.withOpacity(0.7),
+                  color: Theme.of(context)
+                      .textTheme
+                      .bodySmall
+                      ?.color
+                      ?.withValues(alpha: 0.7),
                 ),
               ),
               const SizedBox(height: 2),

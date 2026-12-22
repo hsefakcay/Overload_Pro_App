@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:overload_pro_app/core/constants/app_constants.dart';
 import 'package:overload_pro_app/core/router/app_routes.dart';
 import 'package:overload_pro_app/core/theme/app_theme.dart';
 
@@ -10,7 +9,8 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderStateMixin {
+class _SplashScreenState extends State<SplashScreen>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _animation;
 
