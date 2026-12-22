@@ -1,0 +1,13 @@
+# App icons, generated with:
+#   dart run flutter_launcher_icons
+# Sources are built from design/brand/ by `swift tool/brand_assets.swift`.
+flutter_launcher_icons:
+  image_path: "assets/brand/icon.png"
+
+  android: true
+  min_sdk_android: 21
+  adaptive_icon_background: "#0E0F11"
+  adaptive_icon_foreground: "assets/brand/icon_foreground.png"
+
+  ios: true
+  remove_alpha_ios: true
