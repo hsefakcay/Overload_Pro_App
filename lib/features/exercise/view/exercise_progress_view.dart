@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:overload_pro_app/core/constants/app_icons.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
+import 'package:overload_pro_app/features/exercise/domain/set_extremes.dart';
 import 'package:overload_pro_app/features/exercise/widgets/exercise_progress_chart.dart';
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_bloc.dart';
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_event.dart';
@@ -54,6 +55,8 @@ class _ExerciseProgressViewState extends State<ExerciseProgressView>
                 child: Text(l10n.noWorkoutsDetail, style: context.bodyMedium),
               );
             }
+
+            final lastSet = latestSet(exerciseWorkouts);
 
             return LayoutBuilder(
               builder: (context, constraints) {
@@ -130,23 +133,20 @@ class _ExerciseProgressViewState extends State<ExerciseProgressView>
                                           _buildDetailRow(
                                             context,
                                             l10n.weight,
-                                            '${exerciseWorkouts.last.weight} '
+                                            '${lastSet.weight} '
                                             '${l10n.kg}',
                                             AppIcons.weight,
                                           ),
                                           _buildDetailRow(
                                             context,
                                             l10n.reps,
-                                            exerciseWorkouts.last.reps
-                                                .toString(),
+                                            lastSet.reps.toString(),
                                             AppIcons.reps,
                                           ),
                                           _buildDetailRow(
                                             context,
                                             l10n.setType,
-                                            exerciseWorkouts.last.setType.label(
-                                              context.l10n,
-                                            ),
+                                            lastSet.setType.label(context.l10n),
                                             AppIcons.category,
                                           ),
                                         ],

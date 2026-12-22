@@ -35,4 +35,19 @@ void main() {
     expect(heaviestSet(same).id, 'new');
     expect(lightestSet(same).id, 'new');
   });
+
+  test('latestSet returns the newest set', () {
+    expect(latestSet(sets).id, 'e');
+  });
+
+  test('topSetPerDay keeps the heaviest set of each day, oldest first', () {
+    final week = [
+      _set('warm', 60, 10, 15),
+      _set('top', 82.5, 5, 15),
+      _set('warm2', 60, 10, 19),
+      _set('top2', 85, 5, 19),
+      _set('back-off', 80, 8, 19),
+    ];
+    expect(topSetPerDay(week).map((s) => s.id), ['top', 'top2']);
+  });
 }

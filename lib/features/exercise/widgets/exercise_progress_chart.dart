@@ -8,7 +8,6 @@ import 'package:overload_pro_app/core/utils/date_labels.dart';
 import 'package:overload_pro_app/core/utils/decimal_input.dart';
 import 'package:overload_pro_app/core/widgets/set_type_chip.dart';
 import 'package:overload_pro_app/features/exercise/domain/set_extremes.dart';
-import 'package:overload_pro_app/features/history/domain/exercise_history.dart';
 import 'package:overload_pro_app/product/models/set_model.dart';
 
 class ExerciseProgressChart extends StatefulWidget {
@@ -37,19 +36,12 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
       );
     }
 
-    // Sort data by date
-    final sortedData = List<SetModel>.from(widget.progressData)
-      ..sort(
-        (a, b) =>
-            a.completedAt?.compareTo(b.completedAt ?? DateTime.now()) ?? 0,
-      );
+    final sortedData = topSetPerDay(widget.progressData);
 
     final highest = heaviestSet(sortedData);
     final lowest = lightestSet(sortedData);
-    final maxY = highest.weight;
-    final minY = lowest.weight;
     final colors = Theme.of(context).colorScheme;
-    final yMargin = (maxY - minY) * 0.2;
+    final axis = _WeightAxis.fit(lowest.weight, highest.weight);
 
     // Adjust X-axis range for single data point
     final isSinglePoint = sortedData.length == 1;
@@ -61,6 +53,7 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
         return FlSpot(entry.key.toDouble(), entry.value.weight);
       }).toList(),
       isCurved: true,
+      preventCurveOverShooting: true,
       gradient: LinearGradient(
         colors: [
           Theme.of(context).colorScheme.primary,
@@ -124,7 +117,7 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
             child: LineChart(
               LineChartData(
                 gridData: FlGridData(
-                  horizontalInterval: 5,
+                  horizontalInterval: axis.interval,
                   verticalInterval: 100,
                   getDrawingHorizontalLine: (value) {
                     return FlLine(
@@ -142,7 +135,14 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
                   },
                 ),
                 titlesData: FlTitlesData(
-                  rightTitles: const AxisTitles(),
+                  // Empty strip on the right so the last date is not cut.
+                  rightTitles: AxisTitles(
+                    sideTitles: SideTitles(
+                      showTitles: true,
+                      reservedSize: context.mediumValue,
+                      getTitlesWidget: (_, _) => const SizedBox.shrink(),
+                    ),
+                  ),
                   topTitles: const AxisTitles(),
                   bottomTitles: AxisTitles(
                     sideTitles: SideTitles(
@@ -152,14 +152,8 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
                       getTitlesWidget: (value, meta) {
                         if (value.toInt() >= 0 &&
                             value.toInt() < sortedData.length) {
-                          final index = value.toInt();
-                          final date = sortedData[index].completedAt;
-                          // Several sets share a day; label the day once.
-                          final sameDayAsPrevious =
-                              index > 0 &&
-                              dayOf(sortedData[index - 1]) ==
-                                  dayOf(sortedData[index]);
-                          if (date != null && !sameDayAsPrevious) {
+                          final date = sortedData[value.toInt()].completedAt;
+                          if (date != null) {
                             return Padding(
                               padding: EdgeInsets.only(top: context.lowValue),
                               child: Text(
@@ -177,7 +171,7 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
                   leftTitles: AxisTitles(
                     sideTitles: SideTitles(
                       showTitles: true,
-                      interval: 5,
+                      interval: axis.interval,
                       getTitlesWidget: (double value, meta) {
                         return Padding(
                           padding: EdgeInsets.only(
@@ -202,8 +196,8 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
                 ),
                 minX: effectiveMinX.toDouble(),
                 maxX: effectiveMaxX,
-                minY: minY - yMargin,
-                maxY: maxY + yMargin,
+                minY: axis.min,
+                maxY: axis.max,
                 lineBarsData: [
                   bar.copyWith(
                     showingIndicators: [
@@ -389,4 +383,25 @@ class _ExtremeSetCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Y axis bounds on whole label steps, so no label is cut or overlaps.
+class _WeightAxis {
+  const _WeightAxis(this.min, this.max, this.interval);
+
+  factory _WeightAxis.fit(double low, double high) {
+    final range = high - low;
+    final interval = range <= 30
+        ? 5.0
+        : range <= 60
+        ? 10.0
+        : 20.0;
+    final min = ((low - interval / 2) / interval).floor() * interval;
+    final max = ((high + interval / 2) / interval).ceil() * interval;
+    return _WeightAxis(min < 0 ? 0 : min, max, interval);
+  }
+
+  final double min;
+  final double max;
+  final double interval;
 }
