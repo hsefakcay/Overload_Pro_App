@@ -5,10 +5,7 @@ import 'package:overload_pro_app/features/exercise/data/repositories/exercise_re
 import 'package:overload_pro_app/product/models/set_model.dart';
 
 class WorkoutStatisticsCard extends StatefulWidget {
-  const WorkoutStatisticsCard({
-    required this.workoutSets,
-    super.key,
-  });
+  const WorkoutStatisticsCard({required this.workoutSets, super.key});
 
   final List<SetModel> workoutSets;
 
@@ -61,7 +58,9 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
           style: context.titleSmall.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 8),
-        ...sortedExercises.take(3).map(
+        ...sortedExercises
+            .take(3)
+            .map(
               (stats) => Padding(
                 padding: const EdgeInsets.only(bottom: 8),
                 child: Row(
@@ -78,8 +77,7 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: Theme.of(context)
-                            .primaryColor
+                        color: Theme.of(context).primaryColor
                             .withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -114,7 +112,9 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
           style: context.titleSmall.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 8),
-        ...sortedExercises.take(3).map(
+        ...sortedExercises
+            .take(3)
+            .map(
               (stats) => Padding(
                 padding: const EdgeInsets.only(bottom: 8),
                 child: Row(
@@ -131,9 +131,7 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: Theme.of(context)
-                            .colorScheme
-                            .secondary
+                        color: Theme.of(context).colorScheme.secondary
                             .withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -179,26 +177,21 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
           style: context.titleSmall.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 8),
-        ...sortedMuscleGroups.take(3).map(
+        ...sortedMuscleGroups
+            .take(3)
+            .map(
               (entry) => Padding(
                 padding: const EdgeInsets.only(bottom: 8),
                 child: Row(
                   children: [
-                    Expanded(
-                      child: Text(
-                        entry.key,
-                        style: context.bodyMedium,
-                      ),
-                    ),
+                    Expanded(child: Text(entry.key, style: context.bodyMedium)),
                     Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 8,
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: Theme.of(context)
-                            .colorScheme
-                            .tertiary
+                        color: Theme.of(context).colorScheme.tertiary
                             .withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(12),
                       ),

@@ -28,10 +28,7 @@ class UpdateProfile extends ProfileEvent {
 }
 
 class AddWeightRecord extends ProfileEvent {
-  const AddWeightRecord({
-    required this.weight,
-    this.note,
-  });
+  const AddWeightRecord({required this.weight, this.note});
   final double weight;
   final String? note;
 

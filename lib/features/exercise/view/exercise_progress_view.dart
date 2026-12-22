@@ -26,9 +26,7 @@ class _ExerciseProgressViewState extends State<ExerciseProgressView>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.exerciseName),
-      ),
+      appBar: AppBar(title: Text(widget.exerciseName)),
       body: BlocBuilder<WorkoutBloc, WorkoutState>(
         builder: (context, state) {
           if (state is WorkoutInitial) {
@@ -42,10 +40,7 @@ class _ExerciseProgressViewState extends State<ExerciseProgressView>
 
           if (state is WorkoutError) {
             return Center(
-              child: Text(
-                state.message,
-                style: context.bodyMedium,
-              ),
+              child: Text(state.message, style: context.bodyMedium),
             );
           }
 
@@ -56,10 +51,7 @@ class _ExerciseProgressViewState extends State<ExerciseProgressView>
 
             if (exerciseWorkouts.isEmpty) {
               return Center(
-                child: Text(
-                  l10n.noWorkoutsDetail,
-                  style: context.bodyMedium,
-                ),
+                child: Text(l10n.noWorkoutsDetail, style: context.bodyMedium),
               );
             }
 
@@ -87,8 +79,9 @@ class _ExerciseProgressViewState extends State<ExerciseProgressView>
                                   borderRadius: BorderRadius.circular(16),
                                   boxShadow: [
                                     BoxShadow(
-                                      color:
-                                          Colors.black.withValues(alpha: 0.1),
+                                      color: Colors.black.withValues(
+                                        alpha: 0.1,
+                                      ),
                                       blurRadius: 20,
                                       offset: const Offset(0, 4),
                                     ),
@@ -151,8 +144,9 @@ class _ExerciseProgressViewState extends State<ExerciseProgressView>
                                           _buildDetailRow(
                                             context,
                                             l10n.setType,
-                                            exerciseWorkouts.last.setType
-                                                .label(context.l10n),
+                                            exerciseWorkouts.last.setType.label(
+                                              context.l10n,
+                                            ),
                                             AppIcons.category,
                                           ),
                                         ],
@@ -206,19 +200,14 @@ class _ExerciseProgressViewState extends State<ExerciseProgressView>
               Text(
                 label,
                 style: context.bodySmall.copyWith(
-                  color: Theme.of(context)
-                      .textTheme
-                      .bodySmall
-                      ?.color
+                  color: Theme.of(context).textTheme.bodySmall?.color
                       ?.withValues(alpha: 0.7),
                 ),
               ),
               const SizedBox(height: 2),
               Text(
                 value,
-                style: context.bodyMedium.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+                style: context.bodyMedium.copyWith(fontWeight: FontWeight.bold),
               ),
             ],
           ),

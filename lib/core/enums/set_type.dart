@@ -9,9 +9,9 @@ enum SetType {
 
   /// Name shown to the user.
   String label(AppLocalizations l10n) => switch (this) {
-        SetType.warmUp => l10n.setTypeWarmUp,
-        SetType.rir1_2 => l10n.setTypeRir,
-        SetType.failure => l10n.setTypeFailure,
-        SetType.dropSet => l10n.setTypeDropSet,
-      };
+    SetType.warmUp => l10n.setTypeWarmUp,
+    SetType.rir1_2 => l10n.setTypeRir,
+    SetType.failure => l10n.setTypeFailure,
+    SetType.dropSet => l10n.setTypeDropSet,
+  };
 }

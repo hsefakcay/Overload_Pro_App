@@ -23,8 +23,9 @@ class ExerciseCard extends StatefulWidget {
 
 class _ExerciseCardState extends State<ExerciseCard> with LocalizationMixin {
   SetModel _findBestWorkout(List<SetModel> workouts) {
-    return workouts
-        .reduce((curr, next) => curr.weight > next.weight ? curr : next);
+    return workouts.reduce(
+      (curr, next) => curr.weight > next.weight ? curr : next,
+    );
   }
 
   Color _getSetTypeColor(SetType setType) {
@@ -61,8 +62,8 @@ class _ExerciseCardState extends State<ExerciseCard> with LocalizationMixin {
     final lastWorkout = widget.workouts.reduce(
       (curr, next) =>
           curr.completedAt?.isAfter(next.completedAt ?? DateTime.now()) ?? false
-              ? curr
-              : next,
+          ? curr
+          : next,
     );
     final bestWorkout = _findBestWorkout(widget.workouts);
     final totalWorkouts = widget.workouts.length;
@@ -82,9 +83,7 @@ class _ExerciseCardState extends State<ExerciseCard> with LocalizationMixin {
             Expanded(
               child: Text(
                 widget.exerciseName,
-                style: context.bodyMedium.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+                style: context.bodyMedium.copyWith(fontWeight: FontWeight.bold),
               ),
             ),
             Row(
@@ -92,10 +91,7 @@ class _ExerciseCardState extends State<ExerciseCard> with LocalizationMixin {
                 Icon(
                   AppIcons.lastSession,
                   size: 14,
-                  color: Theme.of(context)
-                      .textTheme
-                      .bodySmall
-                      ?.color
+                  color: Theme.of(context).textTheme.bodySmall?.color
                       ?.withValues(alpha: 0.7),
                 ),
                 const SizedBox(width: 4),
@@ -103,10 +99,7 @@ class _ExerciseCardState extends State<ExerciseCard> with LocalizationMixin {
                   DateFormat.yMMMd(context.l10n.localeName)
                       .format(lastWorkout.completedAt ?? DateTime.now()),
                   style: context.bodySmall.copyWith(
-                    color: Theme.of(context)
-                        .textTheme
-                        .bodySmall
-                        ?.color
+                    color: Theme.of(context).textTheme.bodySmall?.color
                         ?.withValues(alpha: 0.7),
                   ),
                 ),
@@ -121,9 +114,7 @@ class _ExerciseCardState extends State<ExerciseCard> with LocalizationMixin {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
               decoration: BoxDecoration(
-                color: Theme.of(context)
-                    .colorScheme
-                    .secondary
+                color: Theme.of(context).colorScheme.secondary
                     .withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(8),
               ),
@@ -156,9 +147,7 @@ class _ExerciseCardState extends State<ExerciseCard> with LocalizationMixin {
                           vertical: 2,
                         ),
                         decoration: BoxDecoration(
-                          color: Theme.of(context)
-                              .colorScheme
-                              .primary
+                          color: Theme.of(context).colorScheme.primary
                               .withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(12),
                         ),
@@ -194,10 +183,7 @@ class _ExerciseCardState extends State<ExerciseCard> with LocalizationMixin {
                       Text(
                         l10n.totalSets(totalWorkouts),
                         style: context.bodySmall.copyWith(
-                          color: Theme.of(context)
-                              .textTheme
-                              .bodySmall
-                              ?.color
+                          color: Theme.of(context).textTheme.bodySmall?.color
                               ?.withValues(alpha: 0.7),
                         ),
                       ),

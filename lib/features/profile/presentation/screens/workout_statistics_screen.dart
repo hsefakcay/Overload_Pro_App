@@ -13,12 +13,7 @@ class WorkoutStatisticsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          l10n.statistics,
-          style: context.titleMedium,
-        ),
-      ),
+      appBar: AppBar(title: Text(l10n.statistics, style: context.titleMedium)),
       body: BlocBuilder<WorkoutBloc, WorkoutState>(
         builder: (context, state) {
           if (state is WorkoutLoading) {
@@ -27,19 +22,14 @@ class WorkoutStatisticsScreen extends StatelessWidget {
 
           if (state is WorkoutError) {
             return Center(
-              child: Text(
-                state.message,
-                style: context.bodyMedium,
-              ),
+              child: Text(state.message, style: context.bodyMedium),
             );
           }
 
           if (state is WorkoutLoaded) {
             return SingleChildScrollView(
               padding: context.paddingMedium,
-              child: WorkoutStatisticsCard(
-                workoutSets: state.workoutSets,
-              ),
+              child: WorkoutStatisticsCard(workoutSets: state.workoutSets),
             );
           }
 

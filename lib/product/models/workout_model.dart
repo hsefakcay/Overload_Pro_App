@@ -23,7 +23,8 @@ class WorkoutModel extends Equatable {
     return WorkoutModel(
       id: json['id']?.toString() ?? '',
       name: json['name']?.toString() ?? '',
-      exercises: (json['exercises'] as List?)
+      exercises:
+          (json['exercises'] as List?)
               ?.map(
                 (e) =>
                     WorkoutExerciseModel.fromJson(e as Map<String, dynamic>?),
@@ -52,15 +53,15 @@ class WorkoutModel extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        name,
-        exercises,
-        date,
-        notes,
-        isCompleted,
-        duration,
-        setType,
-      ];
+    id,
+    name,
+    exercises,
+    date,
+    notes,
+    isCompleted,
+    duration,
+    setType,
+  ];
 
   WorkoutModel copyWith({
     String? id,

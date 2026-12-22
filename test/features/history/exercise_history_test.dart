@@ -12,15 +12,14 @@ SetModel _set(
   ExerciseModel exercise,
   DateTime at, {
   double weight = 60,
-}) =>
-    SetModel(
-      id: id,
-      weight: weight,
-      reps: 8,
-      setType: SetType.rir1_2,
-      exercise: exercise,
-      completedAt: at,
-    );
+}) => SetModel(
+  id: id,
+  weight: weight,
+  reps: 8,
+  setType: SetType.rir1_2,
+  exercise: exercise,
+  completedAt: at,
+);
 
 void main() {
   final sets = [
@@ -60,10 +59,10 @@ void main() {
 
   test('groupSetsByDay lists newest day first, sets in logged order', () {
     final days = groupSetsByDay(sets.where((s) => s.exercise == _bench));
-    expect(
-      days.map((d) => d.day),
-      [DateTime(2026, 12, 21), DateTime(2026, 12, 20)],
-    );
+    expect(days.map((d) => d.day), [
+      DateTime(2026, 12, 21),
+      DateTime(2026, 12, 20),
+    ]);
     expect(days.first.sets.map((s) => s.id), ['c', 'd']);
   });
 }

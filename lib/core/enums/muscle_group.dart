@@ -28,12 +28,12 @@ enum MuscleGroup {
   }
 
   String label(AppLocalizations l10n) => switch (this) {
-        MuscleGroup.chest => l10n.muscleGroupChest,
-        MuscleGroup.back => l10n.muscleGroupBack,
-        MuscleGroup.shoulders => l10n.muscleGroupShoulders,
-        MuscleGroup.arms => l10n.muscleGroupArms,
-        MuscleGroup.legs => l10n.muscleGroupLegs,
-        MuscleGroup.glutes => l10n.muscleGroupGlutes,
-        MuscleGroup.abs => l10n.muscleGroupAbs,
-      };
+    MuscleGroup.chest => l10n.muscleGroupChest,
+    MuscleGroup.back => l10n.muscleGroupBack,
+    MuscleGroup.shoulders => l10n.muscleGroupShoulders,
+    MuscleGroup.arms => l10n.muscleGroupArms,
+    MuscleGroup.legs => l10n.muscleGroupLegs,
+    MuscleGroup.glutes => l10n.muscleGroupGlutes,
+    MuscleGroup.abs => l10n.muscleGroupAbs,
+  };
 }

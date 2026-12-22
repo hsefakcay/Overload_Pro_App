@@ -22,10 +22,7 @@ class SetModel extends Equatable {
         weight: 0,
         reps: 0,
         setType: SetType.warmUp,
-        exercise: ExerciseModel(
-          id: '',
-          name: 'Unknown Exercise',
-        ),
+        exercise: ExerciseModel(id: '', name: 'Unknown Exercise'),
       );
     }
     return SetModel(
@@ -41,10 +38,7 @@ class SetModel extends Equatable {
           : null,
       exercise: json['exercise'] != null
           ? ExerciseModel.fromJson(json['exercise'] as Map<String, dynamic>?)
-          : const ExerciseModel(
-              id: '',
-              name: 'Unknown Exercise',
-            ),
+          : const ExerciseModel(id: '', name: 'Unknown Exercise'),
     );
   }
   final String id;
@@ -59,16 +53,16 @@ class SetModel extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        weight,
-        reps,
-        order,
-        setType,
-        isCompleted,
-        notes,
-        completedAt,
-        exercise,
-      ];
+    id,
+    weight,
+    reps,
+    order,
+    setType,
+    isCompleted,
+    notes,
+    completedAt,
+    exercise,
+  ];
 
   SetModel copyWith({
     String? id,

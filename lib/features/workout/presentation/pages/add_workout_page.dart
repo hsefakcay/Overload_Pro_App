@@ -53,8 +53,10 @@ class _AddWorkoutPageState extends State<AddWorkoutPage> {
 
     final history = groupSetsByExercise(sets).single;
     _history = history;
-    _weightController.text =
-        formatDecimal(history.lastSet.weight, context.l10n.localeName);
+    _weightController.text = formatDecimal(
+      history.lastSet.weight,
+      context.l10n.localeName,
+    );
     _repsController.text = '${history.lastSet.reps}';
     _selectedSetType = history.lastSet.setType;
   }
@@ -71,18 +73,18 @@ class _AddWorkoutPageState extends State<AddWorkoutPage> {
     if (!_formKey.currentState!.validate()) return;
     final notes = _notesController.text.trim();
     context.read<WorkoutBloc>().add(
-          AddWorkout(
-            SetModel(
-              id: const Uuid().v4(),
-              weight: parseDecimal(_weightController.text)!,
-              reps: int.parse(_repsController.text.trim()),
-              setType: _selectedSetType,
-              exercise: widget.exercise,
-              notes: notes.isEmpty ? null : notes,
-              completedAt: DateTime.now(),
-            ),
-          ),
-        );
+      AddWorkout(
+        SetModel(
+          id: const Uuid().v4(),
+          weight: parseDecimal(_weightController.text)!,
+          reps: int.parse(_repsController.text.trim()),
+          setType: _selectedSetType,
+          exercise: widget.exercise,
+          notes: notes.isEmpty ? null : notes,
+          completedAt: DateTime.now(),
+        ),
+      ),
+    );
     // Back to the tab the user started from, past the exercise picker.
     Navigator.popUntil(context, (route) => route.isFirst);
   }
@@ -99,17 +101,15 @@ class _AddWorkoutPageState extends State<AddWorkoutPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _ExerciseSummary(
-                exercise: widget.exercise,
-                history: _history,
-              ),
+              _ExerciseSummary(exercise: widget.exercise, history: _history),
               const SizedBox(height: 20),
               CustomTextField(
                 controller: _weightController,
                 labelText: '${l10n.weight} (${l10n.kg})',
                 hintText: l10n.weightHint,
-                keyboardType:
-                    const TextInputType.numberWithOptions(decimal: true),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
                     return l10n.requiredField;

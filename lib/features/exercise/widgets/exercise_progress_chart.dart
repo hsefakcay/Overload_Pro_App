@@ -33,10 +33,7 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
   Widget build(BuildContext context) {
     if (widget.progressData.isEmpty) {
       return Center(
-        child: Text(
-          l10n.noWorkoutsDetail,
-          style: context.bodyMedium,
-        ),
+        child: Text(l10n.noWorkoutsDetail, style: context.bodyMedium),
       );
     }
 
@@ -61,10 +58,7 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
 
     final bar = LineChartBarData(
       spots: sortedData.asMap().entries.map((entry) {
-        return FlSpot(
-          entry.key.toDouble(),
-          entry.value.weight,
-        );
+        return FlSpot(entry.key.toDouble(), entry.value.weight);
       }).toList(),
       isCurved: true,
       gradient: LinearGradient(
@@ -134,15 +128,15 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
                   verticalInterval: 100,
                   getDrawingHorizontalLine: (value) {
                     return FlLine(
-                      color:
-                          Theme.of(context).dividerColor.withValues(alpha: 0.2),
+                      color: Theme.of(context).dividerColor
+                          .withValues(alpha: 0.2),
                       strokeWidth: 1,
                     );
                   },
                   getDrawingVerticalLine: (value) {
                     return FlLine(
-                      color:
-                          Theme.of(context).dividerColor.withValues(alpha: 0.2),
+                      color: Theme.of(context).dividerColor
+                          .withValues(alpha: 0.2),
                       strokeWidth: 1,
                     );
                   },
@@ -161,7 +155,8 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
                           final index = value.toInt();
                           final date = sortedData[index].completedAt;
                           // Several sets share a day; label the day once.
-                          final sameDayAsPrevious = index > 0 &&
+                          final sameDayAsPrevious =
+                              index > 0 &&
                               dayOf(sortedData[index - 1]) ==
                                   dayOf(sortedData[index]);
                           if (date != null && !sameDayAsPrevious) {
@@ -201,8 +196,8 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
                 borderData: FlBorderData(
                   show: true,
                   border: Border.all(
-                    color:
-                        Theme.of(context).dividerColor.withValues(alpha: 0.2),
+                    color: Theme.of(context).dividerColor
+                        .withValues(alpha: 0.2),
                   ),
                 ),
                 minX: effectiveMinX.toDouble(),
@@ -288,23 +283,23 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
                   ),
                   getTouchedSpotIndicator:
                       (LineChartBarData barData, List<int> spotIndexes) {
-                    return spotIndexes.map((spotIndex) {
-                      return TouchedSpotIndicatorData(
-                        FlLine(
-                          color: Theme.of(context).colorScheme.primary,
-                        ),
-                        FlDotData(
-                          getDotPainter: (spot, percent, barData, index) {
-                            return FlDotCirclePainter(
-                              radius: context.lowValue / 1.5,
+                        return spotIndexes.map((spotIndex) {
+                          return TouchedSpotIndicatorData(
+                            FlLine(
                               color: Theme.of(context).colorScheme.primary,
-                              strokeWidth: 1,
-                            );
-                          },
-                        ),
-                      );
-                    }).toList();
-                  },
+                            ),
+                            FlDotData(
+                              getDotPainter: (spot, percent, barData, index) {
+                                return FlDotCirclePainter(
+                                  radius: context.lowValue / 1.5,
+                                  color: Theme.of(context).colorScheme.primary,
+                                  strokeWidth: 1,
+                                );
+                              },
+                            ),
+                          );
+                        }).toList();
+                      },
                 ),
               ),
             ),
@@ -381,9 +376,7 @@ class _ExtremeSetCard extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               '$weight ${l10n.kg} × ${set.reps}',
-              style: context.titleMedium.copyWith(
-                fontWeight: FontWeight.w800,
-              ),
+              style: context.titleMedium.copyWith(fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 8),
             SetTypeChip(setType: set.setType),

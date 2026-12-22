@@ -30,12 +30,12 @@ class ExerciseImage extends StatelessWidget {
     BorderRadius borderRadius = const BorderRadius.all(Radius.circular(8)),
     Key? key,
   }) : this(
-          imagePath: _currentImagePath(exercise),
-          width: width,
-          height: height,
-          borderRadius: borderRadius,
-          key: key,
-        );
+         imagePath: _currentImagePath(exercise),
+         width: width,
+         height: height,
+         borderRadius: borderRadius,
+         key: key,
+       );
 
   final String? imagePath;
   final double width;

@@ -4,7 +4,7 @@ import 'package:overload_pro_app/product/models/set_model.dart';
 /// All logged sets of one exercise, newest first.
 class ExerciseHistory {
   ExerciseHistory({required this.exercise, required this.sets})
-      : assert(sets.isNotEmpty, 'An exercise history needs at least one set');
+    : assert(sets.isNotEmpty, 'An exercise history needs at least one set');
 
   final ExerciseModel exercise;
 

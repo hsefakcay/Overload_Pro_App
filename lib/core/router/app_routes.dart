@@ -11,10 +11,10 @@ class AppRoutes {
   static const String workoutStatistics = '/workout-statistics';
 
   static Map<String, WidgetBuilder> get routes => {
-        main: (context) => const MainPage(),
-        history: (context) => const MainPage(initialIndex: 1),
-        profile: (context) => const MainPage(initialIndex: 2),
-        logSet: (context) => const SelectExercisePage(),
-        workoutStatistics: (context) => const WorkoutStatisticsScreen(),
-      };
+    main: (context) => const MainPage(),
+    history: (context) => const MainPage(initialIndex: 1),
+    profile: (context) => const MainPage(initialIndex: 2),
+    logSet: (context) => const SelectExercisePage(),
+    workoutStatistics: (context) => const WorkoutStatisticsScreen(),
+  };
 }

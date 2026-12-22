@@ -43,8 +43,15 @@ class UserProfileModel extends Equatable {
   final String? photoUrl;
 
   @override
-  List<Object?> get props =>
-      [id, name, height, targetWeight, weight, birthDate, photoUrl];
+  List<Object?> get props => [
+    id,
+    name,
+    height,
+    targetWeight,
+    weight,
+    birthDate,
+    photoUrl,
+  ];
 
   UserProfileModel copyWith({
     String? id,

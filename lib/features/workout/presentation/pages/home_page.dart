@@ -85,12 +85,7 @@ class _HomePageState extends State<HomePage> with LocalizationMixin {
   }
 
   Widget _buildErrorView(String message) {
-    return Center(
-      child: Text(
-        message,
-        style: context.bodyMedium,
-      ),
-    );
+    return Center(child: Text(message, style: context.bodyMedium));
   }
 
   Widget _buildEmptyView() {
@@ -136,9 +131,7 @@ class _HomePageState extends State<HomePage> with LocalizationMixin {
                   ? l10n.noCategoryWorkoutsDetail(_selectedGroup!.label(l10n))
                   : l10n.noWorkoutsDetail,
               style: context.bodyMedium.copyWith(
-                color: Theme.of(context)
-                    .colorScheme
-                    .onSurface
+                color: Theme.of(context).colorScheme.onSurface
                     .withValues(alpha: 0.7),
               ),
               textAlign: TextAlign.center,
@@ -170,26 +163,26 @@ class _HomePageState extends State<HomePage> with LocalizationMixin {
   }
 
   List<String> _getSortedExercises(Map<String, List<SetModel>> exerciseGroups) {
-    return exerciseGroups.keys.toList()
-      ..sort((a, b) {
-        final lastWorkoutA = exerciseGroups[a]!.reduce(
-          (curr, next) =>
-              curr.completedAt?.isAfter(next.completedAt ?? DateTime.now()) ??
-                      false
-                  ? curr
-                  : next,
-        );
-        final lastWorkoutB = exerciseGroups[b]!.reduce(
-          (curr, next) =>
-              curr.completedAt?.isAfter(next.completedAt ?? DateTime.now()) ??
-                      false
-                  ? curr
-                  : next,
-        );
-        return lastWorkoutB.completedAt
-                ?.compareTo(lastWorkoutA.completedAt ?? DateTime.now()) ??
-            0;
-      });
+    return exerciseGroups.keys.toList()..sort((a, b) {
+      final lastWorkoutA = exerciseGroups[a]!.reduce(
+        (curr, next) =>
+            curr.completedAt?.isAfter(next.completedAt ?? DateTime.now()) ??
+                false
+            ? curr
+            : next,
+      );
+      final lastWorkoutB = exerciseGroups[b]!.reduce(
+        (curr, next) =>
+            curr.completedAt?.isAfter(next.completedAt ?? DateTime.now()) ??
+                false
+            ? curr
+            : next,
+      );
+      return lastWorkoutB.completedAt?.compareTo(
+            lastWorkoutA.completedAt ?? DateTime.now(),
+          ) ??
+          0;
+    });
   }
 
   Widget _buildExerciseList(
@@ -202,10 +195,7 @@ class _HomePageState extends State<HomePage> with LocalizationMixin {
       itemBuilder: (context, index) {
         final exerciseName = sortedExercises[index];
         final workouts = exerciseGroups[exerciseName]!;
-        return ExerciseCard(
-          exerciseName: exerciseName,
-          workouts: workouts,
-        );
+        return ExerciseCard(exerciseName: exerciseName, workouts: workouts);
       },
     );
   }

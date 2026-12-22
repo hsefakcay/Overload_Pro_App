@@ -12,8 +12,9 @@ class ProfileDialogs {
         final l10n = context.l10n;
         final bmiText = NumberFormat('0.0', l10n.localeName).format(bmi);
         return AlertDialog(
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
           title: Text(
             l10n.bmiInfoTitle,
             style: context.titleMedium.copyWith(fontWeight: FontWeight.bold),
@@ -79,16 +80,10 @@ class ProfileDialogs {
           Container(
             width: 12,
             height: 12,
-            decoration: BoxDecoration(
-              color: color,
-              shape: BoxShape.circle,
-            ),
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
           ),
           const SizedBox(width: 8),
-          Text(
-            range,
-            style: context.bodyMedium,
-          ),
+          Text(range, style: context.bodyMedium),
           const Spacer(),
           Text(
             status,

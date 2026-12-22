@@ -57,7 +57,7 @@ class DatabaseHelper {
     }
   }
 
-//insert workout
+  //insert workout
   Future<int> insertWorkout(SetModel workout) async {
     final db = await database;
     final exercise = workout.exercise;
@@ -74,7 +74,8 @@ class DatabaseHelper {
       'weight': workout.weight,
       'sets': workout.reps,
       'reps': workout.reps,
-      'date': workout.completedAt?.toIso8601String() ??
+      'date':
+          workout.completedAt?.toIso8601String() ??
           DateTime.now().toIso8601String(),
       'notes': workout.notes,
       'setType': workout.setType.index,
@@ -86,7 +87,7 @@ class DatabaseHelper {
     );
   }
 
-//get workouts
+  //get workouts
   Future<List<SetModel>> getWorkouts() async {
     final db = await database;
     final List<Map<String, dynamic>> maps = await db.query('workouts');
@@ -117,17 +118,13 @@ class DatabaseHelper {
     });
   }
 
-//delete workout
+  //delete workout
   Future<int> deleteWorkout(String id) async {
     final db = await database;
-    return db.delete(
-      'workouts',
-      where: 'id = ?',
-      whereArgs: [id],
-    );
+    return db.delete('workouts', where: 'id = ?', whereArgs: [id]);
   }
 
-//update workout
+  //update workout
   Future<int> updateWorkout(SetModel workout) async {
     final db = await database;
     final exercise = workout.exercise;
@@ -144,16 +141,12 @@ class DatabaseHelper {
       'weight': workout.weight,
       'sets': workout.reps,
       'reps': workout.reps,
-      'date': workout.completedAt?.toIso8601String() ??
+      'date':
+          workout.completedAt?.toIso8601String() ??
           DateTime.now().toIso8601String(),
       'notes': workout.notes,
       'setType': workout.setType.index,
     };
-    return db.update(
-      'workouts',
-      row,
-      where: 'id = ?',
-      whereArgs: [workout.id],
-    );
+    return db.update('workouts', row, where: 'id = ?', whereArgs: [workout.id]);
   }
 }

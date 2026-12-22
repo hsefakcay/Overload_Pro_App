@@ -46,10 +46,7 @@ class _SearchFieldState extends State<SearchField> {
           listenable: _controller,
           builder: (context, _) => _controller.text.isEmpty
               ? const SizedBox.shrink()
-              : IconButton(
-                  icon: const Icon(AppIcons.clear),
-                  onPressed: _clear,
-                ),
+              : IconButton(icon: const Icon(AppIcons.clear), onPressed: _clear),
         ),
       ),
     );

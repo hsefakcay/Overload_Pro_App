@@ -21,9 +21,11 @@ class WorkoutExerciseModel extends Equatable {
     }
     return WorkoutExerciseModel(
       id: json['id']?.toString() ?? '',
-      exercise:
-          ExerciseModel.fromJson(json['exercise'] as Map<String, dynamic>?),
-      sets: (json['sets'] as List?)
+      exercise: ExerciseModel.fromJson(
+        json['exercise'] as Map<String, dynamic>?,
+      ),
+      sets:
+          (json['sets'] as List?)
               ?.map((e) => SetModel.fromJson(e as Map<String, dynamic>?))
               .toList() ??
           [],
