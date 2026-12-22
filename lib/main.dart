@@ -58,7 +58,7 @@ class MyApp extends StatelessWidget {
             themeMode: state is ThemeLoaded && state.isDarkMode
                 ? ThemeMode.dark
                 : ThemeMode.light,
-            initialRoute: AppRoutes.splash,
+            initialRoute: AppRoutes.main,
             routes: AppRoutes.routes,
             localizationsDelegates: const [
               AppLocalizations.delegate,

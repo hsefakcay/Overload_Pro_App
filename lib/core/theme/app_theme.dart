@@ -11,7 +11,6 @@ class AppTheme {
   const AppTheme._();
 
   static const Color primaryColor = Color(0xFF5B5BD6);
-  static const Color splashBackgroundColor = Color(0xFF15324e);
 
   /// Bundled variable font; supports the full Turkish alphabet.
   static const String fontFamily = 'PlusJakartaSans';

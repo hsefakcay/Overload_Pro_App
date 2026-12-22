@@ -1,0 +1,19 @@
+# Native launch screen, generated with:
+#   dart run flutter_native_splash:create
+# Shown by the OS until Flutter draws its first frame; there is no
+# Flutter-side splash screen. Colours match the app background
+# (AppTheme surface) so the switch to the first screen is seamless.
+#
+# When the logo is ready (design/brand/), add:
+#   image: assets/brand/splash_logo.png
+#   android_12: image: assets/brand/splash_logo_android12.png
+flutter_native_splash:
+  color: "#F6F7F9"
+  color_dark: "#121316"
+
+  android_12:
+    color: "#F6F7F9"
+    color_dark: "#121316"
+
+  fullscreen: false
+  web: false
