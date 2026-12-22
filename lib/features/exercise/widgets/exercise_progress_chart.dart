@@ -1,8 +1,14 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:overload_pro_app/core/constants/app_icons.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
+import 'package:overload_pro_app/core/utils/date_labels.dart';
+import 'package:overload_pro_app/core/utils/decimal_input.dart';
+import 'package:overload_pro_app/core/widgets/set_type_chip.dart';
+import 'package:overload_pro_app/features/exercise/domain/set_extremes.dart';
+import 'package:overload_pro_app/features/history/domain/exercise_history.dart';
 import 'package:overload_pro_app/product/models/set_model.dart';
 
 class ExerciseProgressChart extends StatefulWidget {
@@ -20,6 +26,9 @@ class ExerciseProgressChart extends StatefulWidget {
 
 class _ExerciseProgressChartState extends State<ExerciseProgressChart>
     with LocalizationMixin {
+  /// Index of the point whose details are shown; null when none is.
+  int? _selectedIndex;
+
   @override
   Widget build(BuildContext context) {
     if (widget.progressData.isEmpty) {
@@ -38,16 +47,57 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
             a.completedAt?.compareTo(b.completedAt ?? DateTime.now()) ?? 0,
       );
 
-    final maxY =
-        sortedData.map((e) => e.weight).reduce((a, b) => a > b ? a : b);
-    final minY =
-        sortedData.map((e) => e.weight).reduce((a, b) => a < b ? a : b);
+    final highest = heaviestSet(sortedData);
+    final lowest = lightestSet(sortedData);
+    final maxY = highest.weight;
+    final minY = lowest.weight;
+    final colors = Theme.of(context).colorScheme;
     final yMargin = (maxY - minY) * 0.2;
 
     // Adjust X-axis range for single data point
     final isSinglePoint = sortedData.length == 1;
     final effectiveMinX = isSinglePoint ? -0.5 : 0;
     final effectiveMaxX = isSinglePoint ? 0.5 : sortedData.length - 1.0;
+
+    final bar = LineChartBarData(
+      spots: sortedData.asMap().entries.map((entry) {
+        return FlSpot(
+          entry.key.toDouble(),
+          entry.value.weight,
+        );
+      }).toList(),
+      isCurved: true,
+      gradient: LinearGradient(
+        colors: [
+          Theme.of(context).colorScheme.primary,
+          Theme.of(context).colorScheme.primary,
+        ],
+      ),
+      barWidth: 3,
+      isStrokeCapRound: true,
+      dotData: FlDotData(
+        getDotPainter: (spot, percent, barData, index) {
+          return FlDotCirclePainter(
+            radius: context.lowValue / 1.3,
+            color: Theme.of(context).colorScheme.primary,
+            strokeWidth: 2,
+            strokeColor: Theme.of(context).scaffoldBackgroundColor,
+          );
+        },
+        checkToShowDot: (spot, barData) => true,
+      ),
+      belowBarData: BarAreaData(
+        show: true,
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Theme.of(context).colorScheme.primary.withValues(alpha: 0.3),
+            Theme.of(context).colorScheme.primary.withValues(alpha: 0),
+          ],
+        ),
+      ),
+    );
 
     return Column(
       children: [
@@ -108,8 +158,13 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
                       getTitlesWidget: (value, meta) {
                         if (value.toInt() >= 0 &&
                             value.toInt() < sortedData.length) {
-                          final date = sortedData[value.toInt()].completedAt;
-                          if (date != null) {
+                          final index = value.toInt();
+                          final date = sortedData[index].completedAt;
+                          // Several sets share a day; label the day once.
+                          final sameDayAsPrevious = index > 0 &&
+                              dayOf(sortedData[index - 1]) ==
+                                  dayOf(sortedData[index]);
+                          if (date != null && !sameDayAsPrevious) {
                             return Padding(
                               padding: EdgeInsets.only(top: context.lowValue),
                               child: Text(
@@ -155,70 +210,78 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
                 minY: minY - yMargin,
                 maxY: maxY + yMargin,
                 lineBarsData: [
-                  LineChartBarData(
-                    spots: sortedData.asMap().entries.map((entry) {
-                      return FlSpot(
-                        entry.key.toDouble(),
-                        entry.value.weight,
-                      );
-                    }).toList(),
-                    isCurved: true,
-                    gradient: LinearGradient(
-                      colors: [
-                        Theme.of(context).colorScheme.primary,
-                        Theme.of(context).colorScheme.primary,
-                      ],
-                    ),
-                    barWidth: 3,
-                    isStrokeCapRound: true,
-                    dotData: FlDotData(
-                      getDotPainter: (spot, percent, barData, index) {
-                        return FlDotCirclePainter(
-                          radius: context.lowValue / 1.3,
-                          color: Theme.of(context).colorScheme.primary,
-                          strokeWidth: 2,
-                          strokeColor:
-                              Theme.of(context).scaffoldBackgroundColor,
-                        );
-                      },
-                      checkToShowDot: (spot, barData) => true,
-                    ),
-                    belowBarData: BarAreaData(
-                      show: true,
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Theme.of(context)
-                              .colorScheme
-                              .primary
-                              .withValues(alpha: 0.3),
-                          Theme.of(context)
-                              .colorScheme
-                              .primary
-                              .withValues(alpha: 0),
-                        ],
-                      ),
-                    ),
+                  bar.copyWith(
+                    showingIndicators: [
+                      if (_selectedIndex case final index?) index,
+                    ],
                   ),
                 ],
+                showingTooltipIndicators: [
+                  if (_selectedIndex case final index?)
+                    ShowingTooltipIndicators([
+                      LineBarSpot(bar, 0, bar.spots[index]),
+                    ]),
+                ],
                 lineTouchData: LineTouchData(
+                  // Keep the details of the tapped point on screen instead of
+                  // only while the finger is down.
+                  handleBuiltInTouches: false,
+                  touchSpotThreshold: 32,
+                  touchCallback: (event, response) {
+                    if (event is! FlTapUpEvent &&
+                        event is! FlPanUpdateEvent &&
+                        event is! FlLongPressMoveUpdate) {
+                      return;
+                    }
+                    final spots = response?.lineBarSpots;
+                    final index = spots == null || spots.isEmpty
+                        ? null
+                        : spots.first.spotIndex;
+                    if (index != _selectedIndex) {
+                      setState(() => _selectedIndex = index);
+                    }
+                  },
                   touchTooltipData: LineTouchTooltipData(
-                    tooltipRoundedRadius: context.lowValue,
-                    tooltipPadding: context.paddingLow,
-                    tooltipMargin: context.lowValue,
+                    // Inverse surface: light box on the dark chart and the
+                    // other way round, so the text always has contrast.
+                    getTooltipColor: (_) => colors.inverseSurface,
+                    tooltipBorderRadius: BorderRadius.circular(12),
+                    tooltipPadding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
+                    tooltipMargin: 12,
+                    maxContentWidth: 180,
+                    fitInsideHorizontally: true,
+                    fitInsideVertically: true,
                     getTooltipItems: (List<LineBarSpot> touchedSpots) {
+                      final textColor = colors.onInverseSurface;
                       return touchedSpots.map((spot) {
-                        final index = spot.x.toInt();
-                        final setData = sortedData[index];
+                        final set = sortedData[spot.x.toInt()];
+                        final date = set.completedAt;
                         return LineTooltipItem(
-                          '${setData.weight.toStringAsFixed(1)} ${l10n.kg}\n'
-                          '${setData.reps} ${l10n.repFormat}\n'
-                          '${setData.setType.label(context.l10n)}',
-                          context.bodySmall.copyWith(
-                            color: Theme.of(context).colorScheme.onTertiary,
-                            fontWeight: FontWeight.bold,
+                          '${formatDecimal(set.weight, l10n.localeName)} '
+                          '${l10n.kg} × ${set.reps}',
+                          context.bodyLarge.copyWith(
+                            color: textColor,
+                            fontWeight: FontWeight.w800,
                           ),
+                          children: [
+                            TextSpan(
+                              text: '\n${set.setType.label(l10n)}',
+                              style: context.bodySmall.copyWith(
+                                color: textColor,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            if (date != null)
+                              TextSpan(
+                                text: '\n${dayLabel(date, l10n)}',
+                                style: context.bodySmall.copyWith(
+                                  color: textColor.withValues(alpha: 0.7),
+                                ),
+                              ),
+                          ],
                         );
                       }).toList();
                     },
@@ -249,68 +312,88 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
         ),
         Padding(
           padding: context.paddingMedium,
-          child: Container(
-            padding: context.paddingMedium,
-            decoration: BoxDecoration(
-              color:
-                  Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(context.lowValue),
-            ),
+          child: IntrinsicHeight(
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Column(
-                  children: [
-                    Text(
-                      l10n.highest,
-                      style: context.bodySmall.copyWith(
-                        color: Theme.of(context)
-                            .textTheme
-                            .bodySmall
-                            ?.color
-                            ?.withValues(alpha: 0.7),
-                      ),
-                    ),
-                    Text(
-                      '${maxY.toStringAsFixed(1)} kg',
-                      style: context.titleMedium.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: Theme.of(context).colorScheme.primary,
-                      ),
-                    ),
-                  ],
+                Expanded(
+                  child: _ExtremeSetCard(
+                    label: l10n.highest,
+                    icon: AppIcons.trendUp,
+                    accent: colors.primary,
+                    set: highest,
+                  ),
                 ),
-                Container(
-                  height: context.mediumValue * 2.5,
-                  width: 1,
-                  color: Theme.of(context).dividerColor.withValues(alpha: 0.2),
-                ),
-                Column(
-                  children: [
-                    Text(
-                      l10n.lowest,
-                      style: context.bodySmall.copyWith(
-                        color: Theme.of(context)
-                            .textTheme
-                            .bodySmall
-                            ?.color
-                            ?.withValues(alpha: 0.7),
-                      ),
-                    ),
-                    Text(
-                      '${minY.toStringAsFixed(1)} kg',
-                      style: context.titleMedium.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: Theme.of(context).colorScheme.primary,
-                      ),
-                    ),
-                  ],
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _ExtremeSetCard(
+                    label: l10n.lowest,
+                    icon: AppIcons.trendDown,
+                    accent: colors.onSurfaceVariant,
+                    set: lowest,
+                  ),
                 ),
               ],
             ),
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Highest or lowest set: weight × reps, set type and when it was done.
+class _ExtremeSetCard extends StatelessWidget {
+  const _ExtremeSetCard({
+    required this.label,
+    required this.icon,
+    required this.accent,
+    required this.set,
+  });
+
+  final String label;
+  final IconData icon;
+  final Color accent;
+  final SetModel set;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final colors = Theme.of(context).colorScheme;
+    final muted = context.bodySmall.copyWith(color: colors.onSurfaceVariant);
+    final date = set.completedAt;
+    final weight = formatDecimal(set.weight, l10n.localeName);
+
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(icon, size: 16, color: accent),
+                const SizedBox(width: 6),
+                Text(label, style: muted),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(
+              '$weight ${l10n.kg} × ${set.reps}',
+              style: context.titleMedium.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            const SizedBox(height: 8),
+            SetTypeChip(setType: set.setType),
+            if (date != null) ...[
+              const SizedBox(height: 6),
+              Text(dayLabel(date, l10n), style: muted),
+            ],
+          ],
+        ),
+      ),
     );
   }
 }
