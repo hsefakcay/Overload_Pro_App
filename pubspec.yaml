@@ -13,6 +13,7 @@ platforms:
 
 dependencies:
   cupertino_icons: ^1.0.2
+  cupertino_ui: ^1.1.8
   equatable: ^2.0.5 # Value equality
   fl_chart: ^0.71.0
   flutter:
@@ -24,6 +25,7 @@ dependencies:
   image_picker: ^1.0.7
   intl: ^0.20.2 # Formatting - Updated for flutter_localizations compatibility
   logger: ^2.5.0
+  material_ui: ^1.14.0
   path: ^1.8.3 # Path manipulation
   path_provider: ^2.1.1
   shared_preferences: ^2.2.2 # Local storage
