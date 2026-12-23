@@ -6,10 +6,13 @@ import 'package:overload_pro_app/product/models/set_model.dart';
 
 SetModel _set(String id, double weight, int reps, int day) => SetModel(
   id: id,
-  weight: weight,
+  weightKg: weight,
   reps: reps,
   setType: SetType.rir1_2,
-  exercise: const ExerciseModel(id: '5', name: 'Cable Crossover'),
+  exercise: const ExerciseModel(
+    id: 'cable_crossover',
+    nameEn: 'Cable Crossover',
+  ),
   completedAt: DateTime(2026, 12, day),
 );
 

@@ -22,7 +22,7 @@ class ExerciseHistory {
 
   /// Heaviest weight ever logged for this exercise.
   double get bestWeight =>
-      sets.map((set) => set.weight).reduce((a, b) => a > b ? a : b);
+      sets.map((set) => set.weightKg).reduce((a, b) => a > b ? a : b);
 }
 
 /// One training day of an exercise.
@@ -36,29 +36,20 @@ class HistoryDay {
   final List<SetModel> sets;
 }
 
-/// Key used to group sets of the same exercise: its id, or its name for old
-/// records saved without an id.
-String exerciseKey(ExerciseModel exercise) =>
-    exercise.id.isNotEmpty ? exercise.id : 'name:${exercise.name}';
-
-/// Midnight of the day [set] was logged; sets without a date count as oldest.
+/// Midnight of the day [set] was logged.
 DateTime dayOf(SetModel set) {
   final date = set.completedAt;
-  if (date == null) return DateTime(0);
   return DateTime(date.year, date.month, date.day);
 }
 
-int _newestFirst(SetModel a, SetModel b) {
-  final aDate = a.completedAt ?? DateTime(0);
-  final bDate = b.completedAt ?? DateTime(0);
-  return bDate.compareTo(aDate);
-}
+int _newestFirst(SetModel a, SetModel b) =>
+    b.completedAt.compareTo(a.completedAt);
 
 /// Groups [sets] by exercise. Exercises trained most recently come first.
 List<ExerciseHistory> groupSetsByExercise(Iterable<SetModel> sets) {
   final byExercise = <String, List<SetModel>>{};
   for (final set in sets) {
-    byExercise.putIfAbsent(exerciseKey(set.exercise), () => []).add(set);
+    byExercise.putIfAbsent(set.exercise.id, () => []).add(set);
   }
   final histories = [
     for (final group in byExercise.values)

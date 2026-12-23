@@ -15,25 +15,15 @@ class WorkoutStatisticsScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.statistics, style: context.titleMedium)),
       body: BlocBuilder<WorkoutBloc, WorkoutState>(
-        builder: (context, state) {
-          if (state is WorkoutLoading) {
-            return const Center(child: CircularProgressIndicator());
-          }
-
-          if (state is WorkoutError) {
-            return Center(
-              child: Text(state.message, style: context.bodyMedium),
-            );
-          }
-
-          if (state is WorkoutLoaded) {
-            return SingleChildScrollView(
-              padding: context.paddingMedium,
-              child: WorkoutStatisticsCard(workoutSets: state.workoutSets),
-            );
-          }
-
-          return const SizedBox.shrink();
+        builder: (context, state) => switch (state) {
+          WorkoutLoading() => const Center(child: CircularProgressIndicator()),
+          WorkoutError(:final message) => Center(
+            child: Text(message, style: context.bodyMedium),
+          ),
+          WorkoutLoaded(:final sets) => SingleChildScrollView(
+            padding: context.paddingMedium,
+            child: WorkoutStatisticsCard(sets: sets),
+          ),
         },
       ),
     );

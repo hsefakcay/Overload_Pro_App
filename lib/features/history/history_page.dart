@@ -36,7 +36,7 @@ class HistoryPage extends StatelessWidget {
             return const Center(child: CircularProgressIndicator());
           }
 
-          final histories = groupSetsByExercise(state.workoutSets);
+          final histories = groupSetsByExercise(state.sets);
           if (histories.isEmpty) {
             return Center(
               child: Text(
@@ -73,7 +73,7 @@ class _ExerciseHistoryCard extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final lastSet = history.lastSet;
     final date = lastSet.completedAt;
-    final weight = formatDecimal(lastSet.weight, l10n.localeName);
+    final weight = formatDecimal(lastSet.weightKg, l10n.localeName);
     final mutedStyle = context.bodySmall.copyWith(
       color: colors.onSurfaceVariant,
     );
@@ -104,7 +104,7 @@ class _ExerciseHistoryCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      history.exercise.name,
+                      history.exercise.nameIn(l10n.localeName),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: context.titleSmall.copyWith(
@@ -138,7 +138,7 @@ class _ExerciseHistoryCard extends StatelessWidget {
                         Expanded(
                           child: Text(
                             [
-                              if (date != null) dayLabel(date, l10n),
+                              dayLabel(date, l10n),
                               l10n.setCount(history.lastSessionSets.length),
                             ].join(' · '),
                             maxLines: 1,

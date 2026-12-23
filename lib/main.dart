@@ -1,6 +1,3 @@
-import 'dart:io';
-
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:overload_pro_app/core/constants/app_constants.dart';
@@ -8,20 +5,13 @@ import 'package:overload_pro_app/core/generated/l10n/app_localizations.dart';
 import 'package:overload_pro_app/core/router/app_routes.dart';
 import 'package:overload_pro_app/core/theme/app_theme.dart';
 import 'package:overload_pro_app/core/theme/theme_bloc.dart';
-import 'package:overload_pro_app/features/workout/data/repositories/workout_repository_impl.dart';
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_bloc.dart';
-import 'package:overload_pro_app/product/database/database_helper.dart';
+import 'package:overload_pro_app/features/workout/presentation/bloc/workout_event.dart';
 import 'package:overload_pro_app/product/di/locator.dart';
 import 'package:overload_pro_app/product/init/app_init.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> main() async {
-  // Platform kontrolü
-  if (!Platform.isAndroid && !Platform.isIOS) {
-    await SystemNavigator.pop();
-    return;
-  }
-
   await AppInit.init();
   await setupLocator();
   runApp(const MyApp());
@@ -36,7 +26,7 @@ class MyApp extends StatelessWidget {
       providers: [
         BlocProvider<WorkoutBloc>(
           create: (context) =>
-              WorkoutBloc(WorkoutRepositoryImpl(DatabaseHelper())),
+              WorkoutBloc(locator())..add(const WorkoutSubscriptionRequested()),
         ),
         BlocProvider<ThemeBloc>(
           create: (context) =>

@@ -1,0 +1,395 @@
+{
+  "version": 1,
+  "exercises": [
+    {
+      "slug": "bench_press",
+      "nameEn": "Bench Press",
+      "nameTr": "Bench Press",
+      "muscleGroup": "chest",
+      "equipment": "barbell",
+      "imageAsset": "assets/exercises/bench_press.webp",
+      "legacyIds": [
+        "1"
+      ]
+    },
+    {
+      "slug": "incline_bench_press",
+      "nameEn": "Incline Bench Press",
+      "nameTr": "Incline Bench Press",
+      "muscleGroup": "chest",
+      "equipment": "barbell",
+      "legacyIds": [
+        "2"
+      ]
+    },
+    {
+      "slug": "decline_bench_press",
+      "nameEn": "Decline Bench Press",
+      "nameTr": "Decline Bench Press",
+      "muscleGroup": "chest",
+      "equipment": "barbell",
+      "legacyIds": [
+        "3"
+      ]
+    },
+    {
+      "slug": "dumbbell_fly",
+      "nameEn": "Dumbbell Fly",
+      "nameTr": "Dumbbell Fly",
+      "muscleGroup": "chest",
+      "equipment": "dumbbell",
+      "legacyIds": [
+        "4"
+      ]
+    },
+    {
+      "slug": "cable_crossover",
+      "nameEn": "Cable Crossover",
+      "nameTr": "Cable Crossover",
+      "muscleGroup": "chest",
+      "equipment": "cable",
+      "imageAsset": "assets/exercises/cable_crossover.webp",
+      "legacyIds": [
+        "5"
+      ]
+    },
+    {
+      "slug": "incline_dumbbell_press",
+      "nameEn": "Incline Dumbbell Press",
+      "nameTr": "Incline Dumbbell Press",
+      "muscleGroup": "chest",
+      "equipment": "dumbbell",
+      "imageAsset": "assets/exercises/incline_dumbbell_press.webp",
+      "legacyIds": [
+        "36"
+      ]
+    },
+    {
+      "slug": "machine_chest_press",
+      "nameEn": "Machine Chest Press",
+      "nameTr": "Makinede Göğüs Press",
+      "muscleGroup": "chest",
+      "equipment": "machine",
+      "imageAsset": "assets/exercises/machine_chest_press.webp",
+      "legacyIds": [
+        "37"
+      ]
+    },
+    {
+      "slug": "pec_deck",
+      "nameEn": "Pec Deck",
+      "nameTr": "Pec Deck",
+      "muscleGroup": "chest",
+      "equipment": "machine",
+      "imageAsset": "assets/exercises/pec_deck.webp",
+      "legacyIds": [
+        "38"
+      ]
+    },
+    {
+      "slug": "lat_pulldown",
+      "nameEn": "Lat Pulldown",
+      "nameTr": "Lat Pulldown",
+      "muscleGroup": "back",
+      "equipment": "cable",
+      "imageAsset": "assets/exercises/lat_pulldown.webp",
+      "legacyIds": [
+        "6"
+      ]
+    },
+    {
+      "slug": "barbell_row",
+      "nameEn": "Barbell Row",
+      "nameTr": "Barbell Row",
+      "muscleGroup": "back",
+      "equipment": "barbell",
+      "imageAsset": "assets/exercises/barbell_row.webp",
+      "legacyIds": [
+        "7"
+      ]
+    },
+    {
+      "slug": "seated_cable_row",
+      "nameEn": "Seated Cable Row",
+      "nameTr": "Oturarak Kablo Row",
+      "muscleGroup": "back",
+      "equipment": "cable",
+      "legacyIds": [
+        "8"
+      ]
+    },
+    {
+      "slug": "pull_up",
+      "nameEn": "Pull-up",
+      "nameTr": "Barfiks",
+      "muscleGroup": "back",
+      "equipment": "bodyweight",
+      "legacyIds": [
+        "9"
+      ]
+    },
+    {
+      "slug": "t_bar_row",
+      "nameEn": "T-Bar Row",
+      "nameTr": "T-Bar Row",
+      "muscleGroup": "back",
+      "equipment": "barbell",
+      "legacyIds": [
+        "10"
+      ]
+    },
+    {
+      "slug": "squat",
+      "nameEn": "Squat",
+      "nameTr": "Squat",
+      "muscleGroup": "legs",
+      "equipment": "barbell",
+      "legacyIds": [
+        "11"
+      ]
+    },
+    {
+      "slug": "leg_press",
+      "nameEn": "Leg Press",
+      "nameTr": "Leg Press",
+      "muscleGroup": "legs",
+      "equipment": "machine",
+      "legacyIds": [
+        "12"
+      ]
+    },
+    {
+      "slug": "romanian_deadlift",
+      "nameEn": "Romanian Deadlift",
+      "nameTr": "Romanian Deadlift",
+      "muscleGroup": "legs",
+      "equipment": "barbell",
+      "legacyIds": [
+        "13"
+      ]
+    },
+    {
+      "slug": "leg_extension",
+      "nameEn": "Leg Extension",
+      "nameTr": "Leg Extension",
+      "muscleGroup": "legs",
+      "equipment": "machine",
+      "legacyIds": [
+        "14"
+      ]
+    },
+    {
+      "slug": "leg_curl",
+      "nameEn": "Leg Curl",
+      "nameTr": "Leg Curl",
+      "muscleGroup": "legs",
+      "equipment": "machine",
+      "legacyIds": [
+        "15"
+      ]
+    },
+    {
+      "slug": "military_press",
+      "nameEn": "Military Press",
+      "nameTr": "Military Press",
+      "muscleGroup": "shoulders",
+      "equipment": "barbell",
+      "legacyIds": [
+        "16"
+      ]
+    },
+    {
+      "slug": "dumbbell_lateral_raise",
+      "nameEn": "Lateral Raise",
+      "nameTr": "Yana Açış (Lateral Raise)",
+      "muscleGroup": "shoulders",
+      "equipment": "dumbbell",
+      "imageAsset": "assets/exercises/dumbbell_lateral_raise.webp",
+      "legacyIds": [
+        "17"
+      ]
+    },
+    {
+      "slug": "front_raise",
+      "nameEn": "Front Raise",
+      "nameTr": "Öne Kaldırış (Front Raise)",
+      "muscleGroup": "shoulders",
+      "equipment": "dumbbell",
+      "legacyIds": [
+        "18"
+      ]
+    },
+    {
+      "slug": "face_pull",
+      "nameEn": "Face Pull",
+      "nameTr": "Face Pull",
+      "muscleGroup": "shoulders",
+      "equipment": "cable",
+      "legacyIds": [
+        "19"
+      ]
+    },
+    {
+      "slug": "reverse_fly",
+      "nameEn": "Reverse Fly",
+      "nameTr": "Reverse Fly",
+      "muscleGroup": "shoulders",
+      "equipment": "dumbbell",
+      "legacyIds": [
+        "20"
+      ]
+    },
+    {
+      "slug": "machine_shoulder_press",
+      "nameEn": "Machine Shoulder Press",
+      "nameTr": "Makinede Omuz Press",
+      "muscleGroup": "shoulders",
+      "equipment": "machine",
+      "imageAsset": "assets/exercises/machine_shoulder_press.webp",
+      "legacyIds": [
+        "39"
+      ]
+    },
+    {
+      "slug": "barbell_curl",
+      "nameEn": "Barbell Curl",
+      "nameTr": "Barbell Curl",
+      "muscleGroup": "arms",
+      "equipment": "barbell",
+      "imageAsset": "assets/exercises/barbell_curl.webp",
+      "legacyIds": [
+        "21"
+      ]
+    },
+    {
+      "slug": "tricep_pushdown",
+      "nameEn": "Tricep Pushdown",
+      "nameTr": "Triceps Pushdown",
+      "muscleGroup": "arms",
+      "equipment": "cable",
+      "legacyIds": [
+        "22"
+      ]
+    },
+    {
+      "slug": "hammer_curl",
+      "nameEn": "Hammer Curl",
+      "nameTr": "Hammer Curl",
+      "muscleGroup": "arms",
+      "equipment": "dumbbell",
+      "legacyIds": [
+        "23"
+      ]
+    },
+    {
+      "slug": "skull_crusher",
+      "nameEn": "Skull Crusher",
+      "nameTr": "Skull Crusher",
+      "muscleGroup": "arms",
+      "equipment": "barbell",
+      "legacyIds": [
+        "24"
+      ]
+    },
+    {
+      "slug": "preacher_curl",
+      "nameEn": "Preacher Curl",
+      "nameTr": "Preacher Curl",
+      "muscleGroup": "arms",
+      "equipment": "barbell",
+      "legacyIds": [
+        "25"
+      ]
+    },
+    {
+      "slug": "crunch",
+      "nameEn": "Crunch",
+      "nameTr": "Mekik (Crunch)",
+      "muscleGroup": "abs",
+      "equipment": "bodyweight",
+      "legacyIds": [
+        "26"
+      ]
+    },
+    {
+      "slug": "russian_twist",
+      "nameEn": "Russian Twist",
+      "nameTr": "Russian Twist",
+      "muscleGroup": "abs",
+      "equipment": "bodyweight",
+      "legacyIds": [
+        "28"
+      ]
+    },
+    {
+      "slug": "leg_raise",
+      "nameEn": "Leg Raise",
+      "nameTr": "Bacak Kaldırma",
+      "muscleGroup": "abs",
+      "equipment": "bodyweight",
+      "legacyIds": [
+        "29"
+      ]
+    },
+    {
+      "slug": "cable_woodchopper",
+      "nameEn": "Cable Woodchopper",
+      "nameTr": "Kablo Woodchopper",
+      "muscleGroup": "abs",
+      "equipment": "cable",
+      "legacyIds": [
+        "30"
+      ]
+    },
+    {
+      "slug": "hip_thrust",
+      "nameEn": "Hip Thrust",
+      "nameTr": "Hip Thrust",
+      "muscleGroup": "glutes",
+      "equipment": "barbell",
+      "legacyIds": [
+        "31"
+      ]
+    },
+    {
+      "slug": "glute_bridge",
+      "nameEn": "Glute Bridge",
+      "nameTr": "Glute Bridge",
+      "muscleGroup": "glutes",
+      "equipment": "bodyweight",
+      "legacyIds": [
+        "32"
+      ]
+    },
+    {
+      "slug": "bulgarian_split_squat",
+      "nameEn": "Bulgarian Split Squat",
+      "nameTr": "Bulgarian Split Squat",
+      "muscleGroup": "glutes",
+      "equipment": "dumbbell",
+      "legacyIds": [
+        "33"
+      ]
+    },
+    {
+      "slug": "cable_kickback",
+      "nameEn": "Cable Kickback",
+      "nameTr": "Kablo Kickback",
+      "muscleGroup": "glutes",
+      "equipment": "cable",
+      "legacyIds": [
+        "34"
+      ]
+    },
+    {
+      "slug": "side_leg_raise",
+      "nameEn": "Side Leg Raise",
+      "nameTr": "Yana Bacak Kaldırma",
+      "muscleGroup": "glutes",
+      "equipment": "bodyweight",
+      "legacyIds": [
+        "35"
+      ]
+    }
+  ]
+}

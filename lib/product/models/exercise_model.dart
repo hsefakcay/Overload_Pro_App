@@ -1,63 +1,51 @@
-import 'package:flutter/foundation.dart';
+import 'package:equatable/equatable.dart';
+import 'package:overload_pro_app/core/enums/equipment.dart';
+import 'package:overload_pro_app/core/enums/muscle_group.dart';
 
-@immutable
-class ExerciseModel {
+/// An exercise from the built-in catalogue or added by the user.
+class ExerciseModel extends Equatable {
   const ExerciseModel({
     required this.id,
-    required this.name,
-    this.description,
-    this.imageUrl,
-    this.videoUrl,
+    required this.nameEn,
+    this._nameTr,
     this.muscleGroup,
     this.equipment,
+    this.imageAsset,
+    this.imagePath,
     this.isCustom = false,
+    this.archivedAt,
   });
 
-  factory ExerciseModel.fromJson(Map<String, dynamic>? json) {
-    if (json == null) {
-      throw ArgumentError(
-        'A null value cannot be used to construct ExerciseModel',
-      );
-    }
-    return ExerciseModel(
-      id: json['id']?.toString() ?? '',
-      name: json['name']?.toString() ?? '',
-      description: json['description']?.toString(),
-      imageUrl: json['imageUrl']?.toString(),
-      videoUrl: json['videoUrl']?.toString(),
-      muscleGroup: json['muscleGroup']?.toString(),
-      equipment: json['equipment']?.toString(),
-      isCustom: json['isCustom'] as bool? ?? false,
-    );
-  }
   final String id;
-  final String name;
-  final String? description;
-  final String? imageUrl;
-  final String? videoUrl;
-  final String? muscleGroup;
-  final String? equipment;
+  final String nameEn;
+  final String? _nameTr;
+  final MuscleGroup? muscleGroup;
+  final Equipment? equipment;
+
+  /// Bundled image path, `assets/exercises/<slug>.webp`.
+  final String? imageAsset;
+
+  /// User image relative to the app documents directory.
+  final String? imagePath;
   final bool isCustom;
+  final DateTime? archivedAt;
 
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'name': name,
-      'description': description,
-      'imageUrl': imageUrl,
-      'videoUrl': videoUrl,
-      'muscleGroup': muscleGroup,
-      'equipment': equipment,
-      'isCustom': isCustom,
-    };
-  }
+  String get nameTr => _nameTr ?? nameEn;
+
+  /// Name in the language of [languageCode] (`tr` or `en`).
+  String nameIn(String languageCode) =>
+      languageCode.startsWith('tr') ? nameTr : nameEn;
 
   @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is ExerciseModel && other.id == id;
-  }
-
-  @override
-  int get hashCode => id.hashCode;
+  List<Object?> get props => [
+    id,
+    nameEn,
+    _nameTr,
+    muscleGroup,
+    equipment,
+    imageAsset,
+    imagePath,
+    isCustom,
+    archivedAt,
+  ];
 }
