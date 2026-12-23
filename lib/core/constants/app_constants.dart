@@ -1,26 +1,9 @@
-class AppConstants {
-  const AppConstants._();
-
-  // App
+/// App-wide constants.
+abstract final class AppConstants {
   static const String appName = 'Overload Pro';
-  static const String appVersion = '1.0.0';
 
-  // Navigation
-  static const String homeView = '/home';
-  static const String profileView = '/profile';
-  static const String workoutView = '/workout';
-
-  // Network
-  static const int timeoutDuration = 30000; // milliseconds
-
-  // Padding & Radius
-  static const double paddingXS = 4;
-  static const double paddingS = 8;
   static const double paddingM = 16;
   static const double paddingL = 24;
-  static const double paddingXL = 32;
 
-  static const double radiusS = 4;
-  static const double radiusM = 8;
   static const double radiusL = 16;
 }

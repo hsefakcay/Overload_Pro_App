@@ -8,17 +8,16 @@ class AppInit {
   static Future<void> init() async {
     WidgetsFlutterBinding.ensureInitialized();
 
-    // Set preferred orientations
     await SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitUp,
       DeviceOrientation.portraitDown,
     ]);
 
-    // Set system UI overlay style
+    // Draw behind the system bars; app bars pick the icon brightness that
+    // matches the theme.
     SystemChrome.setSystemUIOverlayStyle(
       const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
-        statusBarIconBrightness: Brightness.dark,
         systemNavigationBarColor: Colors.transparent,
       ),
     );
