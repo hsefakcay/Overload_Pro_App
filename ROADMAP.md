@@ -66,6 +66,8 @@ Salon/makine ayrımı, hesap/giriş, bulut senkronu, sosyal özellikler, yapay z
 - `sets`: id, logId, orderIndex, weightKg, reps, setType (normal, warmUp, dropSet, failure), rir?
 - İndeksler: `exercise_logs(exerciseId, performedAt)`, `sets(logId)`
 - Türetilen (saklanmaz, sorgu/saf Dart ile): rekor ağırlık, rekor tekrar, tahmini 1RM (Epley), son kayıt, toplam hacim
+- `user_profile` (tek satır): name?, heightCm?, targetWeightKg?, birthDate?, photoPath? (göreli)
+- `body_weights`: id, weightKg, measuredAt, note?
 - Ayarlar (`shared_preferences`): birim kg/lb, tema, dil
 
 ---
@@ -90,12 +92,14 @@ Salon/makine ayrımı, hesap/giriş, bulut senkronu, sosyal özellikler, yapay z
 
 ## Faz 1 — Drift ve yeni veri katmanı (25 Aralık – 1 Ocak)
 
-- [ ] `sqflite` / `DatabaseHelper` kaldır, Drift kur; yukarıdaki şema v1
-- [ ] Repository arayüzleri (domain) + Drift implementasyonları (data); UI doğrudan DB'ye erişmesin
-- [ ] Sorgular: egzersiz arama/filtre, son kayıt, egzersizin tüm kayıtları (setleriyle), rekorlar, son çalışılan egzersizler
-- [ ] Saf Dart: `RecordCalculator` (rekor ağırlık/tekrar, Epley 1RM, hacim) + unit testler
-- [ ] Migration test altyapısı (`drift_dev schema dump` + şema testleri) — v1'den itibaren her şema değişikliği testli
-- [ ] Repository testleri (in-memory Drift)
+- [x] `sqflite` / `DatabaseHelper` kaldır, Drift kur; yukarıdaki şema v1 (setlerde `note` ve `completedAt` de var; eski veri ilk açılışta tek seferlik taşınır, eski dosya `*.imported` olarak saklanır)
+- [x] Repository arayüzleri (domain) + Drift implementasyonları (data); UI doğrudan DB'ye erişmesin
+- [x] Sorgular: egzersiz arama/filtre, son kayıt, egzersizin tüm kayıtları (setleriyle), rekorlar, son çalışılan egzersizler (`watchSets()` akışı + saf Dart gruplama/rekor fonksiyonları)
+- [x] Saf Dart: `RecordCalculator` (rekor ağırlık/tekrar, Epley 1RM, hacim) + unit testler
+- [x] Migration test altyapısı (`drift_dev schema dump` + şema testleri) — v1'den itibaren her şema değişikliği testli
+- [x] Repository testleri (in-memory Drift)
+- [ ] Profil ve vücut ağırlığı kayıtları `shared_preferences`'tan Drift'e taşınsın (yedeğe girsin, büyüyen veri JSON metninde durmasın); mevcut veri ilk açılışta tek seferlik aktarılır. `shared_preferences` yalnızca ayarlar için kalır
+- [ ] Profil fotoğrafı `tmp` içindeki mutlak yol yerine belgeler klasörüne kopyalanıp göreli yolla saklansın
 
 ## Faz 2 — Egzersiz kütüphanesi ve görseller (2–6 Ocak)
 

@@ -37,7 +37,8 @@ assets/
 └── data/       # exercises_seed.json
 ```
 
-- **Veritabanı:** Drift (SQLite). `sqflite` / eski `DatabaseHelper` kaldırılıyor (ROADMAP Faz 1). Şema ve tablolar ROADMAP'teki "Veri modeli" bölümünde.
+- **Veritabanı:** Drift (SQLite), `lib/product/database/` (tablolar `tables.dart`, veritabanı `app_database.dart`). Şema ROADMAP'teki "Veri modeli" bölümünde. Şema değişince `dart run drift_dev make-migrations` ile yeni sürüm `drift_schemas/` altına dökülür ve `test/drift/` altında migration testi yazılır.
+- **Hazır egzersizler:** `assets/data/exercises_seed.json`. Her açılışta yeni egzersizler eklenir, var olanların adı, kas grubu, ekipmanı ve görseli güncellenir (kullanıcı verisine dokunulmaz). Hazır egzersizin `id`'si `slug`'ıdır.
 - **State:** flutter_bloc. Basit ekranlarda Cubit, karmaşık akışlarda Bloc. Liste ve geçmiş ekranları Drift `watch()` akışlarını dinler. Başka bir state management paketi ekleme.
 - **DI:** get_it (`product/di/locator.dart`).
 - **Katmanlar:** domain (repository arayüzleri, saf modeller) ← data (Drift implementasyonları) ← presentation. UI doğrudan veritabanına erişmez.
