@@ -34,9 +34,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get muscleGroupGlutes => 'Glutes';
 
   @override
-  String get categorySelectHint => 'Select Category';
-
-  @override
   String get categoryLabel => 'Category';
 
   @override
@@ -70,22 +67,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noWorkouts => 'No exercises added yet';
 
   @override
-  String get kgFormat => 'kg';
-
-  @override
-  String get setFormat => 'set';
-
-  @override
-  String get repFormat => 'rep';
-
-  @override
-  String get addWorkout => 'Add New Exercise';
-
-  @override
   String get exerciseName => 'Exercise Name';
-
-  @override
-  String get exerciseHint => 'Ex: Squat, Bench Press';
 
   @override
   String get weight => 'Weight';
@@ -95,9 +77,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sets => 'Number of Sets';
-
-  @override
-  String get setsHint => 'Ex: 3';
 
   @override
   String get reps => 'Number of Reps';
@@ -115,19 +94,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get category => 'Category';
 
   @override
-  String get selectCategory => 'Select Category';
-
-  @override
   String get selectExercise => 'Select Exercise';
 
   @override
-  String get selectExerciseFirst => 'Please select an exercise first';
-
-  @override
   String get setType => 'Set Type';
-
-  @override
-  String get selectSetType => 'Select Set Type';
 
   @override
   String get historyTitle => 'Workout History';
@@ -136,13 +106,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noHistory => 'No workout history found';
 
   @override
-  String get profileTitle => 'Profile';
-
-  @override
   String get statistics => 'Statistics';
-
-  @override
-  String get totalWorkouts => 'Total Workouts';
 
   @override
   String get mostUsedExercise => 'Most Used Exercise';
@@ -164,9 +128,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noExercisesFound => 'No exercises found';
-
-  @override
-  String get required => 'This field is required';
 
   @override
   String get kg => 'kg';
@@ -202,9 +163,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get height => 'Height';
-
-  @override
-  String get personalInfo => 'Personal Info';
 
   @override
   String get weightTracking => 'Weight Tracking';
@@ -277,9 +235,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get biggestGain => 'Biggest Weight Gain';
 
   @override
-  String get seeWeightHistory => 'View weight history';
-
-  @override
   String get editProfile => 'Edit Profile';
 
   @override
@@ -293,13 +248,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get heightCmLabel => 'Height (cm)';
-
-  @override
-  String get deleteWorkoutTitle => 'Delete Workout';
-
-  @override
-  String get deleteWorkoutMessage =>
-      'Are you sure you want to delete this workout?';
 
   @override
   String get close => 'Close';

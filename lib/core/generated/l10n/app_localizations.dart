@@ -143,12 +143,6 @@ abstract class AppLocalizations {
   /// **'Glutes'**
   String get muscleGroupGlutes;
 
-  /// Hint text for category selection
-  ///
-  /// In en, this message translates to:
-  /// **'Select Category'**
-  String get categorySelectHint;
-
   /// Label for category field
   ///
   /// In en, this message translates to:
@@ -215,41 +209,11 @@ abstract class AppLocalizations {
   /// **'No exercises added yet'**
   String get noWorkouts;
 
-  /// Weight unit format
-  ///
-  /// In en, this message translates to:
-  /// **'kg'**
-  String get kgFormat;
-
-  /// Set unit format
-  ///
-  /// In en, this message translates to:
-  /// **'set'**
-  String get setFormat;
-
-  /// Repetition unit format
-  ///
-  /// In en, this message translates to:
-  /// **'rep'**
-  String get repFormat;
-
-  /// Button text for adding a new exercise
-  ///
-  /// In en, this message translates to:
-  /// **'Add New Exercise'**
-  String get addWorkout;
-
   /// Label for exercise name input
   ///
   /// In en, this message translates to:
   /// **'Exercise Name'**
   String get exerciseName;
-
-  /// Hint text for exercise name input
-  ///
-  /// In en, this message translates to:
-  /// **'Ex: Squat, Bench Press'**
-  String get exerciseHint;
 
   /// Label for weight input
   ///
@@ -268,12 +232,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Number of Sets'**
   String get sets;
-
-  /// Hint text for sets input
-  ///
-  /// In en, this message translates to:
-  /// **'Ex: 3'**
-  String get setsHint;
 
   /// Label for reps input
   ///
@@ -305,35 +263,17 @@ abstract class AppLocalizations {
   /// **'Category'**
   String get category;
 
-  /// Prompt for category selection
-  ///
-  /// In en, this message translates to:
-  /// **'Select Category'**
-  String get selectCategory;
-
   /// Prompt for exercise selection
   ///
   /// In en, this message translates to:
   /// **'Select Exercise'**
   String get selectExercise;
 
-  /// Message shown when exercise needs to be selected
-  ///
-  /// In en, this message translates to:
-  /// **'Please select an exercise first'**
-  String get selectExerciseFirst;
-
   /// Label for set type selection
   ///
   /// In en, this message translates to:
   /// **'Set Type'**
   String get setType;
-
-  /// Prompt for set type selection
-  ///
-  /// In en, this message translates to:
-  /// **'Select Set Type'**
-  String get selectSetType;
 
   /// Title for the history screen
   ///
@@ -347,23 +287,11 @@ abstract class AppLocalizations {
   /// **'No workout history found'**
   String get noHistory;
 
-  /// Title for the profile screen
-  ///
-  /// In en, this message translates to:
-  /// **'Profile'**
-  String get profileTitle;
-
   /// Label for statistics section
   ///
   /// In en, this message translates to:
   /// **'Statistics'**
   String get statistics;
-
-  /// Label for total workouts statistic
-  ///
-  /// In en, this message translates to:
-  /// **'Total Workouts'**
-  String get totalWorkouts;
 
   /// Label for most used exercise statistic
   ///
@@ -406,12 +334,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No exercises found'**
   String get noExercisesFound;
-
-  /// Generic required field message
-  ///
-  /// In en, this message translates to:
-  /// **'This field is required'**
-  String get required;
 
   /// Weight unit abbreviation
   ///
@@ -472,12 +394,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Height'**
   String get height;
-
-  /// Title for personal information section
-  ///
-  /// In en, this message translates to:
-  /// **'Personal Info'**
-  String get personalInfo;
 
   /// Label for weight tracking section
   ///
@@ -605,12 +521,6 @@ abstract class AppLocalizations {
   /// **'Biggest Weight Gain'**
   String get biggestGain;
 
-  /// No description provided for @seeWeightHistory.
-  ///
-  /// In en, this message translates to:
-  /// **'View weight history'**
-  String get seeWeightHistory;
-
   /// No description provided for @editProfile.
   ///
   /// In en, this message translates to:
@@ -640,18 +550,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Height (cm)'**
   String get heightCmLabel;
-
-  /// No description provided for @deleteWorkoutTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete Workout'**
-  String get deleteWorkoutTitle;
-
-  /// No description provided for @deleteWorkoutMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Are you sure you want to delete this workout?'**
-  String get deleteWorkoutMessage;
 
   /// No description provided for @close.
   ///
