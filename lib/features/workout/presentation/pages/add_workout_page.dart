@@ -9,8 +9,6 @@ import 'package:overload_pro_app/features/history/domain/exercise_history.dart';
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_bloc.dart';
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_event.dart';
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_state.dart';
-import 'package:overload_pro_app/features/workout/presentation/widgets/custom_dropdown.dart';
-import 'package:overload_pro_app/features/workout/presentation/widgets/custom_text_field.dart';
 import 'package:overload_pro_app/product/models/exercise_model.dart';
 import 'package:overload_pro_app/product/models/set_model.dart';
 import 'package:uuid/uuid.dart';
@@ -101,10 +99,12 @@ class _AddWorkoutPageState extends State<AddWorkoutPage> {
             children: [
               _ExerciseSummary(exercise: widget.exercise, history: _history),
               const SizedBox(height: 20),
-              CustomTextField(
+              TextFormField(
                 controller: _weightController,
-                labelText: '${l10n.weight} (${l10n.kg})',
-                hintText: l10n.weightHint,
+                decoration: InputDecoration(
+                  labelText: '${l10n.weight} (${l10n.kg})',
+                  hintText: l10n.weightHint,
+                ),
                 keyboardType: const TextInputType.numberWithOptions(
                   decimal: true,
                 ),
@@ -119,10 +119,12 @@ class _AddWorkoutPageState extends State<AddWorkoutPage> {
                 },
               ),
               const SizedBox(height: 16),
-              CustomTextField(
+              TextFormField(
                 controller: _repsController,
-                labelText: l10n.reps,
-                hintText: l10n.repsHint,
+                decoration: InputDecoration(
+                  labelText: l10n.reps,
+                  hintText: l10n.repsHint,
+                ),
                 keyboardType: TextInputType.number,
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
@@ -135,10 +137,9 @@ class _AddWorkoutPageState extends State<AddWorkoutPage> {
                 },
               ),
               const SizedBox(height: 16),
-              CustomDropdown<SetType>(
-                value: _selectedSetType,
-                labelText: l10n.setType,
-                hintText: l10n.selectSetType,
+              DropdownButtonFormField<SetType>(
+                initialValue: _selectedSetType,
+                decoration: InputDecoration(labelText: l10n.setType),
                 items: [
                   for (final type in SetType.values)
                     DropdownMenuItem(
@@ -152,10 +153,12 @@ class _AddWorkoutPageState extends State<AddWorkoutPage> {
                 menuMaxHeight: context.height * 0.3,
               ),
               const SizedBox(height: 16),
-              CustomTextField(
+              TextFormField(
                 controller: _notesController,
-                labelText: l10n.notes,
-                hintText: l10n.notesHint,
+                decoration: InputDecoration(
+                  labelText: l10n.notes,
+                  hintText: l10n.notesHint,
+                ),
                 maxLines: 3,
               ),
               const SizedBox(height: 24),
