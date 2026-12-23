@@ -1,7 +1,3 @@
-// ProfilePage'dan dışarı taşınan widgetlar:
-// - ProfileView, _ProfileContent, _ProfileActions, _ProfileActionCard,
-//   _ThemeToggleCard, _ErrorView, _LoadingView, WeightHistoryPage
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:overload_pro_app/core/constants/app_icons.dart';
@@ -12,13 +8,14 @@ import 'package:overload_pro_app/core/theme/theme_bloc.dart';
 import 'package:overload_pro_app/features/profile/bloc/profile_bloc.dart';
 import 'package:overload_pro_app/features/profile/bloc/profile_event.dart';
 import 'package:overload_pro_app/features/profile/bloc/profile_state.dart';
+import 'package:overload_pro_app/features/profile/domain/profile_repository.dart';
 import 'package:overload_pro_app/features/profile/presentation/dialogs/profile_dialogs.dart';
 import 'package:overload_pro_app/features/profile/presentation/screens/edit_profile_page.dart';
 import 'package:overload_pro_app/features/profile/presentation/widgets/profile_app_bar.dart';
 import 'package:overload_pro_app/features/profile/presentation/widgets/weight_history_card.dart';
 import 'package:overload_pro_app/features/profile/presentation/widgets/weight_summary_card.dart';
-import 'package:overload_pro_app/product/models/user_profile_model.dart';
-import 'package:overload_pro_app/product/models/weight_record_model.dart';
+import 'package:overload_pro_app/product/di/locator.dart';
+import 'package:overload_pro_app/product/services/app_files.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ProfileView extends StatelessWidget {
@@ -28,20 +25,10 @@ class ProfileView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: BlocBuilder<ProfileBloc, ProfileState>(
-        builder: (context, state) {
-          if (state is ProfileLoading) {
-            return const _LoadingView();
-          }
-          if (state is ProfileError) {
-            return _ErrorView(message: state.message);
-          }
-          if (state is ProfileLoaded) {
-            return _ProfileContent(
-              profile: state.profile,
-              weightRecords: state.weightRecords,
-            );
-          }
-          return const SizedBox.shrink();
+        builder: (context, state) => switch (state) {
+          ProfileLoading() => const _LoadingView(),
+          ProfileError(:final message) => _ErrorView(message: message),
+          ProfileLoaded(:final data) => _ProfileContent(data: data),
         },
       ),
     );
@@ -66,14 +53,20 @@ class _ErrorView extends StatelessWidget {
 }
 
 class _ProfileContent extends StatelessWidget {
-  const _ProfileContent({required this.profile, required this.weightRecords});
-  final UserProfileModel profile;
-  final List<WeightRecordModel> weightRecords;
+  const _ProfileContent({required this.data});
+  final ProfileData data;
   @override
   Widget build(BuildContext context) {
+    final profile = data.profile;
+    final photoPath = profile.photoPath;
     return CustomScrollView(
       slivers: [
-        ProfileAppBar(profile: profile),
+        ProfileAppBar(
+          name: profile.name,
+          photo: photoPath == null
+              ? null
+              : locator<AppFiles>().resolve(photoPath),
+        ),
         SliverToBoxAdapter(
           child: Padding(
             padding: context.paddingMedium,
@@ -82,16 +75,11 @@ class _ProfileContent extends StatelessWidget {
               children: [
                 WeightSummaryCard(
                   profile: profile,
-                  weightRecords: weightRecords,
+                  weightRecords: data.weights,
                   onBMITap: (bmi) => _showBMIInfoDialog(context, bmi),
                 ),
                 SizedBox(height: context.mediumValue),
-                _ProfileActions(
-                  profile: profile,
-                  currentWeight: weightRecords.isNotEmpty
-                      ? weightRecords.first.weight
-                      : profile.weight,
-                ),
+                _ProfileActions(data: data),
               ],
             ),
           ),
@@ -106,9 +94,8 @@ class _ProfileContent extends StatelessWidget {
 }
 
 class _ProfileActions extends StatelessWidget {
-  const _ProfileActions({required this.profile, required this.currentWeight});
-  final UserProfileModel profile;
-  final double currentWeight;
+  const _ProfileActions({required this.data});
+  final ProfileData data;
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -125,13 +112,7 @@ class _ProfileActions extends StatelessWidget {
               MaterialPageRoute<dynamic>(
                 builder: (_) => BlocProvider.value(
                   value: context.read<ProfileBloc>(),
-                  child: EditProfilePage(
-                    initialName: profile.name,
-                    initialWeight: currentWeight,
-                    initialHeight: profile.height,
-                    initialPhotoUrl: profile.photoUrl,
-                    initialTargetWeight: profile.targetWeight,
-                  ),
+                  child: EditProfilePage(data: data),
                 ),
               ),
             );
@@ -223,24 +204,18 @@ class WeightHistoryPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(AppLocalizations.of(context).weightHistory)),
       body: BlocBuilder<ProfileBloc, ProfileState>(
-        builder: (context, state) {
-          if (state is ProfileLoaded) {
-            return SingleChildScrollView(
-              child: Padding(
-                padding: const EdgeInsets.all(8),
-                child: WeightHistoryCard(
-                  records: state.weightRecords,
-                  profile: state.profile,
-                  onDeleteRecord: (id) =>
-                      context.read<ProfileBloc>().add(DeleteWeightRecord(id)),
-                ),
-              ),
-            );
-          }
-          if (state is ProfileLoading) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          return const SizedBox.shrink();
+        builder: (context, state) => switch (state) {
+          ProfileLoaded(:final data) => SingleChildScrollView(
+            padding: const EdgeInsets.all(8),
+            child: WeightHistoryCard(
+              records: data.weights,
+              profile: data.profile,
+              onDeleteRecord: (id) =>
+                  context.read<ProfileBloc>().add(WeightRecordDeleted(id)),
+            ),
+          ),
+          ProfileLoading() => const Center(child: CircularProgressIndicator()),
+          ProfileError(:final message) => _ErrorView(message: message),
         },
       ),
     );

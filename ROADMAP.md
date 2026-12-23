@@ -98,8 +98,8 @@ Salon/makine ayrımı, hesap/giriş, bulut senkronu, sosyal özellikler, yapay z
 - [x] Saf Dart: `RecordCalculator` (rekor ağırlık/tekrar, Epley 1RM, hacim) + unit testler
 - [x] Migration test altyapısı (`drift_dev schema dump` + şema testleri) — v1'den itibaren her şema değişikliği testli
 - [x] Repository testleri (in-memory Drift)
-- [ ] Profil ve vücut ağırlığı kayıtları `shared_preferences`'tan Drift'e taşınsın (yedeğe girsin, büyüyen veri JSON metninde durmasın); mevcut veri ilk açılışta tek seferlik aktarılır. `shared_preferences` yalnızca ayarlar için kalır
-- [ ] Profil fotoğrafı `tmp` içindeki mutlak yol yerine belgeler klasörüne kopyalanıp göreli yolla saklansın
+- [x] Profil ve vücut ağırlığı kayıtları `shared_preferences`'tan Drift'e taşınsın (yedeğe girsin, büyüyen veri JSON metninde durmasın); mevcut veri ilk açılışta tek seferlik aktarılır. `shared_preferences` yalnızca ayarlar için kalır
+- [x] Profil fotoğrafı `tmp` içindeki mutlak yol yerine belgeler klasörüne kopyalanıp göreli yolla saklansın
 
 ## Faz 2 — Egzersiz kütüphanesi ve görseller (2–6 Ocak)
 
