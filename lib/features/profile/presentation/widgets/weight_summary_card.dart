@@ -1,8 +1,10 @@
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:overload_pro_app/core/constants/app_icons.dart';
 import 'package:overload_pro_app/core/enums/bmi_status_enum.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/generated/l10n/app_localizations.dart';
+import 'package:overload_pro_app/core/utils/decimal_input.dart';
 import 'package:overload_pro_app/product/models/user_profile_model.dart';
 import 'package:overload_pro_app/product/models/weight_record_model.dart';
 
@@ -21,16 +23,19 @@ class WeightSummaryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final latestWeight = weightRecords.isNotEmpty
-        ? weightRecords.first.weight
-        : 0.0;
-    final bmi = profile.height > 0
-        ? (latestWeight / ((profile.height / 100) * (profile.height / 100)))
-        : 0.0;
-    final bmiStatus = BMIStatus.fromBMI(bmi);
+    final locale = l10n.localeName;
+    String kg(double? value) =>
+        value == null ? '–' : '${formatDecimal(value, locale)} ${l10n.kg}';
+    final latestWeight = weightRecords.isEmpty
+        ? null
+        : weightRecords.first.weightKg;
+    final heightCm = profile.heightCm;
+    final bmi = latestWeight != null && heightCm != null
+        ? latestWeight / ((heightCm / 100) * (heightCm / 100))
+        : null;
     final weightChange = weightRecords.length >= 2
-        ? latestWeight - weightRecords[1].weight
-        : 0.0;
+        ? weightRecords[0].weightKg - weightRecords[1].weightKg
+        : null;
 
     return Card(
       elevation: 4,
@@ -46,7 +51,7 @@ class WeightSummaryCard extends StatelessWidget {
                   child: _buildWeightStat(
                     context,
                     l10n.currentWeight,
-                    '$latestWeight ${l10n.kg}',
+                    kg(latestWeight),
                     AppIcons.weight,
                     weightChange,
                     l10n,
@@ -56,7 +61,7 @@ class WeightSummaryCard extends StatelessWidget {
                   child: _buildWeightStat(
                     context,
                     l10n.targetWeight,
-                    '${profile.targetWeight} ${l10n.kg}',
+                    kg(profile.targetWeightKg),
                     AppIcons.targetWeight,
                     null,
                     l10n,
@@ -66,7 +71,9 @@ class WeightSummaryCard extends StatelessWidget {
                   child: _buildWeightStat(
                     context,
                     l10n.height,
-                    '${profile.height} cm',
+                    heightCm == null
+                        ? '–'
+                        : '${formatDecimal(heightCm, locale)} cm',
                     AppIcons.height,
                     null,
                     l10n,
@@ -74,41 +81,10 @@ class WeightSummaryCard extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 16),
-            GestureDetector(
-              onTap: () => onBMITap(bmi),
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 8,
-                ),
-                decoration: BoxDecoration(
-                  color: bmiStatus.getColor().withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(AppIcons.bmi, color: bmiStatus.getColor(), size: 20),
-                    const SizedBox(width: 8),
-                    Text(
-                      '${l10n.bmi}: ${bmi.toStringAsFixed(1)}',
-                      style: context.titleSmall.copyWith(
-                        color: bmiStatus.getColor(),
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      bmiStatus.getLocalizedName(l10n),
-                      style: context.bodySmall.copyWith(
-                        color: bmiStatus.getColor(),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+            if (bmi != null) ...[
+              const SizedBox(height: 16),
+              _BmiChip(bmi: bmi, onTap: () => onBMITap(bmi)),
+            ],
           ],
         ),
       ),
@@ -159,6 +135,50 @@ class WeightSummaryCard extends StatelessWidget {
           style: context.bodySmall.copyWith(color: color),
         ),
       ],
+    );
+  }
+}
+
+class _BmiChip extends StatelessWidget {
+  const _BmiChip({required this.bmi, required this.onTap});
+
+  final double bmi;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final status = BMIStatus.fromBMI(bmi);
+    final color = status.getColor();
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.1),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(AppIcons.bmi, color: color, size: 20),
+            const SizedBox(width: 8),
+            Text(
+              '${l10n.bmi}: '
+              '${NumberFormat('0.0', l10n.localeName).format(bmi)}',
+              style: context.titleSmall.copyWith(
+                color: color,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(width: 8),
+            Text(
+              status.getLocalizedName(l10n),
+              style: context.bodySmall.copyWith(color: color),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

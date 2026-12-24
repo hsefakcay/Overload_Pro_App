@@ -19,7 +19,9 @@ class _ProfilePageState extends State<ProfilePage> with LocalizationMixin {
     return MultiBlocProvider(
       providers: [
         BlocProvider(
-          create: (context) => ProfileBloc(locator())..add(LoadProfile()),
+          create: (context) =>
+              ProfileBloc(locator(), locator())
+                ..add(const ProfileSubscriptionRequested()),
         ),
       ],
       child: const ProfileView(),

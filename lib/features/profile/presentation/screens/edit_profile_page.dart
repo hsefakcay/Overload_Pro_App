@@ -8,21 +8,15 @@ import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/utils/decimal_input.dart';
 import 'package:overload_pro_app/features/profile/bloc/profile_bloc.dart';
 import 'package:overload_pro_app/features/profile/bloc/profile_event.dart';
+import 'package:overload_pro_app/features/profile/domain/profile_repository.dart';
+import 'package:overload_pro_app/product/di/locator.dart';
+import 'package:overload_pro_app/product/services/app_files.dart';
 
+/// Form for the profile: name, current and target weight, height, photo.
 class EditProfilePage extends StatefulWidget {
-  const EditProfilePage({
-    super.key,
-    this.initialName,
-    this.initialWeight,
-    this.initialHeight,
-    this.initialPhotoUrl,
-    this.initialTargetWeight,
-  });
-  final String? initialName;
-  final double? initialWeight;
-  final double? initialHeight;
-  final String? initialPhotoUrl;
-  final double? initialTargetWeight;
+  const EditProfilePage({required this.data, super.key});
+
+  final ProfileData data;
 
   @override
   State<EditProfilePage> createState() => _EditProfilePageState();
@@ -40,7 +34,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
   @override
   void initState() {
     super.initState();
-    _nameController = TextEditingController(text: widget.initialName ?? '');
+    _nameController = TextEditingController(
+      text: widget.data.profile.name ?? '',
+    );
     _weightController = TextEditingController();
     _heightController = TextEditingController();
     _targetWeightController = TextEditingController();
@@ -54,9 +50,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
     final locale = context.l10n.localeName;
     String format(double? value) =>
         value == null ? '' : formatDecimal(value, locale);
-    _weightController.text = format(widget.initialWeight);
-    _heightController.text = format(widget.initialHeight);
-    _targetWeightController.text = format(widget.initialTargetWeight);
+    final profile = widget.data.profile;
+    _weightController.text = format(widget.data.currentWeightKg);
+    _heightController.text = format(profile.heightCm);
+    _targetWeightController.text = format(profile.targetWeightKg);
   }
 
   @override
@@ -69,8 +66,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
   }
 
   Future<void> _pickImage() async {
-    final picker = ImagePicker();
-    final picked = await picker.pickImage(source: ImageSource.gallery);
+    // A small JPEG is plenty for an avatar and keeps backups light.
+    final picked = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 512,
+      maxHeight: 512,
+      imageQuality: 85,
+    );
     if (picked != null) {
       setState(() {
         _pickedImage = picked;
@@ -78,15 +80,25 @@ class _EditProfilePageState extends State<EditProfilePage> {
     }
   }
 
+  /// The picked photo, else the saved one.
+  ImageProvider? _photo() {
+    final picked = _pickedImage;
+    if (picked != null) return FileImage(File(picked.path));
+    final saved = widget.data.profile.photoPath;
+    if (saved == null) return null;
+    final file = locator<AppFiles>().resolve(saved);
+    return file.existsSync() ? FileImage(file) : null;
+  }
+
   void _saveProfile() {
     if (_formKey.currentState?.validate() ?? false) {
       context.read<ProfileBloc>().add(
-        UpdateProfile(
+        ProfileSaved(
           name: _nameController.text.trim(),
-          height: parseDecimal(_heightController.text)!,
-          targetWeight: parseDecimal(_targetWeightController.text)!,
-          weight: parseDecimal(_weightController.text)!,
-          photoUrl: _pickedImage?.path ?? widget.initialPhotoUrl,
+          heightCm: parseDecimal(_heightController.text)!,
+          targetWeightKg: parseDecimal(_targetWeightController.text)!,
+          currentWeightKg: parseDecimal(_weightController.text)!,
+          newPhoto: _pickedImage == null ? null : File(_pickedImage!.path),
         ),
       );
       Navigator.pop(context);
@@ -117,16 +129,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   onTap: _pickImage,
                   child: CircleAvatar(
                     radius: 48,
-                    backgroundImage: _pickedImage != null
-                        ? FileImage(File(_pickedImage!.path))
-                        : (widget.initialPhotoUrl != null
-                                  ? NetworkImage(widget.initialPhotoUrl!)
-                                  : null)
-                              as ImageProvider?,
-                    child:
-                        _pickedImage == null && widget.initialPhotoUrl == null
-                        ? const Icon(AppIcons.profile, size: 48)
-                        : null,
+                    foregroundImage: _photo(),
+                    child: const Icon(AppIcons.profile, size: 48),
                   ),
                 ),
               ),
@@ -166,7 +170,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 validator: decimalValidator,
               ),
               const SizedBox(height: 16),
-              ElevatedButton(onPressed: _saveProfile, child: Text(l10n.save)),
+              FilledButton(
+                onPressed: _saveProfile,
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(52),
+                ),
+                child: Text(l10n.save),
+              ),
             ],
           ),
         ),

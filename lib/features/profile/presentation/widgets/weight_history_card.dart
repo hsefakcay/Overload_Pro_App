@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:fl_chart/fl_chart.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -88,46 +90,47 @@ class WeightHistoryCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Motivasyon/Başarı Mesajı
-                if (records.isNotEmpty) _buildMotivationMessage(context, l10n),
-                const SizedBox(height: 8),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 6,
-                  ),
-                  decoration: BoxDecoration(
-                    color: isDark
-                        ? Colors.green.withValues(alpha: 0.18)
-                        : Colors.green.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
+                if (profile.targetWeightKg case final target?) ...[
+                  _buildMotivationMessage(context, l10n, target),
+                  const SizedBox(height: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
                       color: isDark
-                          ? Colors.green.withValues(alpha: 0.5)
-                          : Colors.green.withValues(alpha: 0.3),
+                          ? Colors.green.withValues(alpha: 0.18)
+                          : Colors.green.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: isDark
+                            ? Colors.green.withValues(alpha: 0.5)
+                            : Colors.green.withValues(alpha: 0.3),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          AppIcons.targetWeight,
+                          color: Colors.green,
+                          size: 16,
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          '${l10n.targetWeight}: '
+                          '${target.toStringAsFixed(1)} ${l10n.kg}',
+                          style: const TextStyle(
+                            color: Colors.green,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(
-                        AppIcons.targetWeight,
-                        color: Colors.green,
-                        size: 16,
-                      ),
-                      const SizedBox(width: 8),
-                      Text(
-                        '${l10n.targetWeight}: '
-                        '${profile.targetWeight.toStringAsFixed(1)} ${l10n.kg}',
-                        style: const TextStyle(
-                          color: Colors.green,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 16),
+                  const SizedBox(height: 16),
+                ],
                 SizedBox(
                   height: 200,
                   child: LineChart(_createLineChartData(context, isDark)),
@@ -142,23 +145,23 @@ class WeightHistoryCard extends StatelessWidget {
                   itemBuilder: (context, index) {
                     final record = records[index];
                     final previousWeight = index < records.length - 1
-                        ? records[index + 1].weight
+                        ? records[index + 1].weightKg
                         : null;
                     final weightChange = previousWeight != null
-                        ? record.weight - previousWeight
+                        ? record.weightKg - previousWeight
                         : 0.0;
                     final isPositive = weightChange > 0;
                     final isNegative = weightChange < 0;
 
                     // En yüksek ve en düşük kilo için rozet
                     final maxWeight = records
-                        .map((e) => e.weight)
+                        .map((e) => e.weightKg)
                         .reduce((a, b) => a > b ? a : b);
                     final minWeight = records
-                        .map((e) => e.weight)
+                        .map((e) => e.weightKg)
                         .reduce((a, b) => a < b ? a : b);
-                    final isMax = record.weight == maxWeight;
-                    final isMin = record.weight == minWeight;
+                    final isMax = record.weightKg == maxWeight;
+                    final isMin = record.weightKg == minWeight;
 
                     // En büyük artış ve azalış için rozet
                     double maxLoss = 0;
@@ -166,12 +169,14 @@ class WeightHistoryCard extends StatelessWidget {
                     var maxLossIndex = -1;
                     var maxGainIndex = -1;
                     for (var i = 1; i < records.length; i++) {
-                      final diff = records[i - 1].weight - records[i].weight;
+                      final diff =
+                          records[i - 1].weightKg - records[i].weightKg;
                       if (diff > maxLoss) {
                         maxLoss = diff;
                         maxLossIndex = i;
                       }
-                      final gain = records[i].weight - records[i - 1].weight;
+                      final gain =
+                          records[i].weightKg - records[i - 1].weightKg;
                       if (gain > maxGain) {
                         maxGain = gain;
                         maxGainIndex = i;
@@ -184,7 +189,8 @@ class WeightHistoryCard extends StatelessWidget {
                     double? percentChange;
                     if (previousWeight != null && previousWeight != 0) {
                       percentChange =
-                          ((record.weight - previousWeight) / previousWeight) *
+                          ((record.weightKg - previousWeight) /
+                              previousWeight) *
                           100;
                     }
 
@@ -239,7 +245,7 @@ class WeightHistoryCard extends StatelessWidget {
                         ],
                       ),
                       title: Text(
-                        '${record.weight.toStringAsFixed(1)} ${l10n.kg}',
+                        '${record.weightKg.toStringAsFixed(1)} ${l10n.kg}',
                         style: context.titleSmall.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
@@ -248,7 +254,7 @@ class WeightHistoryCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            _formatDate(record.date, context),
+                            _formatDate(record.measuredAt, context),
                             style: context.bodySmall,
                           ),
                           if (percentChange != null)
@@ -325,9 +331,12 @@ class WeightHistoryCard extends StatelessWidget {
     );
   }
 
-  Widget _buildMotivationMessage(BuildContext context, AppLocalizations l10n) {
-    final latestWeight = records.isNotEmpty ? records.first.weight : 0.0;
-    final target = profile.targetWeight;
+  Widget _buildMotivationMessage(
+    BuildContext context,
+    AppLocalizations l10n,
+    double target,
+  ) {
+    final latestWeight = records.first.weightKg;
     final diff = (latestWeight - target).abs();
     final reached = latestWeight == target;
     final left = latestWeight < target;
@@ -362,16 +371,20 @@ class WeightHistoryCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final spots = <FlSpot>[];
     final targetSpots = <FlSpot>[];
-    final targetWeight = profile.targetWeight;
+    final targetWeight = profile.targetWeightKg;
 
     // Sort records by date in ascending order for the chart
     final sortedRecords = List<WeightRecordModel>.from(records)
-      ..sort((a, b) => a.date.compareTo(b.date));
+      ..sort((a, b) => a.measuredAt.compareTo(b.measuredAt));
 
     for (var i = 0; i < sortedRecords.length; i++) {
-      spots.add(FlSpot(i.toDouble(), sortedRecords[i].weight));
-      targetSpots.add(FlSpot(i.toDouble(), targetWeight));
+      spots.add(FlSpot(i.toDouble(), sortedRecords[i].weightKg));
+      if (targetWeight != null) {
+        targetSpots.add(FlSpot(i.toDouble(), targetWeight));
+      }
     }
+
+    final values = [...spots.map((s) => s.y), ?targetWeight];
 
     return LineChartData(
       gridData: FlGridData(
@@ -395,7 +408,7 @@ class WeightHistoryCard extends StatelessWidget {
             interval: 1,
             getTitlesWidget: (value, meta) {
               if (value.toInt() >= sortedRecords.length) return const Text('');
-              final date = sortedRecords[value.toInt()].date;
+              final date = sortedRecords[value.toInt()].measuredAt;
               return Padding(
                 padding: const EdgeInsets.only(top: 8),
                 child: Text(
@@ -432,18 +445,20 @@ class WeightHistoryCard extends StatelessWidget {
       ),
       minX: 0,
       maxX: (spots.length - 1).toDouble(),
-      minY: (targetWeight - 10).clamp(0, double.infinity),
-      maxY: (targetWeight + 10).clamp(0, double.infinity),
+      // Room for every record and the target line.
+      // Whole 5 kg steps so the edge labels match the grid.
+      minY: math.max(0, ((values.reduce(math.min) - 2.5) / 5).floor() * 5.0),
+      maxY: ((values.reduce(math.max) + 2.5) / 5).ceil() * 5.0,
       lineBarsData: [
-        // Target weight line
-        LineChartBarData(
-          spots: targetSpots,
-          color: Colors.green,
-          isStrokeCapRound: true,
-          dotData: const FlDotData(show: false),
-          belowBarData: BarAreaData(),
-          dashArray: [5, 5],
-        ),
+        if (targetWeight != null)
+          LineChartBarData(
+            spots: targetSpots,
+            color: Colors.green,
+            isStrokeCapRound: true,
+            dotData: const FlDotData(show: false),
+            belowBarData: BarAreaData(),
+            dashArray: [5, 5],
+          ),
         // Actual weight line
         LineChartBarData(
           spots: spots,
@@ -475,7 +490,7 @@ class WeightHistoryCard extends StatelessWidget {
           tooltipMargin: 8,
           getTooltipItems: (List<LineBarSpot> touchedSpots) {
             return touchedSpots.map((spot) {
-              final isTarget = spot.barIndex == 0;
+              final isTarget = targetWeight != null && spot.barIndex == 0;
               return LineTooltipItem(
                 '${spot.y.toStringAsFixed(1)} ${l10n.kg}',
                 TextStyle(
@@ -491,12 +506,13 @@ class WeightHistoryCard extends StatelessWidget {
       ),
       extraLinesData: ExtraLinesData(
         horizontalLines: [
-          HorizontalLine(
-            y: targetWeight,
-            color: Colors.lightGreenAccent,
-            strokeWidth: 3,
-            dashArray: [10, 10],
-          ),
+          if (targetWeight != null)
+            HorizontalLine(
+              y: targetWeight,
+              color: Colors.lightGreenAccent,
+              strokeWidth: 3,
+              dashArray: [10, 10],
+            ),
         ],
       ),
     );

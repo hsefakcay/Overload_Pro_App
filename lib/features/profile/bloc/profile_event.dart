@@ -1,45 +1,46 @@
-import 'package:equatable/equatable.dart';
+import 'dart:io';
 
-sealed class ProfileEvent extends Equatable {
+sealed class ProfileEvent {
   const ProfileEvent();
-
-  @override
-  List<Object?> get props => [];
 }
 
-class LoadProfile extends ProfileEvent {}
+/// Starts listening to the stored profile and weights.
+final class ProfileSubscriptionRequested extends ProfileEvent {
+  const ProfileSubscriptionRequested();
+}
 
-class UpdateProfile extends ProfileEvent {
-  const UpdateProfile({
+/// Events that write; they run one at a time, in order.
+sealed class ProfileWriteEvent extends ProfileEvent {
+  const ProfileWriteEvent();
+}
+
+/// The edit form was saved. A changed [currentWeightKg] adds a weight
+/// record; [newPhoto] replaces the profile photo.
+final class ProfileSaved extends ProfileWriteEvent {
+  const ProfileSaved({
     required this.name,
-    required this.height,
-    required this.targetWeight,
-    required this.weight,
-    this.photoUrl,
+    required this.heightCm,
+    required this.targetWeightKg,
+    required this.currentWeightKg,
+    this.newPhoto,
   });
+
   final String name;
-  final double height;
-  final double targetWeight;
-  final double weight;
-  final String? photoUrl;
-
-  @override
-  List<Object?> get props => [name, height, targetWeight, weight, photoUrl];
+  final double heightCm;
+  final double targetWeightKg;
+  final double currentWeightKg;
+  final File? newPhoto;
 }
 
-class AddWeightRecord extends ProfileEvent {
-  const AddWeightRecord({required this.weight, this.note});
-  final double weight;
+final class WeightRecordAdded extends ProfileWriteEvent {
+  const WeightRecordAdded({required this.weightKg, this.note});
+
+  final double weightKg;
   final String? note;
-
-  @override
-  List<Object?> get props => [weight, note];
 }
 
-class DeleteWeightRecord extends ProfileEvent {
-  const DeleteWeightRecord(this.recordId);
-  final String recordId;
+final class WeightRecordDeleted extends ProfileWriteEvent {
+  const WeightRecordDeleted(this.id);
 
-  @override
-  List<Object?> get props => [recordId];
+  final String id;
 }

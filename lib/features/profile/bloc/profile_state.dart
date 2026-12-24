@@ -1,29 +1,36 @@
 import 'package:equatable/equatable.dart';
+import 'package:overload_pro_app/features/profile/domain/profile_repository.dart';
 import 'package:overload_pro_app/product/models/user_profile_model.dart';
 import 'package:overload_pro_app/product/models/weight_record_model.dart';
 
-abstract class ProfileState extends Equatable {
+sealed class ProfileState extends Equatable {
   const ProfileState();
 
   @override
   List<Object?> get props => [];
 }
 
-class ProfileInitial extends ProfileState {}
-
-class ProfileLoading extends ProfileState {}
-
-class ProfileLoaded extends ProfileState {
-  const ProfileLoaded({required this.profile, required this.weightRecords});
-  final UserProfileModel profile;
-  final List<WeightRecordModel> weightRecords;
-
-  @override
-  List<Object?> get props => [profile, weightRecords];
+final class ProfileLoading extends ProfileState {
+  const ProfileLoading();
 }
 
-class ProfileError extends ProfileState {
+final class ProfileLoaded extends ProfileState {
+  const ProfileLoaded(this.data);
+
+  final ProfileData data;
+
+  UserProfileModel get profile => data.profile;
+
+  /// Newest first.
+  List<WeightRecordModel> get weightRecords => data.weights;
+
+  @override
+  List<Object?> get props => [data];
+}
+
+final class ProfileError extends ProfileState {
   const ProfileError(this.message);
+
   final String message;
 
   @override
