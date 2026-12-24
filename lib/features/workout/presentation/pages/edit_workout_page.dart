@@ -24,7 +24,6 @@ class _EditWorkoutPageState extends State<EditWorkoutPage>
   late TextEditingController _repsController;
   late TextEditingController _notesController;
   late SetType _selectedSetType;
-  bool _isLoading = false;
 
   @override
   void initState() {
@@ -33,7 +32,7 @@ class _EditWorkoutPageState extends State<EditWorkoutPage>
     _repsController = TextEditingController(
       text: widget.workout.reps.toString(),
     );
-    _notesController = TextEditingController(text: widget.workout.notes ?? '');
+    _notesController = TextEditingController(text: widget.workout.note ?? '');
     _selectedSetType = widget.workout.setType;
   }
 
@@ -42,7 +41,7 @@ class _EditWorkoutPageState extends State<EditWorkoutPage>
     super.didChangeDependencies();
     if (_weightController.text.isEmpty) {
       _weightController.text = formatDecimal(
-        widget.workout.weight,
+        widget.workout.weightKg,
         context.l10n.localeName,
       );
     }
@@ -56,29 +55,20 @@ class _EditWorkoutPageState extends State<EditWorkoutPage>
     super.dispose();
   }
 
-  Future<void> _submitForm() async {
-    if (_formKey.currentState!.validate()) {
-      setState(() {
-        _isLoading = true;
-      });
-
-      final updatedWorkout = widget.workout.copyWith(
-        weight: parseDecimal(_weightController.text),
-        reps: int.parse(_repsController.text.trim()),
-        setType: _selectedSetType,
-        notes: _notesController.text.isEmpty ? null : _notesController.text,
-      );
-
-      context.read<WorkoutBloc>().add(UpdateWorkout(updatedWorkout));
-
-      setState(() {
-        _isLoading = false;
-      });
-
-      if (mounted) {
-        Navigator.pop(context);
-      }
-    }
+  void _submitForm() {
+    if (!_formKey.currentState!.validate()) return;
+    context.read<WorkoutBloc>().add(
+      SetUpdated(
+        widget.workout.copyWith(
+          weightKg: parseDecimal(_weightController.text),
+          reps: int.parse(_repsController.text.trim()),
+          setType: _selectedSetType,
+          // An empty string clears the note.
+          note: _notesController.text.trim(),
+        ),
+      ),
+    );
+    Navigator.pop(context);
   }
 
   @override
@@ -93,7 +83,7 @@ class _EditWorkoutPageState extends State<EditWorkoutPage>
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                widget.workout.exercise.name,
+                widget.workout.exercise.nameIn(l10n.localeName),
                 style: context.titleLarge.copyWith(
                   fontWeight: FontWeight.bold,
                   color: Theme.of(context).colorScheme.primary,
@@ -168,12 +158,12 @@ class _EditWorkoutPageState extends State<EditWorkoutPage>
                 maxLines: 3,
               ),
               SizedBox(height: context.highValue),
-              ElevatedButton(
-                onPressed: _isLoading ? null : _submitForm,
-                style: ElevatedButton.styleFrom(padding: context.paddingMedium),
-                child: _isLoading
-                    ? const CircularProgressIndicator()
-                    : Text(l10n.save),
+              FilledButton(
+                onPressed: _submitForm,
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(52),
+                ),
+                child: Text(l10n.save),
               ),
             ],
           ),

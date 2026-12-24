@@ -2,103 +2,54 @@ import 'package:equatable/equatable.dart';
 import 'package:overload_pro_app/core/enums/set_type.dart';
 import 'package:overload_pro_app/product/models/exercise_model.dart';
 
+/// One logged set of an exercise.
 class SetModel extends Equatable {
   const SetModel({
     required this.id,
-    required this.weight,
     required this.exercise,
+    required this.weightKg,
     required this.reps,
     required this.setType,
-    this.order,
-    this.isCompleted = false,
-    this.notes,
-    this.completedAt,
+    required this.completedAt,
+    this.note,
   });
 
-  factory SetModel.fromJson(Map<String, dynamic>? json) {
-    if (json == null) {
-      return const SetModel(
-        id: '',
-        weight: 0,
-        reps: 0,
-        setType: SetType.warmUp,
-        exercise: ExerciseModel(id: '', name: 'Unknown Exercise'),
-      );
-    }
-    return SetModel(
-      id: json['id']?.toString() ?? '',
-      weight: (json['weight'] as num?)?.toDouble() ?? 0.0,
-      reps: json['reps'] as int? ?? 0,
-      setType: SetType.values[json['setType'] as int? ?? 0],
-      order: json['order'] as int?,
-      isCompleted: json['isCompleted'] as bool? ?? false,
-      notes: json['notes']?.toString(),
-      completedAt: json['completedAt'] != null
-          ? DateTime.tryParse(json['completedAt'].toString())
-          : null,
-      exercise: json['exercise'] != null
-          ? ExerciseModel.fromJson(json['exercise'] as Map<String, dynamic>?)
-          : const ExerciseModel(id: '', name: 'Unknown Exercise'),
-    );
-  }
   final String id;
-  final double weight;
   final ExerciseModel exercise;
+
+  /// Always kilograms; pounds are a display setting only.
+  final double weightKg;
   final int reps;
   final SetType setType;
-  final int? order;
-  final bool isCompleted;
-  final String? notes;
-  final DateTime? completedAt;
+  final DateTime completedAt;
+  final String? note;
+
+  /// Copy with the given fields replaced. Pass `note: ''` to clear the note.
+  SetModel copyWith({
+    ExerciseModel? exercise,
+    double? weightKg,
+    int? reps,
+    SetType? setType,
+    DateTime? completedAt,
+    String? note,
+  }) => SetModel(
+    id: id,
+    exercise: exercise ?? this.exercise,
+    weightKg: weightKg ?? this.weightKg,
+    reps: reps ?? this.reps,
+    setType: setType ?? this.setType,
+    completedAt: completedAt ?? this.completedAt,
+    note: note == null ? this.note : (note.isEmpty ? null : note),
+  );
 
   @override
   List<Object?> get props => [
     id,
-    weight,
-    reps,
-    order,
-    setType,
-    isCompleted,
-    notes,
-    completedAt,
     exercise,
+    weightKg,
+    reps,
+    setType,
+    completedAt,
+    note,
   ];
-
-  SetModel copyWith({
-    String? id,
-    double? weight,
-    int? reps,
-    SetType? setType,
-    ExerciseModel? exercise,
-    int? order,
-    bool? isCompleted,
-    String? notes,
-    DateTime? completedAt,
-  }) {
-    return SetModel(
-      id: id ?? this.id,
-      weight: weight ?? this.weight,
-      reps: reps ?? this.reps,
-      setType: setType ?? this.setType,
-      order: order ?? this.order,
-      isCompleted: isCompleted ?? this.isCompleted,
-      notes: notes ?? this.notes,
-      completedAt: completedAt ?? this.completedAt,
-      exercise: exercise ?? this.exercise,
-    );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'weight': weight,
-      'reps': reps,
-      'setType': setType,
-      'order': order,
-      'isCompleted': isCompleted,
-      'notes': notes,
-      'completedAt': completedAt?.toIso8601String(),
-      'exercise': exercise.toJson(),
-    };
-  }
 }

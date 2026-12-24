@@ -1,35 +1,25 @@
-import 'package:equatable/equatable.dart';
 import 'package:overload_pro_app/product/models/set_model.dart';
 
-abstract class WorkoutEvent extends Equatable {
+sealed class WorkoutEvent {
   const WorkoutEvent();
-
-  @override
-  List<Object?> get props => [];
 }
 
-class LoadWorkouts extends WorkoutEvent {}
-
-class AddWorkout extends WorkoutEvent {
-  const AddWorkout(this.workoutSet);
-  final SetModel workoutSet;
-
-  @override
-  List<Object?> get props => [workoutSet];
+/// Starts listening to the stored sets.
+final class WorkoutSubscriptionRequested extends WorkoutEvent {
+  const WorkoutSubscriptionRequested();
 }
 
-class UpdateWorkout extends WorkoutEvent {
-  const UpdateWorkout(this.workoutSet);
-  final SetModel workoutSet;
-
-  @override
-  List<Object?> get props => [workoutSet];
+final class SetAdded extends WorkoutEvent {
+  const SetAdded(this.set);
+  final SetModel set;
 }
 
-class DeleteWorkout extends WorkoutEvent {
-  const DeleteWorkout(this.id);
+final class SetUpdated extends WorkoutEvent {
+  const SetUpdated(this.set);
+  final SetModel set;
+}
+
+final class SetDeleted extends WorkoutEvent {
+  const SetDeleted(this.id);
   final String id;
-
-  @override
-  List<Object?> get props => [id];
 }

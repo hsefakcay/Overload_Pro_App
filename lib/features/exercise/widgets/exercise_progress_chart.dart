@@ -41,7 +41,7 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
     final highest = heaviestSet(sortedData);
     final lowest = lightestSet(sortedData);
     final colors = Theme.of(context).colorScheme;
-    final axis = _WeightAxis.fit(lowest.weight, highest.weight);
+    final axis = _WeightAxis.fit(lowest.weightKg, highest.weightKg);
 
     // Adjust X-axis range for single data point
     final isSinglePoint = sortedData.length == 1;
@@ -50,7 +50,7 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
 
     final bar = LineChartBarData(
       spots: sortedData.asMap().entries.map((entry) {
-        return FlSpot(entry.key.toDouble(), entry.value.weight);
+        return FlSpot(entry.key.toDouble(), entry.value.weightKg);
       }).toList(),
       isCurved: true,
       preventCurveOverShooting: true,
@@ -153,16 +153,14 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
                         if (value.toInt() >= 0 &&
                             value.toInt() < sortedData.length) {
                           final date = sortedData[value.toInt()].completedAt;
-                          if (date != null) {
-                            return Padding(
-                              padding: EdgeInsets.only(top: context.lowValue),
-                              child: Text(
-                                DateFormat.Md(context.l10n.localeName)
-                                    .format(date),
-                                style: context.bodySmall,
-                              ),
-                            );
-                          }
+                          return Padding(
+                            padding: EdgeInsets.only(top: context.lowValue),
+                            child: Text(
+                              DateFormat.Md(context.l10n.localeName)
+                                  .format(date),
+                              style: context.bodySmall,
+                            ),
+                          );
                         }
                         return const Text('');
                       },
@@ -249,7 +247,7 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
                         final set = sortedData[spot.x.toInt()];
                         final date = set.completedAt;
                         return LineTooltipItem(
-                          '${formatDecimal(set.weight, l10n.localeName)} '
+                          '${formatDecimal(set.weightKg, l10n.localeName)} '
                           '${l10n.kg} × ${set.reps}',
                           context.bodyLarge.copyWith(
                             color: textColor,
@@ -263,13 +261,12 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
-                            if (date != null)
-                              TextSpan(
-                                text: '\n${dayLabel(date, l10n)}',
-                                style: context.bodySmall.copyWith(
-                                  color: textColor.withValues(alpha: 0.7),
-                                ),
+                            TextSpan(
+                              text: '\n${dayLabel(date, l10n)}',
+                              style: context.bodySmall.copyWith(
+                                color: textColor.withValues(alpha: 0.7),
                               ),
+                            ),
                           ],
                         );
                       }).toList();
@@ -351,7 +348,7 @@ class _ExtremeSetCard extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final muted = context.bodySmall.copyWith(color: colors.onSurfaceVariant);
     final date = set.completedAt;
-    final weight = formatDecimal(set.weight, l10n.localeName);
+    final weight = formatDecimal(set.weightKg, l10n.localeName);
 
     return Card(
       margin: EdgeInsets.zero,
@@ -374,10 +371,8 @@ class _ExtremeSetCard extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             SetTypeChip(setType: set.setType),
-            if (date != null) ...[
-              const SizedBox(height: 6),
-              Text(dayLabel(date, l10n), style: muted),
-            ],
+            const SizedBox(height: 6),
+            Text(dayLabel(date, l10n), style: muted),
           ],
         ),
       ),

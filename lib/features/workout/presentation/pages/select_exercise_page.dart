@@ -4,8 +4,8 @@ import 'package:overload_pro_app/core/enums/muscle_group.dart';
 import 'package:overload_pro_app/core/generated/l10n/app_localizations.dart';
 import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
 import 'package:overload_pro_app/core/widgets/search_field.dart';
-import 'package:overload_pro_app/features/exercise/data/repositories/exercise_repository.dart';
 import 'package:overload_pro_app/features/exercise/domain/exercise_grouping.dart';
+import 'package:overload_pro_app/features/exercise/domain/exercise_repository.dart';
 import 'package:overload_pro_app/features/exercise/widgets/exercise_image.dart';
 import 'package:overload_pro_app/features/exercise/widgets/muscle_group_filter.dart';
 import 'package:overload_pro_app/features/workout/presentation/pages/add_workout_page.dart';
@@ -23,23 +23,24 @@ class SelectExercisePage extends StatefulWidget {
 
 class _SelectExercisePageState extends State<SelectExercisePage>
     with LocalizationMixin {
-  final _exercises = locator<ExerciseRepository>().getAllExercises();
+  late final Stream<List<ExerciseModel>> _exercises =
+      locator<ExerciseRepository>().watchExercises();
   MuscleGroup? _selectedGroup;
   String _query = '';
 
-  Map<MuscleGroup?, List<ExerciseModel>> get _sections =>
-      groupExercisesByMuscle(
-        _exercises.where(
-          (e) =>
-              (_selectedGroup == null ||
-                  e.muscleGroup == _selectedGroup!.key) &&
-              exerciseMatchesQuery(e, _query),
-        ),
-      );
+  Map<MuscleGroup?, List<ExerciseModel>> _sections(
+    List<ExerciseModel> exercises,
+  ) => groupExercisesByMuscle(
+    exercises.where(
+      (e) =>
+          (_selectedGroup == null || e.muscleGroup == _selectedGroup) &&
+          exerciseMatchesQuery(e, _query),
+    ),
+    l10n.localeName,
+  );
 
   @override
   Widget build(BuildContext context) {
-    final sections = _sections;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.selectExercise)),
       body: Column(
@@ -57,17 +58,28 @@ class _SelectExercisePageState extends State<SelectExercisePage>
           ),
           const SizedBox(height: 8),
           Expanded(
-            child: sections.isEmpty
-                ? _EmptyResult(message: l10n.noExercisesFound)
-                : _SectionedList(
-                    sections: sections,
-                    onTap: (exercise) => Navigator.push(
-                      context,
-                      MaterialPageRoute<void>(
-                        builder: (_) => AddWorkoutPage(exercise: exercise),
-                      ),
+            child: StreamBuilder(
+              stream: _exercises,
+              builder: (context, snapshot) {
+                final exercises = snapshot.data;
+                if (exercises == null) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                final sections = _sections(exercises);
+                if (sections.isEmpty) {
+                  return _EmptyResult(message: l10n.noExercisesFound);
+                }
+                return _SectionedList(
+                  sections: sections,
+                  onTap: (exercise) => Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (_) => AddWorkoutPage(exercise: exercise),
                     ),
                   ),
+                );
+              },
+            ),
           ),
         ],
       ),
@@ -166,7 +178,7 @@ class _ExerciseTile extends StatelessWidget {
           child: Row(
             children: [
               ExerciseImage(
-                imagePath: exercise.imageUrl,
+                imagePath: exercise.imageAsset,
                 width: 88,
                 height: 88,
                 borderRadius: const BorderRadius.all(Radius.circular(12)),
@@ -174,7 +186,7 @@ class _ExerciseTile extends StatelessWidget {
               const SizedBox(width: 16),
               Expanded(
                 child: Text(
-                  exercise.name,
+                  exercise.nameIn(AppLocalizations.of(context).localeName),
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w600,
                   ),

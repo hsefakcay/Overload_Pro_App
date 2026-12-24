@@ -3,80 +3,26 @@ import 'package:overload_pro_app/features/workout/domain/repositories/workout_re
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_event.dart';
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_state.dart';
 
+/// Logged sets for the whole app.
+///
+/// The state follows the database: writes go to the repository and the
+/// updated list arrives through [WorkoutRepository.watchSets].
 class WorkoutBloc extends Bloc<WorkoutEvent, WorkoutState> {
-  WorkoutBloc(this._repository) : super(WorkoutInitial()) {
-    on<LoadWorkouts>(_onLoadWorkouts);
-    on<AddWorkout>(_onAddWorkout);
-    on<UpdateWorkout>(_onUpdateWorkout);
-    on<DeleteWorkout>(_onDeleteWorkout);
+  WorkoutBloc(this._repository) : super(const WorkoutLoading()) {
+    on<WorkoutSubscriptionRequested>(_onSubscriptionRequested);
+    on<SetAdded>((event, _) => _repository.addSet(event.set));
+    on<SetUpdated>((event, _) => _repository.updateSet(event.set));
+    on<SetDeleted>((event, _) => _repository.deleteSet(event.id));
   }
+
   final WorkoutRepository _repository;
 
-  Future<void> _onLoadWorkouts(
-    LoadWorkouts event,
+  Future<void> _onSubscriptionRequested(
+    WorkoutSubscriptionRequested event,
     Emitter<WorkoutState> emit,
-  ) async {
-    try {
-      emit(WorkoutLoading());
-      final workouts = await _repository.getWorkouts();
-      emit(WorkoutLoaded(workouts.toList()));
-    } catch (e) {
-      emit(WorkoutError(e.toString()));
-    }
-  }
-
-  Future<void> _onAddWorkout(
-    AddWorkout event,
-    Emitter<WorkoutState> emit,
-  ) async {
-    try {
-      if (state is WorkoutLoaded) {
-        final currentWorkouts = (state as WorkoutLoaded).workoutSets;
-        await _repository.addWorkout(event.workoutSet);
-        emit(WorkoutLoaded([...currentWorkouts, event.workoutSet]));
-      }
-    } catch (e) {
-      emit(WorkoutError(e.toString()));
-    }
-  }
-
-  Future<void> _onUpdateWorkout(
-    UpdateWorkout event,
-    Emitter<WorkoutState> emit,
-  ) async {
-    try {
-      if (state is WorkoutLoaded) {
-        final currentWorkouts = (state as WorkoutLoaded).workoutSets;
-        await _repository.updateWorkout(event.workoutSet);
-        final updatedWorkouts = currentWorkouts
-            .map(
-              (workout) => workout.id == event.workoutSet.id
-                  ? event.workoutSet
-                  : workout,
-            )
-            .toList();
-        emit(WorkoutLoaded(updatedWorkouts));
-      }
-    } catch (e) {
-      emit(WorkoutError(e.toString()));
-    }
-  }
-
-  Future<void> _onDeleteWorkout(
-    DeleteWorkout event,
-    Emitter<WorkoutState> emit,
-  ) async {
-    try {
-      if (state is WorkoutLoaded) {
-        final currentWorkouts = (state as WorkoutLoaded).workoutSets;
-        await _repository.deleteWorkout(event.id);
-        final updatedWorkouts = currentWorkouts
-            .where((workout) => workout.id != event.id)
-            .toList();
-        emit(WorkoutLoaded(updatedWorkouts));
-      }
-    } catch (e) {
-      emit(WorkoutError(e.toString()));
-    }
-  }
+  ) => emit.forEach(
+    _repository.watchSets(),
+    onData: WorkoutLoaded.new,
+    onError: (error, _) => WorkoutError(error.toString()),
+  );
 }

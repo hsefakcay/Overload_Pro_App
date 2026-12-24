@@ -32,7 +32,7 @@ class _ExerciseHistoryPageState extends State<ExerciseHistoryPage> {
 
   void _delete(SetModel set) {
     setState(() => _hiddenIds.add(set.id));
-    final bloc = context.read<WorkoutBloc>()..add(DeleteWorkout(set.id));
+    final bloc = context.read<WorkoutBloc>()..add(SetDeleted(set.id));
     final l10n = context.l10n;
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
@@ -46,7 +46,7 @@ class _ExerciseHistoryPageState extends State<ExerciseHistoryPage> {
           action: SnackBarAction(
             label: l10n.undo,
             onPressed: () {
-              bloc.add(AddWorkout(set));
+              bloc.add(SetAdded(set));
               if (mounted) setState(() => _hiddenIds.remove(set.id));
             },
           ),
@@ -64,18 +64,17 @@ class _ExerciseHistoryPageState extends State<ExerciseHistoryPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final key = exerciseKey(widget.exercise);
     return Scaffold(
-      appBar: AppBar(title: Text(widget.exercise.name)),
+      appBar: AppBar(title: Text(widget.exercise.nameIn(l10n.localeName))),
       body: BlocBuilder<WorkoutBloc, WorkoutState>(
         builder: (context, state) {
           if (state is! WorkoutLoaded) {
             return const Center(child: CircularProgressIndicator());
           }
-          final sets = state.workoutSets
+          final sets = state.sets
               .where(
                 (set) =>
-                    exerciseKey(set.exercise) == key &&
+                    set.exercise.id == widget.exercise.id &&
                     !_hiddenIds.contains(set.id),
               )
               .toList();
@@ -111,7 +110,7 @@ class _ExerciseHistoryPageState extends State<ExerciseHistoryPage> {
                       key: ValueKey(set.id),
                       set: set,
                       number: index + 1,
-                      isRecord: set.weight == history.bestWeight,
+                      isRecord: set.weightKg == history.bestWeight,
                       onTap: () => _edit(set),
                       onDelete: () => _delete(set),
                     ),
@@ -232,8 +231,8 @@ class _SetTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final colors = Theme.of(context).colorScheme;
-    final weight = formatDecimal(set.weight, l10n.localeName);
-    final notes = set.notes;
+    final weight = formatDecimal(set.weightKg, l10n.localeName);
+    final notes = set.note;
 
     return Dismissible(
       key: ValueKey('dismiss-${set.id}'),

@@ -1,7 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:overload_pro_app/core/constants/app_icons.dart';
-import 'package:overload_pro_app/core/enums/muscle_group.dart';
 import 'package:overload_pro_app/core/enums/set_type.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/utils/decimal_input.dart';
@@ -47,14 +46,13 @@ class _AddWorkoutPageState extends State<AddWorkoutPage> {
 
     final state = context.read<WorkoutBloc>().state;
     if (state is! WorkoutLoaded) return;
-    final key = exerciseKey(widget.exercise);
-    final sets = state.workoutSets.where((s) => exerciseKey(s.exercise) == key);
+    final sets = state.sets.where((s) => s.exercise.id == widget.exercise.id);
     if (sets.isEmpty) return;
 
     final history = groupSetsByExercise(sets).single;
     _history = history;
     _weightController.text = formatDecimal(
-      history.lastSet.weight,
+      history.lastSet.weightKg,
       context.l10n.localeName,
     );
     _repsController.text = '${history.lastSet.reps}';
@@ -73,15 +71,15 @@ class _AddWorkoutPageState extends State<AddWorkoutPage> {
     if (!_formKey.currentState!.validate()) return;
     final notes = _notesController.text.trim();
     context.read<WorkoutBloc>().add(
-      AddWorkout(
+      SetAdded(
         SetModel(
           id: const Uuid().v4(),
-          weight: parseDecimal(_weightController.text)!,
+          exercise: widget.exercise,
+          weightKg: parseDecimal(_weightController.text)!,
           reps: int.parse(_repsController.text.trim()),
           setType: _selectedSetType,
-          exercise: widget.exercise,
-          notes: notes.isEmpty ? null : notes,
           completedAt: DateTime.now(),
+          note: notes.isEmpty ? null : notes,
         ),
       ),
     );
@@ -93,7 +91,7 @@ class _AddWorkoutPageState extends State<AddWorkoutPage> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: Text(widget.exercise.name)),
+      appBar: AppBar(title: Text(widget.exercise.nameIn(l10n.localeName))),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Form(
@@ -188,7 +186,7 @@ class _ExerciseSummary extends StatelessWidget {
     final l10n = context.l10n;
     final colors = Theme.of(context).colorScheme;
     final history = this.history;
-    final muscle = MuscleGroup.fromKey(exercise.muscleGroup)?.label(l10n);
+    final muscle = exercise.muscleGroup?.label(l10n);
     final muted = context.bodySmall.copyWith(color: colors.onSurfaceVariant);
     final strong = context.bodyLarge.copyWith(fontWeight: FontWeight.w700);
     String kg(double value) =>
@@ -212,7 +210,7 @@ class _ExerciseSummary extends StatelessWidget {
                 const SizedBox(height: 6),
                 Text(l10n.lastSet, style: muted),
                 Text(
-                  '${kg(history.lastSet.weight)} × ${history.lastSet.reps}',
+                  '${kg(history.lastSet.weightKg)} × ${history.lastSet.reps}',
                   style: strong,
                 ),
                 const SizedBox(height: 6),

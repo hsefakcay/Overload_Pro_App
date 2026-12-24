@@ -1,13 +1,14 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:overload_pro_app/core/enums/muscle_group.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
-import 'package:overload_pro_app/features/exercise/data/repositories/exercise_repository.dart';
+import 'package:overload_pro_app/core/utils/decimal_input.dart';
 import 'package:overload_pro_app/product/models/set_model.dart';
 
 class WorkoutStatisticsCard extends StatefulWidget {
-  const WorkoutStatisticsCard({required this.workoutSets, super.key});
+  const WorkoutStatisticsCard({required this.sets, super.key});
 
-  final List<SetModel> workoutSets;
+  final List<SetModel> sets;
 
   @override
   State<WorkoutStatisticsCard> createState() => _WorkoutStatisticsCardState();
@@ -17,8 +18,7 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
     with LocalizationMixin {
   @override
   Widget build(BuildContext context) {
-    final exerciseRepository = ExerciseRepository();
-    final exerciseStats = _calculateExerciseStats(widget.workoutSets);
+    final exerciseStats = _calculateExerciseStats(widget.sets);
 
     return Card(
       elevation: 4,
@@ -32,11 +32,7 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
             const SizedBox(height: 16),
             _buildHighestWeights(context, exerciseStats),
             const SizedBox(height: 16),
-            _buildMuscleGroupDistribution(
-              context,
-              exerciseStats,
-              exerciseRepository,
-            ),
+            _buildMuscleGroupDistribution(context, exerciseStats),
           ],
         ),
       ),
@@ -136,7 +132,8 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
-                        '${stats.highestWeight} kg',
+                        '${formatDecimal(stats.highestWeight, l10n.localeName)}'
+                        ' ${l10n.kg}',
                         style: context.bodySmall.copyWith(
                           color: Theme.of(context).colorScheme.secondary,
                           fontWeight: FontWeight.bold,
@@ -154,16 +151,14 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
   Widget _buildMuscleGroupDistribution(
     BuildContext context,
     Map<String, ExerciseStats> exerciseStats,
-    ExerciseRepository exerciseRepository,
   ) {
     final muscleGroupStats = <String, int>{};
     for (final stats in exerciseStats.values) {
-      final muscleGroup = exerciseRepository.getMuscleGroupTranslation(
-        context,
-        stats.muscleGroup ?? '',
-      );
-      muscleGroupStats[muscleGroup] =
-          (muscleGroupStats[muscleGroup] ?? 0) + stats.totalSets;
+      final muscleGroup = stats.muscleGroup;
+      if (muscleGroup == null) continue;
+      final label = muscleGroup.label(l10n);
+      muscleGroupStats[label] =
+          (muscleGroupStats[label] ?? 0) + stats.totalSets;
     }
 
     final sortedMuscleGroups = muscleGroupStats.entries.toList()
@@ -211,26 +206,20 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
     );
   }
 
-  Map<String, ExerciseStats> _calculateExerciseStats(
-    List<SetModel> workoutSets,
-  ) {
+  Map<String, ExerciseStats> _calculateExerciseStats(List<SetModel> sets) {
     final exerciseStats = <String, ExerciseStats>{};
 
-    for (final set in workoutSets) {
-      final exerciseName = set.exercise.name;
-      if (!exerciseStats.containsKey(exerciseName)) {
-        exerciseStats[exerciseName] = ExerciseStats(
-          exerciseName: exerciseName,
+    for (final set in sets) {
+      final stats = exerciseStats.putIfAbsent(
+        set.exercise.id,
+        () => ExerciseStats(
+          exerciseName: set.exercise.nameIn(l10n.localeName),
           muscleGroup: set.exercise.muscleGroup,
-          totalSets: 0,
-          highestWeight: 0,
-        );
-      }
-
-      final stats = exerciseStats[exerciseName]!;
+        ),
+      );
       stats.totalSets++;
-      if (set.weight > stats.highestWeight) {
-        stats.highestWeight = set.weight;
+      if (set.weightKg > stats.highestWeight) {
+        stats.highestWeight = set.weightKg;
       }
     }
 
@@ -239,14 +228,10 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
 }
 
 class ExerciseStats {
-  ExerciseStats({
-    required this.exerciseName,
-    required this.muscleGroup,
-    required this.totalSets,
-    required this.highestWeight,
-  });
+  ExerciseStats({required this.exerciseName, required this.muscleGroup});
+
   final String exerciseName;
-  final String? muscleGroup;
-  int totalSets;
-  double highestWeight;
+  final MuscleGroup? muscleGroup;
+  int totalSets = 0;
+  double highestWeight = 0;
 }

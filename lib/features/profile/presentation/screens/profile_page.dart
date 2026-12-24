@@ -4,8 +4,6 @@ import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
 import 'package:overload_pro_app/features/profile/bloc/profile_bloc.dart';
 import 'package:overload_pro_app/features/profile/bloc/profile_event.dart';
 import 'package:overload_pro_app/features/profile/presentation/widgets/profile_view.dart';
-import 'package:overload_pro_app/features/workout/presentation/bloc/workout_bloc.dart';
-import 'package:overload_pro_app/features/workout/presentation/bloc/workout_event.dart';
 import 'package:overload_pro_app/product/di/locator.dart';
 
 class ProfilePage extends StatefulWidget {
@@ -22,9 +20,6 @@ class _ProfilePageState extends State<ProfilePage> with LocalizationMixin {
       providers: [
         BlocProvider(
           create: (context) => ProfileBloc(locator())..add(LoadProfile()),
-        ),
-        BlocProvider(
-          create: (context) => WorkoutBloc(locator())..add(LoadWorkouts()),
         ),
       ],
       child: const ProfileView(),
