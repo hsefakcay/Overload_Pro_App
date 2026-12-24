@@ -1,24 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:overload_pro_app/core/enums/muscle_group.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
-import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
 import 'package:overload_pro_app/core/utils/decimal_input.dart';
 import 'package:overload_pro_app/product/models/set_model.dart';
 
-class WorkoutStatisticsCard extends StatefulWidget {
+class WorkoutStatisticsCard extends StatelessWidget {
   const WorkoutStatisticsCard({required this.sets, super.key});
 
   final List<SetModel> sets;
 
   @override
-  State<WorkoutStatisticsCard> createState() => _WorkoutStatisticsCardState();
-}
-
-class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
-    with LocalizationMixin {
-  @override
   Widget build(BuildContext context) {
-    final exerciseStats = _calculateExerciseStats(widget.sets);
+    final exerciseStats = _calculateExerciseStats(context, sets);
 
     return Card(
       elevation: 4,
@@ -50,7 +43,7 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          l10n.mostUsedExercise,
+          context.l10n.mostUsedExercise,
           style: context.titleSmall.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 8),
@@ -78,7 +71,7 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
-                        l10n.setCount(stats.totalSets),
+                        context.l10n.setCount(stats.totalSets),
                         style: context.bodySmall.copyWith(
                           color: Theme.of(context).primaryColor,
                           fontWeight: FontWeight.bold,
@@ -97,6 +90,7 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
     BuildContext context,
     Map<String, ExerciseStats> exerciseStats,
   ) {
+    final locale = context.l10n.localeName;
     final sortedExercises = exerciseStats.values.toList()
       ..sort((a, b) => b.highestWeight.compareTo(a.highestWeight));
 
@@ -104,7 +98,7 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          l10n.maxWeight,
+          context.l10n.maxWeight,
           style: context.titleSmall.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 8),
@@ -132,8 +126,8 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
-                        '${formatDecimal(stats.highestWeight, l10n.localeName)}'
-                        ' ${l10n.kg}',
+                        '${formatDecimal(stats.highestWeight, locale)}'
+                        ' ${context.l10n.kg}',
                         style: context.bodySmall.copyWith(
                           color: Theme.of(context).colorScheme.secondary,
                           fontWeight: FontWeight.bold,
@@ -156,7 +150,7 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
     for (final stats in exerciseStats.values) {
       final muscleGroup = stats.muscleGroup;
       if (muscleGroup == null) continue;
-      final label = muscleGroup.label(l10n);
+      final label = muscleGroup.label(context.l10n);
       muscleGroupStats[label] =
           (muscleGroupStats[label] ?? 0) + stats.totalSets;
     }
@@ -168,7 +162,7 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          l10n.categoryLabel,
+          context.l10n.categoryLabel,
           style: context.titleSmall.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 8),
@@ -191,7 +185,7 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
-                        l10n.setCount(entry.value),
+                        context.l10n.setCount(entry.value),
                         style: context.bodySmall.copyWith(
                           color: Theme.of(context).colorScheme.tertiary,
                           fontWeight: FontWeight.bold,
@@ -206,14 +200,17 @@ class _WorkoutStatisticsCardState extends State<WorkoutStatisticsCard>
     );
   }
 
-  Map<String, ExerciseStats> _calculateExerciseStats(List<SetModel> sets) {
+  Map<String, ExerciseStats> _calculateExerciseStats(
+    BuildContext context,
+    List<SetModel> sets,
+  ) {
     final exerciseStats = <String, ExerciseStats>{};
 
     for (final set in sets) {
       final stats = exerciseStats.putIfAbsent(
         set.exercise.id,
         () => ExerciseStats(
-          exerciseName: set.exercise.nameIn(l10n.localeName),
+          exerciseName: set.exercise.nameIn(context.l10n.localeName),
           muscleGroup: set.exercise.muscleGroup,
         ),
       );

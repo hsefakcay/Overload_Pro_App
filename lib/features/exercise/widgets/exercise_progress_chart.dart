@@ -3,7 +3,6 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:overload_pro_app/core/constants/app_icons.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
-import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
 import 'package:overload_pro_app/core/utils/date_labels.dart';
 import 'package:overload_pro_app/core/utils/decimal_input.dart';
 import 'package:overload_pro_app/core/widgets/set_type_chip.dart';
@@ -23,8 +22,7 @@ class ExerciseProgressChart extends StatefulWidget {
   State<ExerciseProgressChart> createState() => _ExerciseProgressChartState();
 }
 
-class _ExerciseProgressChartState extends State<ExerciseProgressChart>
-    with LocalizationMixin {
+class _ExerciseProgressChartState extends State<ExerciseProgressChart> {
   /// Index of the point whose details are shown; null when none is.
   int? _selectedIndex;
 
@@ -32,7 +30,7 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
   Widget build(BuildContext context) {
     if (widget.progressData.isEmpty) {
       return Center(
-        child: Text(l10n.noWorkoutsDetail, style: context.bodyMedium),
+        child: Text(context.l10n.noWorkoutsDetail, style: context.bodyMedium),
       );
     }
 
@@ -91,7 +89,7 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
         Padding(
           padding: context.paddingLow,
           child: Text(
-            l10n.progressChart(widget.exerciseName),
+            context.l10n.progressChart(widget.exerciseName),
             style: context.titleMedium.copyWith(
               fontWeight: FontWeight.bold,
               color: Theme.of(context).colorScheme.primary,
@@ -242,6 +240,7 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
                     fitInsideHorizontally: true,
                     fitInsideVertically: true,
                     getTooltipItems: (List<LineBarSpot> touchedSpots) {
+                      final l10n = context.l10n;
                       final textColor = colors.onInverseSurface;
                       return touchedSpots.map((spot) {
                         final set = sortedData[spot.x.toInt()];
@@ -304,7 +303,7 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
               children: [
                 Expanded(
                   child: _ExtremeSetCard(
-                    label: l10n.highest,
+                    label: context.l10n.highest,
                     icon: AppIcons.trendUp,
                     accent: colors.primary,
                     set: highest,
@@ -313,7 +312,7 @@ class _ExerciseProgressChartState extends State<ExerciseProgressChart>
                 const SizedBox(width: 12),
                 Expanded(
                   child: _ExtremeSetCard(
-                    label: l10n.lowest,
+                    label: context.l10n.lowest,
                     icon: AppIcons.trendDown,
                     accent: colors.onSurfaceVariant,
                     set: lowest,

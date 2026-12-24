@@ -13,8 +13,6 @@ platforms:
   ios:
 
 dependencies:
-  cupertino_icons: ^1.0.2
-  cupertino_ui: ^1.1.8
   drift: ^2.36.0
   drift_flutter: ^0.3.1
   equatable: ^2.0.5 # Value equality
@@ -26,11 +24,10 @@ dependencies:
     sdk: flutter
   get_it: ^7.6.0 # Dependency injection
   image_picker: ^1.0.7
-  intl: ^0.20.2 # Formatting - Updated for flutter_localizations compatibility
-  logger: ^2.5.0
+  intl: ^0.20.2 # Date and number formatting
   material_ui: ^1.14.0
   path_provider: ^2.1.1
-  shared_preferences: ^2.2.2 # Local storage
+  shared_preferences: ^2.2.2 # Settings (theme); data lives in drift
   url_launcher: ^6.2.4 # URL handling
   uuid: ^4.2.1 # Unique ID generation
 

@@ -34,9 +34,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get muscleGroupGlutes => 'Kalça';
 
   @override
-  String get categorySelectHint => 'Kategori Seçin';
-
-  @override
   String get categoryLabel => 'Kategori';
 
   @override
@@ -70,22 +67,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get noWorkouts => 'Henüz hareket eklenmemiş';
 
   @override
-  String get kgFormat => 'kg';
-
-  @override
-  String get setFormat => 'set';
-
-  @override
-  String get repFormat => 'tekrar';
-
-  @override
-  String get addWorkout => 'Yeni Hareket Ekle';
-
-  @override
   String get exerciseName => 'Hareket Adı';
-
-  @override
-  String get exerciseHint => 'Örn: Squat, Bench Press';
 
   @override
   String get weight => 'Ağırlık';
@@ -95,9 +77,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sets => 'Set Sayısı';
-
-  @override
-  String get setsHint => 'Örn: 3';
 
   @override
   String get reps => 'Tekrar Sayısı';
@@ -115,19 +94,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get category => 'Kategori';
 
   @override
-  String get selectCategory => 'Kategori Seçin';
-
-  @override
   String get selectExercise => 'Egzersiz Seç';
 
   @override
-  String get selectExerciseFirst => 'Lütfen önce bir egzersiz seçin';
-
-  @override
   String get setType => 'Set Tipi';
-
-  @override
-  String get selectSetType => 'Set Tipini Seçin';
 
   @override
   String get historyTitle => 'Antrenman Geçmişi';
@@ -136,13 +106,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get noHistory => 'Geçmiş antrenman bulunmuyor';
 
   @override
-  String get profileTitle => 'Profil';
-
-  @override
   String get statistics => 'İstatistikler';
-
-  @override
-  String get totalWorkouts => 'Toplam Antrenman';
 
   @override
   String get mostUsedExercise => 'En Çok Yapılan Hareket';
@@ -164,9 +128,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get noExercisesFound => 'Egzersiz bulunamadı';
-
-  @override
-  String get required => 'Bu alan zorunludur';
 
   @override
   String get kg => 'kg';
@@ -202,9 +163,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get height => 'Boy';
-
-  @override
-  String get personalInfo => 'Kişisel Bilgiler';
 
   @override
   String get weightTracking => 'Kilo Takibi';
@@ -276,9 +234,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get biggestGain => 'En Büyük Kilo Artışı';
 
   @override
-  String get seeWeightHistory => 'Kilo geçmişini görüntüle';
-
-  @override
   String get editProfile => 'Profili Düzenle';
 
   @override
@@ -292,13 +247,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get heightCmLabel => 'Boy (cm)';
-
-  @override
-  String get deleteWorkoutTitle => 'Antrenmanı Sil';
-
-  @override
-  String get deleteWorkoutMessage =>
-      'Bu antrenmanı silmek istediğine emin misin?';
 
   @override
   String get close => 'Kapat';

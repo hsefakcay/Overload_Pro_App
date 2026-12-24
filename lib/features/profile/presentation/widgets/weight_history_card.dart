@@ -47,7 +47,7 @@ class WeightHistoryCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Modern başlık ve gradient arka plan
+          // Header on a gradient.
           Container(
             width: double.infinity,
             decoration: BoxDecoration(
@@ -153,7 +153,7 @@ class WeightHistoryCard extends StatelessWidget {
                     final isPositive = weightChange > 0;
                     final isNegative = weightChange < 0;
 
-                    // En yüksek ve en düşük kilo için rozet
+                    // Badge for the highest and lowest weight.
                     final maxWeight = records
                         .map((e) => e.weightKg)
                         .reduce((a, b) => a > b ? a : b);
@@ -163,7 +163,7 @@ class WeightHistoryCard extends StatelessWidget {
                     final isMax = record.weightKg == maxWeight;
                     final isMin = record.weightKg == minWeight;
 
-                    // En büyük artış ve azalış için rozet
+                    // Badge for the biggest gain and loss.
                     double maxLoss = 0;
                     double maxGain = 0;
                     var maxLossIndex = -1;
@@ -185,7 +185,7 @@ class WeightHistoryCard extends StatelessWidget {
                     final isMaxLoss = index == maxLossIndex;
                     final isMaxGain = index == maxGainIndex;
 
-                    // Yüzde değişim
+                    // Change from the previous record, in percent.
                     double? percentChange;
                     if (previousWeight != null && previousWeight != 0) {
                       percentChange =

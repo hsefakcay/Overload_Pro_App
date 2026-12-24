@@ -8,7 +8,6 @@
     "muscleGroupArms": "Arms",
     "muscleGroupAbs": "Abs",
     "muscleGroupGlutes": "Glutes",
-    "categorySelectHint": "Select Category",
     "categoryLabel": "Category",
     "appName": "Overload Pro",
     "@appName": {
@@ -50,29 +49,9 @@
     "@noWorkouts": {
         "description": "Message shown when no exercises are available"
     },
-    "kgFormat": "kg",
-    "@kgFormat": {
-        "description": "Weight unit format"
-    },
-    "setFormat": "set",
-    "@setFormat": {
-        "description": "Set unit format"
-    },
-    "repFormat": "rep",
-    "@repFormat": {
-        "description": "Repetition unit format"
-    },
-    "addWorkout": "Add New Exercise",
-    "@addWorkout": {
-        "description": "Button text for adding a new exercise"
-    },
     "exerciseName": "Exercise Name",
     "@exerciseName": {
         "description": "Label for exercise name input"
-    },
-    "exerciseHint": "Ex: Squat, Bench Press",
-    "@exerciseHint": {
-        "description": "Hint text for exercise name input"
     },
     "weight": "Weight",
     "@weight": {
@@ -85,10 +64,6 @@
     "sets": "Number of Sets",
     "@sets": {
         "description": "Label for sets input"
-    },
-    "setsHint": "Ex: 3",
-    "@setsHint": {
-        "description": "Hint text for sets input"
     },
     "reps": "Number of Reps",
     "@reps": {
@@ -110,25 +85,13 @@
     "@category": {
         "description": "Label for category selection"
     },
-    "selectCategory": "Select Category",
-    "@selectCategory": {
-        "description": "Prompt for category selection"
-    },
     "selectExercise": "Select Exercise",
     "@selectExercise": {
         "description": "Prompt for exercise selection"
     },
-    "selectExerciseFirst": "Please select an exercise first",
-    "@selectExerciseFirst": {
-        "description": "Message shown when exercise needs to be selected"
-    },
     "setType": "Set Type",
     "@setType": {
         "description": "Label for set type selection"
-    },
-    "selectSetType": "Select Set Type",
-    "@selectSetType": {
-        "description": "Prompt for set type selection"
     },
     "historyTitle": "Workout History",
     "@historyTitle": {
@@ -138,17 +101,9 @@
     "@noHistory": {
         "description": "Message shown when no workout history is available"
     },
-    "profileTitle": "Profile",
-    "@profileTitle": {
-        "description": "Title for the profile screen"
-    },
     "statistics": "Statistics",
     "@statistics": {
         "description": "Label for statistics section"
-    },
-    "totalWorkouts": "Total Workouts",
-    "@totalWorkouts": {
-        "description": "Label for total workouts statistic"
     },
     "mostUsedExercise": "Most Used Exercise",
     "@mostUsedExercise": {
@@ -178,10 +133,6 @@
     "@noExercisesFound": {
         "description": "Message shown when no exercises are found"
     },
-    "required": "This field is required",
-    "@required": {
-        "description": "Generic required field message"
-    },
     "kg": "kg",
     "@kg": {
         "description": "Weight unit abbreviation"
@@ -209,9 +160,6 @@
     },
     "@muscleGroupGlutes": {
         "description": "Label for glutes muscle group"
-    },
-    "@categorySelectHint": {
-        "description": "Hint text for category selection"
     },
     "@categoryLabel": {
         "description": "Label for category field"
@@ -263,10 +211,6 @@
     "height": "Height",
     "@height": {
         "description": "Label for height"
-    },
-    "personalInfo": "Personal Info",
-    "@personalInfo": {
-        "description": "Title for personal information section"
     },
     "weightTracking": "Weight Tracking",
     "@weightTracking": {
@@ -340,14 +284,11 @@
     "minWeight": "Lowest Weight",
     "biggestLoss": "Biggest Weight Loss",
     "biggestGain": "Biggest Weight Gain",
-    "seeWeightHistory": "View weight history",
     "editProfile": "Edit Profile",
     "name": "Name",
     "weightKgLabel": "Weight (kg)",
     "targetWeightKgLabel": "Target Weight (kg)",
     "heightCmLabel": "Height (cm)",
-    "deleteWorkoutTitle": "Delete Workout",
-    "deleteWorkoutMessage": "Are you sure you want to delete this workout?",
     "close": "Close",
     "bmiInfoTitle": "About BMI",
     "bmiValue": "Body Mass Index (BMI): {value}",

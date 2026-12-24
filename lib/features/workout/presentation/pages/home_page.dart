@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:overload_pro_app/core/constants/app_icons.dart';
 import 'package:overload_pro_app/core/enums/muscle_group.dart';
 import 'package:overload_pro_app/core/extensions/context_extension.dart';
-import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
 import 'package:overload_pro_app/features/exercise/widgets/muscle_group_filter.dart';
 import 'package:overload_pro_app/features/history/domain/exercise_history.dart';
 import 'package:overload_pro_app/features/workout/presentation/bloc/workout_bloc.dart';
@@ -18,7 +17,7 @@ class HomePage extends StatefulWidget {
   State<HomePage> createState() => _HomePageState();
 }
 
-class _HomePageState extends State<HomePage> with LocalizationMixin {
+class _HomePageState extends State<HomePage> {
   MuscleGroup? _selectedGroup;
 
   @override
@@ -35,7 +34,7 @@ class _HomePageState extends State<HomePage> with LocalizationMixin {
   }
 
   PreferredSizeWidget _buildAppBar() {
-    return AppBar(title: Text(l10n.homeTitle));
+    return AppBar(title: Text(context.l10n.homeTitle));
   }
 
   Widget _buildCategoryFilter() {
@@ -96,7 +95,7 @@ class _HomePageState extends State<HomePage> with LocalizationMixin {
           ),
           const SizedBox(height: 16),
           Text(
-            l10n.noWorkouts,
+            context.l10n.noWorkouts,
             style: context.bodyLarge.copyWith(
               color: Theme.of(context).colorScheme.primary,
             ),
@@ -114,7 +113,7 @@ class _HomePageState extends State<HomePage> with LocalizationMixin {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              l10n.noCategoryWorkouts,
+              context.l10n.noCategoryWorkouts,
               style: context.titleMedium.copyWith(
                 color: Theme.of(context).colorScheme.primary,
                 fontWeight: FontWeight.w500,
@@ -124,8 +123,10 @@ class _HomePageState extends State<HomePage> with LocalizationMixin {
             const SizedBox(height: 8),
             Text(
               _selectedGroup != null
-                  ? l10n.noCategoryWorkoutsDetail(_selectedGroup!.label(l10n))
-                  : l10n.noWorkoutsDetail,
+                  ? context.l10n.noCategoryWorkoutsDetail(
+                      _selectedGroup!.label(context.l10n),
+                    )
+                  : context.l10n.noWorkoutsDetail,
               style: context.bodyMedium.copyWith(
                 color: Theme.of(context).colorScheme.onSurface
                     .withValues(alpha: 0.7),

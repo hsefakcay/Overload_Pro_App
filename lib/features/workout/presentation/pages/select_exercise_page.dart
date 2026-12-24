@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:overload_pro_app/core/constants/app_icons.dart';
 import 'package:overload_pro_app/core/enums/muscle_group.dart';
+import 'package:overload_pro_app/core/extensions/context_extension.dart';
 import 'package:overload_pro_app/core/generated/l10n/app_localizations.dart';
-import 'package:overload_pro_app/core/mixins/localization_mixin.dart';
 import 'package:overload_pro_app/core/widgets/search_field.dart';
 import 'package:overload_pro_app/features/exercise/domain/exercise_grouping.dart';
 import 'package:overload_pro_app/features/exercise/domain/exercise_repository.dart';
@@ -21,8 +21,7 @@ class SelectExercisePage extends StatefulWidget {
   State<SelectExercisePage> createState() => _SelectExercisePageState();
 }
 
-class _SelectExercisePageState extends State<SelectExercisePage>
-    with LocalizationMixin {
+class _SelectExercisePageState extends State<SelectExercisePage> {
   late final Stream<List<ExerciseModel>> _exercises =
       locator<ExerciseRepository>().watchExercises();
   MuscleGroup? _selectedGroup;
@@ -36,19 +35,19 @@ class _SelectExercisePageState extends State<SelectExercisePage>
           (_selectedGroup == null || e.muscleGroup == _selectedGroup) &&
           exerciseMatchesQuery(e, _query),
     ),
-    l10n.localeName,
+    context.l10n.localeName,
   );
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.selectExercise)),
+      appBar: AppBar(title: Text(context.l10n.selectExercise)),
       body: Column(
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
             child: SearchField(
-              hintText: l10n.searchExercise,
+              hintText: context.l10n.searchExercise,
               onChanged: (value) => setState(() => _query = value),
             ),
           ),
@@ -67,7 +66,7 @@ class _SelectExercisePageState extends State<SelectExercisePage>
                 }
                 final sections = _sections(exercises);
                 if (sections.isEmpty) {
-                  return _EmptyResult(message: l10n.noExercisesFound);
+                  return _EmptyResult(message: context.l10n.noExercisesFound);
                 }
                 return _SectionedList(
                   sections: sections,
